@@ -1,0 +1,75 @@
+{
+  "source_revision": "5ccee6fb6df086a37627f792516bc4ea9cab7ccc",
+  "public_compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "development_before": "3ebcd53b3ccdc004ea1a9878631c065d0890edfc",
+  "development_after": "5ee88b6773c32414161431d1c9915cdb214c81cb",
+  "source": "src/pair.cell",
+  "entry": "Action(verify)",
+  "public_elf_sha256": "fead782cf3a5c8407c3f83b8a345c70d5ba5fcf7ff2834d30116d6f6468133ed",
+  "both_development_elf_sha256": "645725743b432a5b50bf46cd3b0f92d96fb97d95b7af5cbac999af47061f6150",
+  "runtime_proof_records": [
+    44,
+    57,
+    66
+  ],
+  "same_selected_effect_facts": true,
+  "strict_issues": 0,
+  "public_snapshot_matched": false,
+  "replay_runs": 2,
+  "measurements": [
+    {
+      "slug": "ickb",
+      "entry": "pair",
+      "fixture": "pair",
+      "rows": 48,
+      "original_sha256": "fdb87fb1adcd7cbe4922b7c3172435b220506e563ea32d64d8d86f2c4229e725",
+      "new_sha256": "2a100822ced4cd737d9b1f7272980b5a074b4aff77bc26700e9fc9fc1d5b4c80",
+      "old_bytes": 12152,
+      "new_bytes": 12208,
+      "public": {
+        "all": {
+          "rows": 48,
+          "cycles": 3319476,
+          "max_parent_stack": 6288,
+          "max_parent_touched": 24576
+        },
+        "accepted": {
+          "rows": 16,
+          "cycles": 2026724,
+          "max_parent_stack": 6288,
+          "max_parent_touched": 24576
+        },
+        "rejected": {
+          "rows": 32,
+          "cycles": 1292752,
+          "max_parent_stack": 6288,
+          "max_parent_touched": 24576
+        }
+      },
+      "development": {
+        "all": {
+          "rows": 48,
+          "cycles": 3320948,
+          "max_parent_stack": 7504,
+          "max_parent_touched": 24576
+        },
+        "accepted": {
+          "rows": 16,
+          "cycles": 2027460,
+          "max_parent_stack": 7504,
+          "max_parent_touched": 24576
+        },
+        "rejected": {
+          "rows": 32,
+          "cycles": 1293488,
+          "max_parent_stack": 7504,
+          "max_parent_touched": 24576
+        }
+      },
+      "secondary_groups": 24,
+      "exact_translated_exits_retained": 48,
+      "unchanged_reference_rows": 48,
+      "cycles_increased": 48
+    }
+  ]
+}

@@ -97,3 +97,25 @@ for (const arm of ['original', 'cellscript']) {
     if (arm === 'cellscript') assert.equal(row.script_hash, ledger.logic_script_hash)
   }
 }
+
+// A second pair of chains has independent funding, keys and signatures.
+// Compare the same Logic program groups only. Whole-transaction costs vary.
+const repeat = json(`${lab}/repeat/signed-dual-data2.json`)
+const rerun = read('target/logic-repeat-groups.jsonl').trim().split('\n').map(line => JSON.parse(line))
+assert.equal(rerun.length, 6)
+assert.deepEqual(repeat.network, receipt.network)
+for (const arm of ['original', 'cellscript']) {
+  const first = receipt[arm]
+  const second = repeat[arm]
+  assert.equal(second.rejected.length, 12)
+  assert.equal(second.units, first.units)
+  assert.notEqual(second.deployment.tx_hash, first.deployment.tx_hash)
+  assert.notEqual(second.deployment.tx.outputs[2].lock.args, first.deployment.tx.outputs[2].lock.args)
+  for (const [name, role] of Object.entries(roles)) {
+    assert.notEqual(second[name].tx_hash, first[name].tx_hash)
+    if (!role) continue
+    const reference = rows.find(row => row.tx_hash === first[name].tx_hash)
+    const matches = rerun.filter(row => row.tx_hash === second[name].tx_hash)
+    assert.deepEqual(matches, [{...reference, tx_hash: second[name].tx_hash}])
+  }
+}

@@ -28,6 +28,19 @@ The [six observations](groups.jsonl) come from a replay of the signed groups. Th
 
 The [earlier Data2 sample](../../../docs/SIGNED_LOGIC.md) used 31,600 ELF bytes and 51,415, 54,262 and 61,459 Logic cycles. Each new Logic measurement is 36 cycles lower. Deployments, outpoints and wallet signatures differ. The controlled comparison compiles the same source as both a Type-only entry and a shared entry under the same compiler. The two ELFs match byte for byte and the typed contracts have distinct hashes. The observed reduction across compiler revisions cannot be attributed to the role declaration.
 
+## Independent replication
+
+A [second signed pair](repeat/signed-dual-data2.json) uses two more disposable chains, distinct funding outpoints and different wallet keys. Both issued the same number of units as the first pair. The replay verifies signatures, all business transactions, twelve rejection controls per arm and every group cost on each new chain. It matches the six Logic traces by arm, step and new transaction hash, requiring every other measured field to match the first run. SDK materialization and bundle controls use only the first pair.
+
+The complete transaction costs varied across deployments even for the transfer that runs no Logic script. The table shows whole-transaction dry-run cycles. Use the separate group table above to compare Logic execution.
+
+| Transaction | Rust first | Rust repeat | CellScript first | CellScript repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Deposit | 1,767,268 | 1,806,257 | 1,783,835 | 1,739,785 |
+| Conversion | 1,781,877 | 1,797,463 | 1,803,225 | 1,746,874 |
+| Transfer | 1,703,728 | 1,711,513 | 1,715,429 | 1,740,808 |
+| Request | 1,816,835 | 1,817,873 | 1,777,131 | 1,774,647 |
+
 ## Repeat from the repository root
 
 Use Linux, the pinned Rust 1.97.1 and Node.js 22.18 or later. The [runner](replay.sh) fetches locked inputs, archives the two Git revisions of the compiler and SDK into an isolated build, builds the ELF and both SDKs, compares the ledger and group records byte for byte, and [checks the generated interfaces](check.mjs). An optional first argument selects a local Git repository containing the pinned compiler commit. The historical runner keeps its own dependency tree. The offline VM harness still uses the repository's original compiler support library.

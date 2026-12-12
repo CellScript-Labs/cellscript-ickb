@@ -34,10 +34,15 @@ cp src/logic.cell target/dual-package/src/main.cell
 (cd target/dual-package && "$SDK_CLI" build --artifact logic --artifact-assurance independent --frozen --environment dev --deny-fail-closed)
 "$build/cargo/debug/ickb-logic-admission" dual-data2
 cmp "$dual/evidence.json" target/logic-review-dual-data2/evidence.json
-export LOGIC_RECEIPT="$root/docs/signed-dual-data2.json"
-cargo test --locked --manifest-path node/Cargo.toml logic::verification::fresh -- --ignored --exact --nocapture 2>&1 | tee target/dual-costs.log
-grep -Fq 'test result: ok. 1 passed;' target/dual-costs.log
-sed -n 's/^LOGIC_GROUP //p' target/dual-costs.log >target/logic-dual-groups.jsonl
+replay_groups() {
+  local trial=$1
+  export LOGIC_RECEIPT=$2
+  cargo test --locked --manifest-path node/Cargo.toml logic::verification::fresh -- --ignored --exact --nocapture 2>&1 | tee "target/$trial-costs.log"
+  grep -Fq 'test result: ok. 1 passed;' "target/$trial-costs.log"
+  sed -n 's/^LOGIC_GROUP //p' "target/$trial-costs.log" >"target/logic-$trial-groups.jsonl"
+}
+replay_groups dual "$root/docs/signed-dual-data2.json"
 cmp "$dual/groups.jsonl" target/logic-dual-groups.jsonl
+replay_groups repeat "$root/$dual/repeat/signed-dual-data2.json"
 node "$dual/check.mjs"
-echo 'Verified both SDKs, the three concrete Logic groups, external-only refusal and six VM traces.'
+echo 'Verified both SDKs, the three concrete Logic groups, external-only refusal and two sets of six VM traces.'

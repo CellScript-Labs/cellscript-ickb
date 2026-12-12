@@ -1,6 +1,6 @@
 # iCKB in CellScript
 
-**Experimental research.** Three migrated models and 187 paired historical scenarios. Seven Logic and two Limit Order proof obligations remain open. Do not use these artifacts to control funds.
+**Experimental research.** Three migrated models, 187 historical pairs and 31 separate native Lock pairs. Seven Logic and two Limit Order proof obligations remain open. Do not use these artifacts to control funds.
 
 | Reference | Identity |
 | --- | --- |
@@ -21,6 +21,8 @@ We would also be happy to continue supporting the implementation through improve
 Until such an arrangement is established, this repository remains an independent research implementation. It does not imply endorsement by or affiliation with the original protocol team.
 
 ## What runs today
+
+[Native match Lock](src/match_order.cell) · [31 paired results](docs/MATCH_ORDER.md) · [0.17 migration study](docs/ICKB_MIGRATION.md)
 
 The migration retains the Logic, Limit Order and Owned-Owner models and the existing double-sided transaction experiments. Receipt conversion and the order value predicate also run against the latest upstream vectors.
 

@@ -12,6 +12,8 @@ The frozen release binaries are treated as foreign dependencies. The Rust script
 
 The [research baseline](https://github.com/CellScript-Labs/cellscript-ickb-equivalence/tree/9120a799eec0636f863fc11617a6e5f37bae1505) stays at its historical commit. This separate repository allows handover of the implementation, tests and build independent of the compiler's worktree. The initial sources match the three pinned files byte for byte.
 
+See [native Limit Order replay](MATCH_ORDER.md) for a separate Lock implementation using real order bytes and wide minimum comparisons. The three historical models below remain unchanged.
+
 ## Public compiler replay
 
 Run `./scripts/check.sh` with Rust 1.97.1, compiler `1f465296` and the checked-in Cargo lock. Six model tests and 224 differential-suite tests passed. The explicit exporter separately ran 187 paired scenarios. All 37 accepts and 150 rejections matched the historical rows after excluding only dynamic context hashes. The exporter records the public compiler pin and sets `NOT_PROVEN` and `production_equivalence_claim = false`. Its output stays under `target/ickb-candidates`. Scenario programs and complete model artifacts differ.

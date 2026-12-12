@@ -5,11 +5,21 @@ use sha2::{Digest, Sha256};
 use std::fs;
 
 fn main() {
-    for name in ["ickb_logic", "limit_order", "owned_owner"] {
+    for name in ["ickb_logic", "limit_order", "owned_owner", "match_order"] {
         let src = format!("src/{name}.cell");
         let file = Utf8Path::new("target/artifacts").join(format!("{name}.elf"));
         let opts = CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() };
-        let program = cellscript::compile_file(src.as_str(), opts).unwrap_or_else(|e| panic!("{src}: {e}"));
+        let program = if name == "match_order" {
+            cellscript::compile_path_with_executable_surface_policy(
+                src.as_str(),
+                opts,
+                Some(cellscript::CompileEntryScope::Lock("unlock".into())),
+                cellscript::ExecutableSurfacePolicy::DenyFailClosed,
+            )
+        } else {
+            cellscript::compile_file(src.as_str(), opts)
+        }
+        .unwrap_or_else(|e| panic!("{src}: {e:?}"));
         program.write_to_path(&file).unwrap();
         let meta = program.default_metadata_path(&file);
         program.write_metadata_to_path(&meta).unwrap();

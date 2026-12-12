@@ -59,3 +59,7 @@ Use `./scripts/check.sh` for the current pin and the referenced historical proce
 A downstream Rust consumer enabling only `vm-runner` with default features disabled fails before compiling the protocol. An isolated empty consumer reproduced 246 compiler errors, including missing imports of base64, clap and colored. The expected outcome is either a working native library or one precise unsupported-feature diagnostic. This repository enables `cli` and `vm-runner` explicitly. CLI integration is a build dependency even when the consumer only needs compilation and VM execution.
 
 See the [unfiled issue candidate and minimal reproducer](docs/ISSUE_NATIVE_FEATURES.md). Test the supported library feature combinations in isolation and gate CLI-only imports consistently. The same build configuration is used by all ten initial projects.
+
+## Follow-up on the Limit Order model · 1f465296
+
+[Single-order Lock replay](docs/MATCH_ORDER.md) confirms that the existing generic occupied-capacity reads and wide comparison suffice for the selected path. The maximum amount and partial fill one unit short are captured in [paired results](docs/match.json). The old model's narrow intermediate and execution role are migration issues. No protocol-specific compiler facility is requested. The two outstanding Type-action conservation obligations still apply to that model.

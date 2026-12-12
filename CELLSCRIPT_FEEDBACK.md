@@ -1,0 +1,61 @@
+# Project feedback register
+
+Each entry identifies the affected surface, observed impact and a check for
+resolution. The component named in each row owns the follow-up. A test that
+reproduces a limitation does not close it.
+
+## iCKB migration · 2026-12-12
+
+[Review and revision pins](docs/ICKB_MIGRATION.md) ·
+[Reproduction](docs/ICKB_REPLAY.md) ·
+[Script group measurements](docs/ickb-groups.tsv)
+
+The observations below compare parent `91ac6e73` (0.17), `36c4c366` (0.18
+closure) and `3ebcd53b` with benchmark `9120a799`. No pass/fail regression
+was observed on the 75 shared scenarios. Deployment and proof gaps remain.
+
+| ID | Component and state | Finding and impact | Resolution check |
+| --- | --- | --- | --- |
+| ICKB-01 | Authoring · migrated | All three original files fail parsing on Edition 2027. The benchmark README describes older signatures, explicit Lock returns and earlier cost data. | Use the pinned migrated sources. Retain the 77 entry parameters, verify the current language contract and compile all three. Update historical commentary only with a coordinated child revision. |
+| ICKB-02 | ProofPlan / Logic · open | Strict mode reports seven `PP0150` issues in both versions. Transfer, mint and burn each have a metadata-only declaration and assertion. The raw 16-byte xUDT helper cannot verify the 48-byte model. The seventh finding moved from mint output creation to token conservation. | Bind the actual token layout and amount domain. Require checked aggregate and mint evidence, negative group tests and strict acceptance without an exception. |
+| ICKB-03 | ProofPlan / Limit Order · open compatibility change | A strict build passed in 0.17. Both directional fulfilments now have `runtime-helper-required` conservation findings. Treat the change as a production blocker even though the probes agree. | Verify both successor transitions and conservation with malformed output and value cases. Require strict acceptance and the same evidence across inlining settings. |
+| ICKB-04 | Runtime diagnostics · open | Eight first errors changed since 0.17. Four share fixture hashes, four involve changed fixtures. Three differ from closure. See the exit inventory below. | Preserve named failure modes. Compare each failing group on identical inputs before making an exit-code compatibility guarantee. |
+| ICKB-05 | Compiler cost / probes · open | Deposit cycles rise from 4,233 to 8,254. Four order cases rise from 35,447 to 111,973, distinct ELF bytes from 15,760 to 15,840 and peak touched bytes from 12,288 to 16,384. Full identity and receipt checks changed. | Compare equivalent guards and selected groups before calling this a compiler regression. Keep full identity checks and rerun the failure cases with any optimization. |
+| ICKB-06 | Evidence tooling · open | Export inherits compiler `80707f96` while the actual replay used `3ebcd53b`. Context hashes vary. Legacy failure zeros cannot measure rejection cost. The historic `PROVEN` bit has a limited scope. | Pin the actual producer separately, retain raw context hashes, label unavailable metrics and require independent review of any promoted candidate. |
+| ICKB-07 | Logic model · open | Successful zero-quantity probes conflict with a positive quantity guard in the whole model. `receipt_owner` compares `claimed_owner` with itself. The manifest excludes the owner-auth witness payload. | Exercise actual receipt layout, zero and nonzero quantities, wrong-owner and witness cases on the complete entry. Require authorization evidence independent of caller assertions. |
+| ICKB-08 | Limit Order model · open | Model fulfilments require Type role while the differential program executes a Lock. Wide product-sum checks leave `u128` intermediates in minimum-fill arithmetic. Twenty-eight upstream value checks cover one predicate. | Match deployed roles, capacity accounting and direction checks. Exercise minimum fill at wide boundaries and all excluded vectors with explicit construction or rejection evidence. |
+| ICKB-09 | Owned-Owner model · open | `owned_unlock` assumes two protected group inputs. Pair probes use distinct Lock and Type roles. Passing strict metadata checks does not exercise this spend. | Bind real group members, lock args, signed distance, OutPoints, type and data constraints. Execute complete pair creation and spend including malformed cases. |
+| ICKB-10 | ProtocolBundle / Recipe · open | No iCKB package, deployment-bound bundle or signed Recipe replay is provided by the benchmark. Thirty reference rows use patched DAO identity. Probe success cannot authorize a foreign ELF. | Require package and lock identity, independent artifact or external evidence, unmodified deployments and complete input, output, dependency and witness claims. Resolve one transaction per chain state and test missing, conflicting and reused resources. |
+| ICKB-11 | Test isolation · mitigated | Sharing a Cargo target across the two historical snapshots with the same package version reused the 105-test binary. The closure inventory should run 218. | Discarded the shared-target run. Use separate targets and assert inventories. Keep `ickb_diff` serial per the [resource boundary](https://github.com/CellScript-Labs/CellScript/blob/1f465296582894c0269e890a6fd05c8f9fc1e1b8/docs/CELLSCRIPT_TEST_RESOURCE_BOUNDARY.md). |
+| ICKB-12 | Upstream fixtures · external | Both `f7bbf7fe` tests disagree with their release binary. Later audit and current upstream suites pass. The exhaustive and fetched-chain jobs did not run. | Keep the original failures reproducible with `CAPSULE_TEST_ENV=release`. Track additional chain and exhaustive evidence separately from CellScript comparisons. |
+| ICKB-13 | Package tooling · existing lint | Strict Clippy for the iCKB targets stops at `src/package/local_dependencies.rs:209` on `collapsible_if`, outside the migration changes. | Re-run the two targets with `-D warnings` after the package owner addresses the lint. |
+
+### First reported CellScript-side exits
+
+| Scenario | 0.17 → current | Normalized input from 0.17 |
+| --- | --- | --- |
+| DAO witness input type missing / empty | 42 → 67 / 42 → 2 | Same |
+| Order wrong asset, CKB to UDT / UDT to CKB | 42 → 38 / 52 → 38 | Same |
+| Receipt group wrong xUDT binding | 48 → -52 | Changed |
+| Second receipt malformed | 37 → 38 | Changed |
+| Owned-Owner related type hash mismatch, input / output | 46 → 38 / 46 → 38 | Changed |
+
+The closure comparison retains the two DAO differences and the xUDT
+difference on equal normalized hashes. In the wrong-binding case a changed
+Script hash affects Type group order. Isolated replay still observes
+CellScript exit 48 at 8,652 cycles and xUDT exit -52 at 18,097 cycles.
+The earlier 8,706-cycle observation belongs to a different compiler.
+
+## Triage and standalone retest
+
+**High** ICKB-02, 03, 07, 08, 09 and 10 affect production acceptance. **Medium** ICKB-04, 05, 06, 11 and 12 affect compatibility or evidence quality. **Low** ICKB-01 and 13 describe historical source and lint maintenance.
+
+Use `./scripts/check.sh` for the current pin and the referenced historical procedure for the older snapshots. The standalone exporter now records the actual compiler from `compiler.rev`. Its comparison preserves the original producer and strips dynamic context hashes in memory only. The nine strict findings persist. The historical compiler checkout lint in ICKB-13 is outside the translated sources.
+
+## Native library feature selection · High · Open
+
+**Compiler** [1f465296](https://github.com/CellScript-Labs/CellScript/commit/1f465296582894c0269e890a6fd05c8f9fc1e1b8), package 0.33.0-alpha.2, Rust 1.97.1, Linux x86-64.
+
+A downstream Rust consumer enabling only `vm-runner` with default features disabled fails before compiling the protocol. An isolated empty consumer reproduced 246 compiler errors, including missing imports of base64, clap and colored. The expected outcome is either a working native library or one precise unsupported-feature diagnostic. This repository enables `cli` and `vm-runner` explicitly. CLI integration is a build dependency even when the consumer only needs compilation and VM execution.
+
+See the [unfiled issue candidate and minimal reproducer](docs/ISSUE_NATIVE_FEATURES.md). Test the supported library feature combinations in isolation and gate CLI-only imports consistently. The same build configuration is used by all ten initial projects.

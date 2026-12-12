@@ -1,0 +1,9 @@
+# Attribution
+
+The new code in this repository is licensed under [MIT](LICENSE). Existing works and external dependencies retain their own notices and terms.
+
+iCKB is the work of Phroi and the iCKB contributors. See [the reference tree](https://github.com/ickb/contracts/tree/567e95c96883b3daa69ba6ad41f89b4df4f1cd46) and the [author history](https://github.com/ickb/contracts/commits/567e95c96883b3daa69ba6ad41f89b4df4f1cd46). MIT, as recorded in the upstream LICENSE.
+
+The three `src/*.cell` files are preserved from the [CellScript equivalence project](https://github.com/CellScript-Labs/cellscript-ickb-equivalence/tree/9120a799eec0636f863fc11617a6e5f37bae1505/ickb_specs). Its contributors include yosei-tsukifune, Tawan, Arthur and Arthur Zhang. Its full history and historical evidence remain at the original remote. The Rust benchmark harness derives from the [CellScript test suite](https://github.com/CellScript-Labs/CellScript/tree/1f465296582894c0269e890a6fd05c8f9fc1e1b8/tests) under its [MIT notice](licenses/CellScript-MIT). The numeric TSVs project public iCKB test vectors. See [iCKB's license](licenses/iCKB-MIT). Original binaries and fixture data are fetched from the historical repository and retain their respective terms.
+
+The frozen release binaries are treated as foreign dependencies. The Rust script suite, DAO, secp256k1, xUDT, Molecule layouts and signed MetaPoint distances remain visible in the evidence.

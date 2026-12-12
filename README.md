@@ -1,0 +1,42 @@
+# iCKB in CellScript
+
+**Experimental research.** Three migrated models and 187 paired historical scenarios. Seven Logic and two Limit Order proof obligations remain open. Do not use these artifacts to control funds.
+
+| Reference | Identity |
+| --- | --- |
+| Original project | [ickb/contracts](https://github.com/ickb/contracts) at [`567e95c96883b3daa69ba6ad41f89b4df4f1cd46`](https://github.com/ickb/contracts/tree/567e95c96883b3daa69ba6ad41f89b4df4f1cd46) |
+| Original authors | Phroi and the iCKB contributors · [Full upstream history](https://github.com/ickb/contracts/commits/567e95c96883b3daa69ba6ad41f89b4df4f1cd46) |
+| Upstream license | MIT, as recorded in the upstream LICENSE |
+| New implementation | [MIT](LICENSE) · [Attribution and scope](NOTICE.md) |
+| Compiler | [CellScript `1f465296`](https://github.com/CellScript-Labs/CellScript/commit/1f465296582894c0269e890a6fd05c8f9fc1e1b8), Edition 2027, authoring v14 |
+
+## Maintainer Invitation
+
+This repository is an independent CellScript implementation of the original protocol, developed as part of the CellScript Grand Translation Programme.
+
+We warmly invite the original authors and maintainers to claim this implementation, contribute to its development, or take over its long-term maintenance. Should the original team wish to adopt the project, we would be happy to arrange maintainer access, hand over maintenance responsibilities and, where mutually agreed, transfer the repository to their preferred GitHub organisation.
+
+We would also be happy to continue supporting the implementation through improvements to CellScript, its compiler and associated developer tools.
+
+Until such an arrangement is established, this repository remains an independent research implementation. It does not imply endorsement by or affiliation with the original protocol team.
+
+## What runs today
+
+The migration retains the Logic, Limit Order and Owned-Owner models and the existing double-sided transaction experiments. Receipt conversion and the order value predicate also run against the latest upstream vectors.
+
+[CellScript source](src) · [Original entry](https://github.com/ickb/contracts/blob/567e95c96883b3daa69ba6ad41f89b4df4f1cd46/scripts/contracts/ickb_logic/src/entry.rs) · [Evidence and limits](docs/EQUIVALENCE.md) · [CellScript feedback](CELLSCRIPT_FEEDBACK.md)
+
+Complete production entry coverage, owner authorization, the token layout, two order transitions and the deployment-bound package remain open. The matrix executes scenario programs separately from the three model ELFs.
+
+## Reproduce
+
+On Linux x86-64, install Git, Bash, Rust via rustup, a C toolchain and standard build tools, plus jq. The first run needs network access.
+
+```bash
+rustup toolchain install 1.97.1 --profile minimal
+./scripts/check.sh
+```
+
+The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The ignored exporter runs explicitly and compares a fresh unapproved candidate against the preserved matrix. See [handover notes](docs/HANDOVER.md) before changing a pin.
+
+For a separate cross-check against the original release bytes, vector generator and pinned upstream test suite, also install Rust 1.95.0 and run `./scripts/upstream.sh`. This leaves the upstream sources unmodified.

@@ -1,0 +1,197 @@
+{
+  "claim_scope": "Historical comparisons and measured group identity only",
+  "matrices": {
+    "archive_main": {
+      "changed_exits": [
+        {
+          "earlier_exit": 42,
+          "later_exit": 2,
+          "same_fixture": true,
+          "scenario": "differential: DAO empty witness input_type original vs CellScript agree"
+        },
+        {
+          "earlier_exit": 42,
+          "later_exit": 67,
+          "same_fixture": true,
+          "scenario": "differential: DAO missing witness input_type original vs CellScript agree"
+        },
+        {
+          "earlier_exit": -4,
+          "later_exit": 11,
+          "same_fixture": true,
+          "scenario": "differential: deposit long DAO data original vs CellScript agree"
+        },
+        {
+          "earlier_exit": -19,
+          "later_exit": 11,
+          "same_fixture": true,
+          "scenario": "differential: deposit nonzero DAO data original vs CellScript agree"
+        },
+        {
+          "earlier_exit": -4,
+          "later_exit": 11,
+          "same_fixture": true,
+          "scenario": "differential: deposit short DAO data original vs CellScript agree"
+        },
+        {
+          "earlier_exit": 48,
+          "later_exit": -52,
+          "same_fixture": true,
+          "scenario": "differential: receipt group wrong xUDT args original vs CellScript agree"
+        }
+      ],
+      "excluded_accepts": [],
+      "matched_accepts": 37,
+      "same_fixture": 183,
+      "stored_production_claim": true,
+      "stored_status": "PROVEN",
+      "total": 187
+    },
+    "closure": {
+      "changed_exits": [
+        {
+          "earlier_exit": 42,
+          "later_exit": 2,
+          "same_fixture": true,
+          "scenario": "differential: DAO empty witness input_type original vs CellScript agree"
+        },
+        {
+          "earlier_exit": 42,
+          "later_exit": 67,
+          "same_fixture": true,
+          "scenario": "differential: DAO missing witness input_type original vs CellScript agree"
+        },
+        {
+          "earlier_exit": 48,
+          "later_exit": -52,
+          "same_fixture": true,
+          "scenario": "differential: receipt group wrong xUDT args original vs CellScript agree"
+        }
+      ],
+      "excluded_accepts": [],
+      "matched_accepts": 37,
+      "same_fixture": 183,
+      "stored_production_claim": true,
+      "stored_status": "PROVEN",
+      "total": 187
+    },
+    "release_017": {
+      "changed_exits": [
+        {
+          "earlier_exit": 42,
+          "later_exit": 2,
+          "same_fixture": true,
+          "scenario": "differential: DAO empty witness input_type original vs CellScript agree"
+        },
+        {
+          "earlier_exit": 42,
+          "later_exit": 67,
+          "same_fixture": true,
+          "scenario": "differential: DAO missing witness input_type original vs CellScript agree"
+        },
+        {
+          "earlier_exit": 52,
+          "later_exit": 38,
+          "same_fixture": true,
+          "scenario": "differential: limit order UDT-to-CKB wrong asset original vs CellScript agree"
+        },
+        {
+          "earlier_exit": 42,
+          "later_exit": 38,
+          "same_fixture": true,
+          "scenario": "differential: limit order wrong asset original vs CellScript agree"
+        },
+        {
+          "earlier_exit": 46,
+          "later_exit": 38,
+          "same_fixture": false,
+          "scenario": "differential: owned-owner output related type hash mismatch original vs CellScript agree"
+        },
+        {
+          "earlier_exit": 46,
+          "later_exit": 38,
+          "same_fixture": false,
+          "scenario": "differential: owned-owner related type hash mismatch original vs CellScript agree"
+        },
+        {
+          "earlier_exit": 37,
+          "later_exit": 38,
+          "same_fixture": false,
+          "scenario": "differential: receipt group second malformed receipt data original vs CellScript agree"
+        },
+        {
+          "earlier_exit": 48,
+          "later_exit": -52,
+          "same_fixture": false,
+          "scenario": "differential: receipt group wrong xUDT args original vs CellScript agree"
+        }
+      ],
+      "excluded_accepts": [
+        "differential: mint from receipt original vs CellScript agree",
+        "differential: receipt group exact mint original vs CellScript agree"
+      ],
+      "matched_accepts": 11,
+      "same_fixture": 56,
+      "stored_production_claim": false,
+      "stored_status": "NOT_PROVEN",
+      "total": 75
+    }
+  },
+  "measured_groups": {
+    "closure_accepts": {
+      "earlier": {
+        "cases": 37,
+        "cycles": 736500,
+        "groups": 38,
+        "peak_stack": 67824,
+        "peak_touched": 24576,
+        "unique_elf_bytes": 252576
+      },
+      "public": {
+        "cases": 37,
+        "cycles": 576674,
+        "groups": 38,
+        "peak_stack": 2944,
+        "peak_touched": 16384,
+        "unique_elf_bytes": 94912
+      }
+    },
+    "release_017_comparable_guards": {
+      "earlier": {
+        "cases": 6,
+        "cycles": 90543,
+        "groups": 7,
+        "peak_stack": 67168,
+        "peak_touched": 16384,
+        "unique_elf_bytes": 36448
+      },
+      "public": {
+        "cases": 6,
+        "cycles": 72105,
+        "groups": 7,
+        "peak_stack": 1632,
+        "peak_touched": 12288,
+        "unique_elf_bytes": 12416
+      }
+    },
+    "release_017_matched_accepts": {
+      "earlier": {
+        "cases": 11,
+        "cycles": 130223,
+        "groups": 12,
+        "peak_stack": 67168,
+        "peak_touched": 16384,
+        "unique_elf_bytes": 58968
+      },
+      "public": {
+        "cases": 11,
+        "cycles": 192332,
+        "groups": 12,
+        "peak_stack": 2848,
+        "peak_touched": 16384,
+        "unique_elf_bytes": 32584
+      }
+    }
+  },
+  "production_equivalence_claim": false
+}

@@ -1,6 +1,8 @@
 # Reproducing the iCKB comparison
 
 
+[Run the group comparison with the public compiler](HISTORY.md) for the self-contained path. The instructions below document the original measurements.
+
 > Historical method. The local compiler revision 3ebcd53b was unavailable
 > from the public remote at review time. Use the [standalone check](../README.md)
 > for the public compiler pin. The transcript below documents the original

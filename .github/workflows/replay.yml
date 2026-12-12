@@ -12,6 +12,7 @@ jobs:
           persist-credentials: false
       - run: rustup toolchain install 1.97.1 --profile minimal
       - run: ./scripts/check.sh
+      - run: ./scripts/history.sh
       - run: rustup toolchain install nightly-2023-12-04 --profile minimal --target riscv64imac-unknown-none-elf
       - run: sudo apt-get update && sudo apt-get install -y clang llvm
       - run: ./scripts/compare-settlement.sh

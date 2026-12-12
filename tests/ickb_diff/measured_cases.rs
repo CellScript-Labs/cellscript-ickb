@@ -3,8 +3,11 @@
 macro_rules! measured_cases {
     ($(fn $name:ident() $body:block)*) => {
         $(#[test] fn $name() $body)*
+        fn measured_inventory() -> impl Iterator<Item = (&'static str, fn())> {
+            [$( (stringify!($name), $name as fn()), )*].into_iter()
+        }
         fn run_all_measured_cases() {
-            for case in [$($name as fn(),)*] { case(); }
+            for (_, case) in measured_inventory() { case(); }
         }
     };
 }

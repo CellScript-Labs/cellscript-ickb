@@ -236,7 +236,7 @@ fn run_cellscript_dao_withdrawal_with_program(
     };
     let mut tx_builder = ckb_testtool::ckb_types::core::TransactionBuilder::default()
         .input(packed::CellInput::new_builder().previous_output(withdrawing_out_point).since(input_since).build())
-        .cell_dep(packed::CellDep::new_builder().out_point(cellscript_out_point).dep_type(DepType::Code).build())
+        .cell_dep(packed::CellDep::new_builder().out_point(cellscript_out_point.clone()).dep_type(DepType::Code).build())
         .output(outputs[0].clone())
         .output_data(outputs_data[0].clone().pack())
         .witness(witness.as_bytes().pack());
@@ -268,6 +268,7 @@ fn run_cellscript_dao_withdrawal_with_program(
     let tx = tx_builder.build();
     let tx = context.complete_tx(tx);
 
+    group_history::observe(&mut context, &tx, &cellscript_out_point, &cellscript_elf);
     let run = side_run_from_result(
         context.verify_tx(&tx, ORIGINAL_DAO_MAX_CYCLES),
         &tx,
@@ -528,7 +529,7 @@ fn run_cellscript_dao_two_input_withdrawal(output_capacity: u64, mode: DaoTwoInp
                 .since(ORIGINAL_DAO_WITHDRAW_PHASE2_MATURE_SINCE)
                 .build(),
         )
-        .cell_dep(packed::CellDep::new_builder().out_point(cellscript_out_point).dep_type(DepType::Code).build())
+        .cell_dep(packed::CellDep::new_builder().out_point(cellscript_out_point.clone()).dep_type(DepType::Code).build())
         .header_dep(withdraw_header_hash)
         .header_dep(deposit_header_hash)
         .output(outputs[0].clone())
@@ -542,6 +543,7 @@ fn run_cellscript_dao_two_input_withdrawal(output_capacity: u64, mode: DaoTwoInp
     let tx = tx_builder.witness(first_witness.as_bytes().pack()).witness(second_witness.as_bytes().pack()).build();
     let tx = context.complete_tx(tx);
 
+    group_history::observe(&mut context, &tx, &cellscript_out_point, &cellscript_elf);
     let run = side_run_from_result(
         context.verify_tx(&tx, ORIGINAL_DAO_MAX_CYCLES),
         &tx,
@@ -849,7 +851,7 @@ fn run_cellscript_dao_three_input_withdrawal(
     let outputs = vec![output];
     let outputs_data = vec![Bytes::default()];
     let mut tx_builder = ckb_testtool::ckb_types::core::TransactionBuilder::default()
-        .cell_dep(packed::CellDep::new_builder().out_point(cellscript_out_point).dep_type(DepType::Code).build())
+        .cell_dep(packed::CellDep::new_builder().out_point(cellscript_out_point.clone()).dep_type(DepType::Code).build())
         .header_dep(withdraw_header_hash)
         .header_dep(deposit_header_hash)
         .output(outputs[0].clone())
@@ -871,6 +873,7 @@ fn run_cellscript_dao_three_input_withdrawal(
     }
     let tx = context.complete_tx(tx_builder.build());
 
+    group_history::observe(&mut context, &tx, &cellscript_out_point, &cellscript_elf);
     let run = side_run_from_result(
         context.verify_tx(&tx, ORIGINAL_DAO_MAX_CYCLES),
         &tx,

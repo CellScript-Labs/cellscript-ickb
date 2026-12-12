@@ -14,6 +14,8 @@ The public build uses a different, published compiler revision. See the
 
 [Replay instructions](ICKB_REPLAY.md) · [Per-group measurements](ickb-groups.tsv) · [Project feedback](../CELLSCRIPT_FEEDBACK.md)
 
+The [public group replay](HISTORY.md) subsequently reproduced the 38 selected success-group measurements at 1f465296. That comparison is limited to the observed scenario programs.
+
 ## Which baseline answers which question?
 
 The [historical report](https://github.com/CellScript-Labs/cellscript-ickb-equivalence/blob/9120a799eec0636f863fc11617a6e5f37bae1505/docs/CELLSCRIPT_0_17_ICKB_FINAL_REPORT.md)

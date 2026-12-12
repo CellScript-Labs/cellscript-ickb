@@ -66,6 +66,7 @@ fn run_cellscript_limit_order_fulfillment_with_master_binding_and_output_data_mo
     );
     let occupied_capacity_shannons = occupied_capacity_shannons(&outputs, &outputs_data);
     let fee_shannons = fee_shannons(LIMIT_ORDER_INPUT_CAPACITY, &outputs);
+    group_history::observe(&mut context, &tx, &cellscript_out_point, &cellscript_elf);
     let run = side_run_from_result(context.verify_tx(&tx, LIMIT_ORDER_MAX_CYCLES), &tx, occupied_capacity_shannons, fee_shannons);
     (run, cellscript_elf, auxiliary_type_sha256)
 }
@@ -209,6 +210,7 @@ fn run_cellscript_limit_order_udt_to_ckb_fulfillment_with_master_binding_and_out
     );
     let occupied_capacity_shannons = occupied_capacity_shannons(&outputs, &outputs_data);
     let fee_shannons = fee_shannons(LIMIT_ORDER_INPUT_CAPACITY + LIMIT_ORDER_UDT_TO_CKB_FUNDING_CAPACITY, &outputs);
+    group_history::observe(&mut context, &tx, &cellscript_out_point, &cellscript_elf);
     let run = side_run_from_result(context.verify_tx(&tx, LIMIT_ORDER_MAX_CYCLES), &tx, occupied_capacity_shannons, fee_shannons);
     (run, cellscript_elf, auxiliary_type_sha256)
 }

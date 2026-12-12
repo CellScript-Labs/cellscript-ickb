@@ -223,6 +223,7 @@ fn run_cellscript_deposit_phase1_with_input_capacity_program_receipt_data_and_al
     let tx = context.complete_tx(tx);
     let occupied_capacity_shannons = occupied_capacity_shannons(&outputs, &outputs_data);
     let fee_shannons = fee_shannons(input_capacity, &outputs);
+    group_history::observe(&mut context, &tx, &cellscript_out_point, &cellscript_elf);
     let run = side_run_from_result(context.verify_tx(&tx, DEPOSIT_PHASE1_MAX_CYCLES), &tx, occupied_capacity_shannons, fee_shannons);
     (run, cellscript_elf)
 }
@@ -521,6 +522,7 @@ fn run_cellscript_mint_from_receipt_with_header_dep_and_receipt_data_mode(
     let tx = context.complete_tx(tx);
     let occupied_capacity_shannons = occupied_capacity_shannons(&outputs, &outputs_data);
     let fee_shannons = fee_shannons(MINT_RECEIPT_INPUT_CAPACITY, &outputs);
+    group_history::observe(&mut context, &tx, &cellscript_out_point, &cellscript_elf);
     let run =
         side_run_from_result(context.verify_tx(&tx, MINT_FROM_RECEIPT_MAX_CYCLES), &tx, occupied_capacity_shannons, fee_shannons);
     (run, cellscript_elf)
@@ -643,6 +645,7 @@ fn run_cellscript_receipt_group_mint(
     let tx = context.complete_tx(tx);
     let occupied_capacity_shannons = occupied_capacity_shannons(&outputs, &outputs_data);
     let fee_shannons = fee_shannons(MINT_RECEIPT_INPUT_CAPACITY * 2, &outputs);
+    group_history::observe(&mut context, &tx, &cellscript_out_point, &cellscript_elf);
     let run =
         side_run_from_result(context.verify_tx(&tx, MINT_FROM_RECEIPT_MAX_CYCLES), &tx, occupied_capacity_shannons, fee_shannons);
     if matches!(xudt_binding, MintXudtBinding::WrongOwnerHash) {

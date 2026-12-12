@@ -53,3 +53,7 @@ include!("ickb_diff/dao_withdrawal_fixtures.rs");
 include!("ickb_diff/mint_from_receipt_fixtures.rs");
 include!("ickb_diff/owned_owner_fixtures.rs");
 include!("ickb_diff/limit_order_fixtures.rs");
+#[path = "../.deps/cellscript/tests/support/cost_trace.rs"]
+mod cost_trace;
+#[path = "ickb_diff/group_history.rs"]
+mod group_history;

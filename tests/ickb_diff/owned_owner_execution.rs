@@ -34,6 +34,7 @@ fn run_cellscript_owned_owner(owner_relative_distance: i32) -> (DepositPhase1Sid
         build_owned_owner_tx(&mut context, &cellscript_script, &withdrawal_type_script, &always_success_lock, owner_relative_distance);
     let occupied_capacity_shannons = occupied_capacity_shannons(&outputs, &outputs_data);
     let fee_shannons = fee_shannons(OWNED_OWNER_INPUT_CAPACITY * 2, &outputs);
+    group_history::observe(&mut context, &tx, &cellscript_out_point, &cellscript_elf);
     let run = side_run_from_result(context.verify_tx(&tx, OWNED_OWNER_MAX_CYCLES), &tx, occupied_capacity_shannons, fee_shannons);
     (run, cellscript_elf, auxiliary_type_artifact_sha256)
 }
@@ -78,6 +79,7 @@ fn run_cellscript_owned_owner_output_pair(owner_relative_distance: i32) -> (Depo
     );
     let occupied_capacity_shannons = occupied_capacity_shannons(&outputs, &outputs_data);
     let fee_shannons = fee_shannons(OWNED_OWNER_OUTPUT_CAPACITY, &outputs);
+    group_history::observe(&mut context, &tx, &cellscript_out_point, &cellscript_elf);
     let run = side_run_from_result(context.verify_tx(&tx, OWNED_OWNER_MAX_CYCLES), &tx, occupied_capacity_shannons, fee_shannons);
     (run, cellscript_elf, auxiliary_type_artifact_sha256)
 }

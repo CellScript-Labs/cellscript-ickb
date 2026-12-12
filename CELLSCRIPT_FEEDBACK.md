@@ -110,3 +110,29 @@ Rows below are one-based positions in the paired array. Only differing exits are
 At 1f465296 the [local node](docs/SIGNED_NODE.md) accepted the exact materialized settlement after two signed orders. This narrows ICKB-10 for the order path. The live run retains a foreign xUDT verifier and does not establish a signed Recipe for the whole protocol.
 
 After preparation, run `cargo test --locked --manifest-path node/Cargo.toml` on Rust 1.97.1. As in [the Nervina runner](https://github.com/CellScript-Labs/cellscript-nervina-dex/blob/2b8dfef792685256ae507d7c6b1dfc1036c25c5c/CELLSCRIPT_FEEDBACK.md), the compiler emits a deprecated GenericArray::as_slice warning in src/cli/commands.rs at line 1402. Both offline tests pass. Review the supported digest slice API to keep downstream builds warning-free.
+
+## ICKB-09 follow-up · Separate native entry
+
+The [new program](src/pair.cell) verifies the two roles on the actual raw data. [All 48 pairs](docs/PAIR.md) agree on verdicts and numeric exits, including 24 separate claim Type measurements. The original model and its witness assumptions remain preserved. Node replay and independent role admission for the new entry remain open.
+
+## ICKB-14 · Medium · Prefix reads through the MetaPoint helper
+
+**Compiler** [1f465296](https://github.com/CellScript-Labs/CellScript/commit/1f465296582894c0269e890a6fd05c8f9fc1e1b8), Rust 1.97.1. An initial implementation used the generic filtered helper on both sides. The upstream suite passed 29 of 53. Twenty-one failures involved different error codes. Three valid scenarios failed with 34, including the two trailing-byte tests and an owner with additional order data.
+
+For a focused reproduction, use the following call in a copy of the `verify` action before checking outputs. Use the [DAO Script hash](docs/PAIR.md) as the `Hash` value. Run the `trailing` request in [the harness](tests/pair.rs) with a six-byte owner payload `ff ff ff ff 51 25`. Compare with the four-byte prefix alone. Use the analogous `source::input(0)` call on the claim.
+
+```cell
+ckb::require_type_lock_metapoint_pairs_from_i32_data_filtered(source::output(0), 0, dao_hash, 2);
+```
+
+The pinned Rust reader accepts a complete i32 prefix. The helper rejected the longer data with 34. The [current entry](src/pair.cell) explicitly checks a minimum size and reads `cell_data_u32_le` before interpreting the signed distance. The result is 0 on both sides. Clarify the exact-length and prefix contracts in the generic helper documentation and test both syscall length paths. No relaxation of unrelated data constraints is requested.
+
+## ICKB-15 · Medium · Pair verification cost
+
+Run `./scripts/check.sh` and [the isolated compiler comparison](scripts/review-pair.sh) on the two pinned builds. The same 48 primary groups cost 1,472 additional cycles in total on 3ebcd53b. ELF size grew by 56 bytes, peak stack by 1,216 bytes and runtime ProofPlan count by 13. All exits match. Compare frame allocation and lowering while retaining all provenance checks. The [per-row comparison](docs/PAIR.md#compiler-comparison) isolates this regression from protocol changes.
+
+The implementation itself also has an independent scaling limit. The first nested scan exceeded the upstream 500-claim cycle limit. The linear path now passes that case. Arbitrary permutations still use repeated scans. Measure bounded ordered collections against that path before selecting a replacement. The remaining allocator-specific difference is recorded in [the full comparison](docs/PAIR.md#upstream-replay).
+
+## ICKB-16 · Medium · Numeric business exits and bundle metadata
+
+With 1f465296, compare the `short` case in [the pair test](tests/pair.rs) with `src/pair.cell`. Explicit `u64` returns preserve the upstream value 4 for malformed data. The same integer can identify a generated runtime error on a different path. The SDK should report the verified location and exit origin before assigning a diagnostic name. The [order comparison](docs/MATCH_ORDER.md) still has numeric differences. Preserving upstream codes requires explicit control flow and does not prove their meaning to a client.

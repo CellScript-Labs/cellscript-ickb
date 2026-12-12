@@ -1,0 +1,66 @@
+{
+  "context_reads": [
+    {
+      "source": {
+        "kind": "current-script"
+      },
+      "access": "script"
+    },
+    {
+      "source": {
+        "kind": "input"
+      },
+      "access": "cardinality"
+    },
+    {
+      "source": {
+        "kind": "input"
+      },
+      "access": "cell-data"
+    },
+    {
+      "source": {
+        "kind": "input"
+      },
+      "access": "lock-script"
+    },
+    {
+      "source": {
+        "kind": "input"
+      },
+      "access": "out-point"
+    },
+    {
+      "source": {
+        "kind": "input"
+      },
+      "access": "type-script"
+    },
+    {
+      "source": {
+        "kind": "output"
+      },
+      "access": "cardinality"
+    },
+    {
+      "source": {
+        "kind": "output"
+      },
+      "access": "cell-data"
+    },
+    {
+      "source": {
+        "kind": "output"
+      },
+      "access": "lock-script"
+    },
+    {
+      "source": {
+        "kind": "output"
+      },
+      "access": "type-script"
+    }
+  ],
+  "lifecycle_ops": [],
+  "process_ops": []
+}

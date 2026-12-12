@@ -11,3 +11,7 @@
 Use the checked header from a committed deposit for the later mint. Reserve each xUDT allocation once, keep the receipt, DAO, owner and order Script groups distinct and handle withdrawal maturity in another transaction.
 
 This deposit path is still open. For the two-Lock order path, run the [signed node test](SIGNED_NODE.md) on a disposable chain. Confirm the verifier identities, recover both posting signatures and compare the materialized settlement with the committed transaction. The [two-mode Recipe](ASSURANCE.md) remains a separate experiment.
+
+## Owned-Owner identity
+
+Keep the [native pair results](PAIR.md) separate from the legacy model. Run `./scripts/pair-upstream.sh` to inspect the preserved failure report. Compare the actual original and translated code hashes before building any new Owner Type or Owned Lock. An existing withdrawal remains bound to the program that created its pair. Require separate live node, signature, maturity and migration review before considering any replacement.

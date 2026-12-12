@@ -1,6 +1,6 @@
 # iCKB in CellScript
 
-**Experimental research.** Three migrated models, 187 historical pairs and 31 separate native Lock pairs. Seven Logic and two Limit Order proof obligations remain open. Do not use these artifacts to control funds.
+**Experimental research.** Three migrated models, 187 historical pairs, 31 native order pairs and 48 native Owned-Owner pairs. Seven Logic and two Limit Order proof obligations remain open. Do not use these artifacts to control funds.
 
 | Reference | Identity |
 | --- | --- |
@@ -21,6 +21,8 @@ We would also be happy to continue supporting the implementation through improve
 Until such an arrangement is established, this repository remains an independent research implementation. It does not imply endorsement by or affiliation with the original protocol team.
 
 ## What runs today
+
+[Owned-Owner](docs/PAIR.md) uses one [program](src/pair.cell) for both Lock and Type. It matches all 48 local pairs with unmodified reference and DAO binaries. All 53 upstream Owned-Owner tests pass. The [whole replacement suite](docs/pair-upstream.tsv) retains two failures involving deployment identity and a Rust allocator limit.
 
 [Signed orders on CKB 0.207.0](docs/SIGNED_NODE.md) cover joint posting, atomic settlement and a signed transfer of the received test tokens. The two replacement Locks settle through a ProtocolBundle bound to the local deployment. Run `./scripts/node.sh` with the linked prerequisites.
 
@@ -47,4 +49,4 @@ rustup toolchain install 1.97.1 --profile minimal
 
 The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The ignored exporter runs explicitly and compares a fresh unapproved candidate against the preserved matrix. See [handover notes](docs/HANDOVER.md) before changing a pin.
 
-For a separate cross-check against the original release bytes, vector generator and pinned upstream test suite, also install Rust 1.95.0 and run `./scripts/upstream.sh`. This leaves the upstream sources unmodified.
+For a separate cross-check against the original release bytes, vector generator and pinned upstream test suite, also install Rust 1.95.0 and run `./scripts/upstream.sh`. This leaves the upstream sources unmodified. The additional `./scripts/pair-upstream.sh` runs the [replacement experiment](docs/PAIR.md#upstream-replay) and returns a failing status for the two open differences.

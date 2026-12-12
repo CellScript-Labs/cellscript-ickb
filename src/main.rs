@@ -5,10 +5,11 @@ use sha2::{Digest, Sha256};
 use std::fs;
 
 fn main() {
-    for name in ["ickb_logic", "limit_order", "owned_owner", "match_order"] {
+    for name in ["ickb_logic", "limit_order", "owned_owner", "match_order", "pair"] {
         let src = format!("src/{name}.cell");
         let file = Utf8Path::new("target/artifacts").join(format!("{name}.elf"));
-        let opts = CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() };
+        let opts =
+            CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() };
         let program = if name == "match_order" {
             cellscript::compile_path_with_executable_surface_policy(
                 src.as_str(),
@@ -16,6 +17,8 @@ fn main() {
                 Some(cellscript::CompileEntryScope::Lock("unlock".into())),
                 cellscript::ExecutableSurfacePolicy::DenyFailClosed,
             )
+        } else if name == "pair" {
+            cellscript::compile_file_with_entry_action(src.as_str(), opts, "verify")
         } else {
             cellscript::compile_file(src.as_str(), opts)
         }
@@ -41,6 +44,10 @@ fn main() {
             program.metadata.runtime.proof_plan.len(),
             strict.issue_count
         );
+        if name == "pair" {
+            program.validate().unwrap();
+            assert_eq!(strict.issue_count, 0, "{:?}", strict.issues);
+        }
         for issue in strict.issues {
             println!("  {issue:?}");
         }

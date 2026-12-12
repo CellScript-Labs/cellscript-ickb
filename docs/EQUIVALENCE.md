@@ -12,6 +12,8 @@ The frozen release binaries are treated as foreign dependencies. The Rust script
 
 The [research baseline](https://github.com/CellScript-Labs/cellscript-ickb-equivalence/tree/9120a799eec0636f863fc11617a6e5f37bae1505) stays at its historical commit. This separate repository allows handover of the implementation, tests and build independent of the compiler's worktree. The initial sources match the three pinned files byte for byte.
 
+The new [Owned-Owner replay](PAIR.md) runs both Script roles with the original unmodified DAO identity. All 48 transaction pairs match, including numeric exits. The broader upstream suite retains two differences. These tests have separate evidence from the original 187 rows.
+
 See [native Limit Order replay](MATCH_ORDER.md) for a separate Lock implementation using real order bytes and wide minimum comparisons. The three historical models below remain unchanged.
 
 ## Public compiler replay

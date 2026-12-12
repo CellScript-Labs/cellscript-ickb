@@ -1,0 +1,38 @@
+{
+  "architect": "independent",
+  "cycles": 100559,
+  "developer": "compiled-source",
+  "execution_order": [
+    "limit",
+    "order",
+    "settle"
+  ],
+  "groups": [
+    {
+      "cycles": 36533,
+      "exit": 0,
+      "program": "limit",
+      "sha256": "58814a601d874b886aa53d92fbeb5634d4be25623ee1376c9c312d44068bf7e1",
+      "stack_bytes": 5904,
+      "touched_bytes": 24576
+    },
+    {
+      "cycles": 45327,
+      "exit": 0,
+      "program": "order",
+      "sha256": "24c037e36e4f95ac9afca5bd4124e09fc40a80181aefcb73aff4a44e1cc083b5",
+      "stack_bytes": 5008,
+      "touched_bytes": 20480
+    },
+    {
+      "cycles": 18699,
+      "exit": 0,
+      "program": "xudt",
+      "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+      "stack_bytes": 99312,
+      "touched_bytes": 2002944
+    }
+  ],
+  "raw_transaction_hash": "0x88410848712e04d6b02c406795a37f585b6347e311a27853a0eb1b46e6624918",
+  "tx_bytes": 788
+}

@@ -190,3 +190,9 @@ Local CellScript change `f0eb0bc07` checks the prepared raw hash, serialized has
 Compare a one-shannon shortfall and a one-token-unit shortfall. Replay the wide boundary corpus. Retain the checked arithmetic and test the precedence of ratio and exponent errors before replacing the quotient expressions with a wider intrinsic.
 
 **Performance and maintenance.** Order matching adds 2,904 ELF bytes and 1,648 stack bytes while saving 9,596 accepted cycles in aggregate. The unchanged pair entry has identical costs on the two development builds. The older public build has separate measurements. The strict no-increase target remains open. Measure each new precondition separately before claiming zero overhead. Use the [commands and raw data](research/failure-abi/README.md) to repeat the comparison. The ordinary build cannot run the development comparison until its compiler is available independently.
+
+## Frozen raw witnesses and dual admission
+
+**High impact for composition.** On the public compiler an empty byte slot or a protocol-specific witness cannot be assumed to be a WitnessArgs table. Rewrapping it changes the signed preimage. The [reproduction](research/witness-transport/) uses compiler c4a998a866828cec0de1178e6cda8c3317b345a0. Both admissions preserve 318 slots byte for byte. Each rejects all 226 changed raw commitments. Keep layout selection explicit even for values a table decoder accepts.
+
+One writer, a bound schema, the complete slot commitment and a common signing domain are required for this transport. The 100 already signed raw fields remain immutable. Mutable seal authoring is unresolved. A future implementation must bind the signer and range, preserve every other byte and revalidate the final signed transaction. The two-Lock settlement itself uses ordinary witnesses and independently matches the submitted 788 bytes under both admission policies.

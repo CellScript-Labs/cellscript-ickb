@@ -1,0 +1,105 @@
+{
+  "receipts": [
+    {
+      "slug": "ickb",
+      "rev": "3a4986ea2a7af14fdec059e146207f94ad6c9dbe",
+      "file": "signed.json",
+      "sha256": "527fc1f8c8554365b7a66be595deb55d8f3f0eb5208fb3178852f317be6f2f35"
+    },
+    {
+      "slug": "spore",
+      "rev": "66530d393e85634699f8443100c0ab41577b2ab3",
+      "file": "signed.json",
+      "sha256": "0e53259a78a1fb91b7cc095a3aac88f50a885ff82c8144e42fdccf615b9a87ff"
+    },
+    {
+      "slug": "nervina-dex",
+      "rev": "23183277bace927d818435fdbe2f44e8ea38c29d",
+      "file": "signed.json",
+      "sha256": "e5a8b2816c69303c22e06bd869811507c0cb514eb1eafd804840e4d2b9033eb2"
+    },
+    {
+      "slug": "cobuild",
+      "rev": "3ba3203a60fcfe5edcff053827844055e0875af0",
+      "file": "signed.json",
+      "sha256": "70ce36d5c169f3805744040811636dd3fc41ebb525f4d9439e4885be88d04f05"
+    },
+    {
+      "slug": "fiber",
+      "rev": "716d1ee93906e91cb7296a2afd487214f0b40ada",
+      "file": "signed.json",
+      "sha256": "61aa4ad5384501f8dc89a6c5326ca640fb25e2210f66e634f67ec8d476df2185"
+    },
+    {
+      "slug": "perun",
+      "rev": "6168b632c567f36b3aa2ca7eb573d65f513cd5e1",
+      "file": "signed.json",
+      "sha256": "5f4d38f653ef1494e72d1157bbec1058a6a833c8739813243fb12054035a7085"
+    },
+    {
+      "slug": "rgbpp",
+      "rev": "1a49b4ba56223c74b2ff7eba9361ba63f19606fa",
+      "file": "signed.json",
+      "sha256": "bcc17677d7ba070c4172c7dfc7f36b58119b3310c470e8a807b60becb6db8333"
+    },
+    {
+      "slug": "bitcoin-spv",
+      "rev": "3a552aabf612bd33b1247a3e32189265959c88e4",
+      "file": "signed.json",
+      "sha256": "4c6b6fefc21a864ef73fe41d0a04314466310a1460ba4fff5c300c08103517ce"
+    },
+    {
+      "slug": "quantum-resistant-lock",
+      "rev": "f2f21f2fb370a51f28a8d1631bb000e1666d22ff",
+      "file": "signed.json",
+      "sha256": "6fdeb5ce2703528fd39484b3f6280e92c39a9aba5cdf4feafee194a222863821"
+    },
+    {
+      "slug": "mldsa-falcon",
+      "rev": "51075afcd65d2c98e97fddbaace2a9ab790b5281",
+      "file": "signed-falcon.json",
+      "sha256": "f585e3e392bfbf2d2acfad87e369b6bf8986ef66f2b03c8848051f4108ca6c9e"
+    },
+    {
+      "slug": "mldsa-falcon",
+      "rev": "51075afcd65d2c98e97fddbaace2a9ab790b5281",
+      "file": "signed-fips204.json",
+      "sha256": "899ea2b2379f5c21ffd597594251321b0e36c64f8b5d568d28b959b52b9566a5"
+    },
+    {
+      "slug": "mldsa-falcon",
+      "rev": "51075afcd65d2c98e97fddbaace2a9ab790b5281",
+      "file": "signed.json",
+      "sha256": "c71f8a88371979650449483b6b73390f256701b848f12a40b9df34eac38642c5"
+    }
+  ],
+  "joint": [
+    {
+      "name": "joint",
+      "sha256": "1d382e4514199b716135cab66d902d7d005f91f30c784cd270e9e3ed76dea0bd",
+      "run": 0
+    },
+    {
+      "name": "joint-repeat",
+      "sha256": "d4b779e17236f9211467871872ba26f86f708ff3e3c9be10cc7d726988b5a3de",
+      "run": 1
+    },
+    {
+      "name": "joint",
+      "sha256": "8acf94bb0232454ecba836b369a8098a8922c281507cf799e01e1507e267d468",
+      "run": 2
+    }
+  ],
+  "implementations": {
+    "bitcoin-spv": "318a4d3fba98e1a8e140977620b8522798065985",
+    "cobuild": "0575c0b5878ed6d2aad435c703999e1086f2e93c",
+    "fiber": "c52dc1c0bf416352dd7e3c1aa9eae87583743e41",
+    "ickb": "61e46753dfb0f6941826c3c8e16e64d430875a2a",
+    "mldsa-falcon": "46d07ec8c647811e1e4bfbe868cd4b2f1e5a1c05",
+    "nervina-dex": "8d6a9491635809296aca925b94d1bce6036a50de",
+    "perun": "59920252ff1dda38dc1dd757bfb5b2c1e85e821f",
+    "quantum-resistant-lock": "cde3fb61ca1b29b3aea9158030037ef6ce3f040f",
+    "rgbpp": "7ab308c650ae726cdc3085a0fe9597b3ddc699ac",
+    "spore": "40976c598e1c3b7ca085967071cab70ba8608d8e"
+  }
+}

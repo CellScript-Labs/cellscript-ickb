@@ -4,6 +4,8 @@
 
 **[0.40 Failure ABI experiment](research/failure-abi/)** · 79/79 paired verdicts and numeric exits agree, including 52 rejections. The public baseline below remains pinned for independent reproduction.
 
+[Dual-mode settlement and witness transport](research/witness-transport/) covers one committed 788-byte fill and 318 frozen witness slots from the ten-project study.
+
 | Reference | Identity |
 | --- | --- |
 | Original project | [ickb/contracts](https://github.com/ickb/contracts) at [`567e95c96883b3daa69ba6ad41f89b4df4f1cd46`](https://github.com/ickb/contracts/tree/567e95c96883b3daa69ba6ad41f89b4df4f1cd46) |

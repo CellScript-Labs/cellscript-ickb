@@ -156,3 +156,7 @@ The [public replay](docs/HISTORY.md) at 1f465296 checks the pinned 187-row matri
 ## Owned-Owner compiler comparison · Medium · 2026-12-12
 
 [Reproduction, measurements and replay files](docs/development-040/README.md) cover 48 paired cases. Expected stable verdicts and bounded resource costs on identical sources. Compared with `1f465296`, both local development builds `3ebcd53b` and `5ee88b677` preserved every exit but changed the program and its costs. The two development executables match each other byte for byte. The stack high-water mark rose by 1,216 bytes. Compare live frame slots on the claim path and isolate the first lowering change that adds stack pressure. The public fixtures remain pinned. Their exact cost snapshots reject the development output.
+
+## Witness layout and signing coverage · Integration review
+
+With compiler `1f465296` and the [pinned reference](upstream.rev) run `cargo test --locked --test witness` after preparing the project. The [inventory](docs/witness.json) covers 6 application transactions and 10 slots, including 0 extras. The paired layouts, Lock and Type group positions and archived fingerprints pass. The branch-specific [witness policy](docs/WITNESS.md) lists signing and trust boundaries. The tests concern this corpus. Generic read coverage, conflicting writers and the signing order for new combinations still need review. Record any divergence with the exact upstream payload, reader, signing transcript and independent replay before assigning a compiler regression.

@@ -22,6 +22,8 @@ Until such an arrangement is established, this repository remains an independent
 
 ## What runs today
 
+[Witness handling and review](docs/WITNESS.md) · [Recorded layouts](docs/witness.json)
+
 [Public historical replay](docs/HISTORY.md) reproduces 38 group measurements on 37 successful cases with the public compiler pin. Run `./scripts/history.sh` to repeat them and compare the release, closure and both archive snapshots.
 
 [Owned-Owner](docs/PAIR.md) uses one [program](src/pair.cell) for both Lock and Type. It matches all 48 local pairs with unmodified reference and DAO binaries. All 53 upstream Owned-Owner tests pass. The [whole replacement suite](docs/pair-upstream.tsv) retains two failures involving deployment identity and a Rust allocator limit.

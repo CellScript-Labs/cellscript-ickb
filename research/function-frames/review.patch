@@ -1,0 +1,14 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -331,0 +332 @@
++ "base64 0.22.1",
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -8 +8 @@
+-    for name in ["ickb_logic", "limit_order", "owned_owner", "match_order", "pair"] {
++    for name in ["pair"] {
+--- a/tests/pair.rs
++++ b/tests/pair.rs
+@@ -190 +190 @@
+-    assert_eq!(plan.len(), 17);
++    assert_eq!(plan.len(), 19);

@@ -1,0 +1,207 @@
+{
+  "entry": "pair",
+  "corpus": "pair",
+  "source": "204c1a5e5a37f251477a1585a5f94e9f7a54e29aeb876adb0b1fc53c1989d7d7",
+  "results": {
+    "before": {
+      "sha256": "fead782cf3a5c8407c3f83b8a345c70d5ba5fcf7ff2834d30116d6f6468133ed",
+      "bytes": 12152,
+      "frames": [
+        [
+          "verify",
+          3056,
+          25
+        ],
+        [
+          "empty_args",
+          1392,
+          17
+        ],
+        [
+          "side",
+          3152,
+          165
+        ]
+      ],
+      "facts": "932d14ba5746dbccfb2021d3f9e87d67d76c594d5d87e910d3d830cf1a300648",
+      "proofs": 44,
+      "plan": "db474c3c983257e93521ed201908767f6949b9eeaadb12bbf5cce1e45412e2f0"
+    },
+    "after": {
+      "sha256": "645725743b432a5b50bf46cd3b0f92d96fb97d95b7af5cbac999af47061f6150",
+      "bytes": 12208,
+      "frames": [
+        [
+          "verify",
+          3056,
+          25
+        ],
+        [
+          "empty_args",
+          1392,
+          17
+        ],
+        [
+          "in_order",
+          1904,
+          51
+        ],
+        [
+          "side",
+          2464,
+          114
+        ]
+      ],
+      "facts": "932d14ba5746dbccfb2021d3f9e87d67d76c594d5d87e910d3d830cf1a300648",
+      "proofs": 57,
+      "plan": "0d866dafedce4a6ca1ad553d930351cb93629323d53cdb57e31056f41722e2ff"
+    },
+    "control": {
+      "sha256": "645725743b432a5b50bf46cd3b0f92d96fb97d95b7af5cbac999af47061f6150",
+      "bytes": 12208,
+      "frames": [
+        [
+          "verify",
+          3056,
+          25
+        ],
+        [
+          "empty_args",
+          1392,
+          17
+        ],
+        [
+          "in_order",
+          1904,
+          51
+        ],
+        [
+          "side",
+          2464,
+          114
+        ]
+      ],
+      "facts": "932d14ba5746dbccfb2021d3f9e87d67d76c594d5d87e910d3d830cf1a300648",
+      "proofs": 66,
+      "plan": "fcb3eaab0aa023f07ccc2a15c4adba74799d4b9d9f275de9c63ef2952e09e28b"
+    },
+    "candidate": {
+      "sha256": "05ad915e2b01f80185e39c974bd8c1b5289287f2e6a080d4876edb059357dc02",
+      "bytes": 12064,
+      "frames": [
+        [
+          "verify",
+          2016,
+          25
+        ],
+        [
+          "empty_args",
+          352,
+          17
+        ],
+        [
+          "in_order",
+          864,
+          51
+        ],
+        [
+          "side",
+          1424,
+          114
+        ]
+      ],
+      "facts": "932d14ba5746dbccfb2021d3f9e87d67d76c594d5d87e910d3d830cf1a300648",
+      "proofs": 66,
+      "plan": "fcb3eaab0aa023f07ccc2a15c4adba74799d4b9d9f275de9c63ef2952e09e28b"
+    }
+  },
+  "inventory": [
+    {
+      "label": "public",
+      "elf": 12152,
+      "sha256": "fead782cf3a5c8407c3f83b8a345c70d5ba5fcf7ff2834d30116d6f6468133ed",
+      "all": {
+        "groups": 48,
+        "cycles": 3319476,
+        "stack": 6288,
+        "touched": 24576
+      },
+      "accept": {
+        "groups": 16,
+        "cycles": 2026724,
+        "stack": 6288,
+        "touched": 24576
+      },
+      "reject": {
+        "groups": 32,
+        "cycles": 1292752,
+        "stack": 6288,
+        "touched": 24576
+      },
+      "secondary": {
+        "groups": 24,
+        "cycles": 1502698,
+        "stack": 6288,
+        "touched": 24576
+      }
+    },
+    {
+      "label": "control",
+      "elf": 12208,
+      "sha256": "645725743b432a5b50bf46cd3b0f92d96fb97d95b7af5cbac999af47061f6150",
+      "all": {
+        "groups": 48,
+        "cycles": 3320948,
+        "stack": 7504,
+        "touched": 24576
+      },
+      "accept": {
+        "groups": 16,
+        "cycles": 2027460,
+        "stack": 7504,
+        "touched": 24576
+      },
+      "reject": {
+        "groups": 32,
+        "cycles": 1293488,
+        "stack": 7504,
+        "touched": 24576
+      },
+      "secondary": {
+        "groups": 24,
+        "cycles": 1503450,
+        "stack": 7504,
+        "touched": 24576
+      }
+    },
+    {
+      "label": "candidate",
+      "elf": 12064,
+      "sha256": "05ad915e2b01f80185e39c974bd8c1b5289287f2e6a080d4876edb059357dc02",
+      "all": {
+        "groups": 48,
+        "cycles": 3317006,
+        "stack": 4384,
+        "touched": 24576
+      },
+      "accept": {
+        "groups": 16,
+        "cycles": 2026020,
+        "stack": 4384,
+        "touched": 24576
+      },
+      "reject": {
+        "groups": 32,
+        "cycles": 1290986,
+        "stack": 4384,
+        "touched": 24576
+      },
+      "secondary": {
+        "groups": 24,
+        "cycles": 1501596,
+        "stack": 4384,
+        "touched": 24576
+      }
+    }
+  ]
+}

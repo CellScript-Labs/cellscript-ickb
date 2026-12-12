@@ -8,6 +8,8 @@
 
 [Dual-mode settlement and witness transport](research/witness-transport/) covers one committed 788-byte fill and 318 frozen witness slots from the ten-project study.
 
+[Function stack study](research/function-frames/) · The same iCKB Owned-Owner source uses 4,384 peak stack bytes on the development candidate, down from 7,504 on the control. All 48 primary exits agree.
+
 | Reference | Identity |
 | --- | --- |
 | Original project | [ickb/contracts](https://github.com/ickb/contracts) at [`567e95c96883b3daa69ba6ad41f89b4df4f1cd46`](https://github.com/ickb/contracts/tree/567e95c96883b3daa69ba6ad41f89b4df4f1cd46) |

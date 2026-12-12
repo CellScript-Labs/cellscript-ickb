@@ -60,6 +60,10 @@ A downstream Rust consumer enabling only `vm-runner` with default features disab
 
 See the [unfiled issue candidate and minimal reproducer](docs/ISSUE_NATIVE_FEATURES.md). Test the supported library feature combinations in isolation and gate CLI-only imports consistently. The same build configuration is used by all ten initial projects.
 
+### Compiler follow-up · 2026-12-12
+
+The failure remains reproducible on this repository's compiler pin. Local compiler change `af72b53ec` separates the CLI from the native library and adds a standalone VM feature check. A separate Rust consumer with default features disabled compiled with `vm-runner` alone and could reference the compiled ProtocolBundle checker. The native feature matrix and the host build of the WASM feature passed. Recheck at a published revision before retiring the compatibility entry.
+
 ## Follow-up on the Limit Order model · 1f465296
 
 [Single-order Lock replay](docs/MATCH_ORDER.md) confirms that the existing generic occupied-capacity reads and wide comparison suffice for the selected path. The maximum amount and partial fill one unit short are captured in [paired results](docs/match.json). The old model's narrow intermediate and execution role are migration issues. No protocol-specific compiler facility is requested. The two outstanding Type-action conservation obligations still apply to that model.

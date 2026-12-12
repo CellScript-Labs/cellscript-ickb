@@ -37,3 +37,7 @@ document and enforce supported native feature sets. Keep the browser
 compilation path and its size limit independent. Re-run this reproducer and
 the ten downstream fixtures against each candidate. No protocol-specific
 language addition is needed.
+
+## Resolution check · 2026-12-12
+
+Local change `af72b53ec` passed the independent native consumer test and five library feature configurations. The new development gate checks VM-only compilation separately to prevent workspace feature unification from hiding CLI imports. The research repositories retain their original compiler pin. Keep this candidate unfiled while the development fix awaits publication.

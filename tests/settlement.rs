@@ -75,6 +75,12 @@ fn amount_data(n: u128) -> Bytes {
 
 #[test]
 fn settlement_bundle() {
+    let evidence = generate_settlement();
+    let recorded = fs::read_to_string("docs/settlement.json").unwrap();
+    assert_eq!(serde_json::from_str::<Value>(&recorded).unwrap(), evidence);
+}
+
+pub(crate) fn generate_settlement() -> Value {
     let root = Path::new("target/settlement");
     let mut ctx = Context::new_with_deterministic_rng();
     let (limit, limit_pin) = build(root, "limit", "src/match_order.cell");
@@ -187,8 +193,34 @@ fn settlement_bundle() {
     let summary = json!({"bundle_hash":report.bundle_hash,"materialized":materialized,
         "whole_tx_cycles":cycles,"conflicts":errors,"vm_cases":results});
     fs::write(root.join("evidence.json"), serde_json::to_string_pretty(&summary).unwrap() + "\n").unwrap();
-    let recorded = fs::read_to_string("docs/settlement.json").unwrap();
-    assert_eq!(serde_json::from_str::<Value>(&recorded).unwrap(), summary);
+    // Re-admit the written manifest and check the complete host-bound report.
+    let replay = cellscript::protocol_bundle::check_protocol_bundle_file(&root.join("input.json")).unwrap();
+    assert_eq!(serde_json::to_vec_pretty(&replay).unwrap(), bytes);
+    assert_eq!(materialized.bundle_hash, report.bundle_hash);
+    let mut stable = serde_json::to_value(&report.bundle).unwrap();
+    let mut identities = vec![];
+    for artifact in stable["artifacts"].as_array_mut().unwrap() {
+        let id = artifact["id"].as_str().unwrap().to_owned();
+        let metadata: cellscript::CompileMetadata =
+            serde_json::from_slice(&fs::read(root.join(format!("{id}.elf.meta.json"))).unwrap()).unwrap();
+        assert_eq!(metadata.source_units.len(), 1);
+        let path = root.join(&id).join("src/main.cell").canonicalize().unwrap();
+        assert_eq!(Path::new(&metadata.source_units[0].path), path);
+        assert_eq!(metadata.source_units[0].hash, hex::encode(cellscript::ckb_blake2b256(&fs::read(path).unwrap())));
+        let native = cellscript_artifact_checker::canonical_hash("cellscript-compile-metadata", &metadata).unwrap();
+        assert_eq!(artifact["metadata_hash"], native);
+        // Only this diagnostic projection is portable. It is never used for admission.
+        artifact.as_object_mut().unwrap().remove("metadata_hash").unwrap();
+        identities.push(json!({"id":id,"source_content_hash":metadata.source_content_hash.unwrap(),
+            "exact_handle_hash":artifact["exact_handle_hash"],"verified_bundle_id":artifact["verified_bundle_id"]}));
+    }
+    let mut portable = summary.clone();
+    assert_eq!(portable.as_object_mut().unwrap().remove("bundle_hash").unwrap(), report.bundle_hash);
+    assert_eq!(portable["materialized"].as_object_mut().unwrap().remove("bundle_hash").unwrap(), report.bundle_hash);
+    portable["participants"] = json!(identities);
+    portable["resolved_fields_sha256"] = json!(hex::encode(Sha256::digest(serde_json::to_vec(&stable).unwrap())));
+    fs::write(root.join("portable.json"), serde_json::to_string_pretty(&portable).unwrap() + "\n").unwrap();
+    portable
 }
 
 use ckb_testtool::ckb_types::core::TransactionView;

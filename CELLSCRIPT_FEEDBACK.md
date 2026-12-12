@@ -67,3 +67,11 @@ See the [unfiled issue candidate and minimal reproducer](docs/ISSUE_NATIVE_FEATU
 ## Bundle admission and external dependencies · Evidence update
 
 The [settlement test](tests/settlement.rs) on compiler 1f465296 binds two native Lock packages and materializes a 788-byte transaction. Both metadata checks pass. PB200 and PB206 are enforced and the adapter rejects modified transaction fields. The original xUDT contributes 18,699 cycles in the successful trace. It remains a foreign dependency with no checked CellScript lowering. A portable Recipe needs to keep that provenance explicit and prevent a two-artifact structural check being read as assurance for all three executing groups. This is an integration boundary, with no VM defect observed.
+
+## Root-specific bundle hashes · Medium · Open
+
+[Unfiled issue candidate](docs/ISSUE_BUNDLE_PATHS.md) documents two local builds and a GitHub runner. At 1f465296 the source path changes the native bundle digest while all transaction bytes, exact handles and group measurements stay fixed. A portable identifier needs an explicit versioned contract. The current tests preserve native admission and verify the recorded portable fields separately.
+
+## DEX compile cost · Low · Open
+
+Run [the public and optional review commands](docs/ASSURANCE.md) on the same settlement. The independent order Lock from Nervina 749ec034 grows by 16 bytes and 21 cycles at 3ebcd53b relative to 1f465296. Both Developer and Architect select identical bytes on the review compiler. The Limit Order ELF and the original Type contribution remain unchanged. Compare the two DEX lowerings before attributing this to an optimization or assurance policy. Track this small change separately from the upstream protocol.

@@ -1,0 +1,57 @@
+{
+  "actions": {
+    "limit": {
+      "entry": {
+        "entry": {
+          "kind": "lock",
+          "name": "unlock"
+        },
+        "location": "input",
+        "port": "spend",
+        "script": {
+          "args": "0x",
+          "code_hash": "0x3c1c3e9e72df5911a8640f81da11db351f988415915fee77c204bc5b9e654e0b",
+          "hash_type": "data2"
+        },
+        "script_role": "lock"
+      },
+      "inputs": [
+        "spend"
+      ],
+      "outputs": [
+        "receive"
+      ]
+    },
+    "order": {
+      "entry": {
+        "entry": {
+          "kind": "lock",
+          "name": "unlock"
+        },
+        "location": "input",
+        "port": "spend",
+        "script": {
+          "args": "0x4900000010000000300000003100000088888888888888888888888888888888888888888888888888888888888888880414000000898989898989898989898989898989898989898902000000000000000000000002540be400731a877f66ee48322293e0724263f304ae929e3a550442d917d0f2421136fdb8",
+          "code_hash": "0x4e188decd739ce72fb79134ebc2c161ce094ad1e702fc3a722951cf21889203b",
+          "hash_type": "data2"
+        },
+        "script_role": "lock"
+      },
+      "inputs": [
+        "spend"
+      ],
+      "outputs": [
+        "receive"
+      ]
+    },
+    "settle": {
+      "children": [
+        "limit",
+        "order"
+      ]
+    }
+  },
+  "roots": [
+    "settle"
+  ]
+}

@@ -1,11 +1,9 @@
 {
-  "bundle_hash": "3cbce33eddb491e26b335dbd26eef6255b28bac7027ab180342f3fd5c40c1bc3",
   "conflicts": [
     "PB200",
     "PB206"
   ],
   "materialized": {
-    "bundle_hash": "3cbce33eddb491e26b335dbd26eef6255b28bac7027ab180342f3fd5c40c1bc3",
     "capacity_source": "bundle-skeleton-not-live-resolved",
     "chain_evidence": "not-executed",
     "ckb_vm_execution": "not-executed",
@@ -101,6 +99,21 @@
     "state": "MaterializedProtocolBundleTx",
     "transaction_serialization": "verified"
   },
+  "participants": [
+    {
+      "exact_handle_hash": "912fa9bcdb3078a1e1c0fad6b4072da64260eca2ba896837738c3f7123c5c9d8",
+      "id": "limit",
+      "source_content_hash": "d5684049b51eac7565414ba05bb87f5fd2f2b0933a75f612382c6995a736a3c1",
+      "verified_bundle_id": "a35e1c13d4241198458cd24a9a378cc347f456a539e8db293ac223b556b283ef"
+    },
+    {
+      "exact_handle_hash": "8ff78f692554e2e28ad5c41f6aa6921b90ab04362bbc59181e8a71c76360d134",
+      "id": "order",
+      "source_content_hash": "74f4215f6bb47b38e88de06a82ecddc633053037fff09486d3be0c5230b033e0",
+      "verified_bundle_id": "3ea7f670453f6bd2938813235918548cb7daa81b38b78063a3ff54ca7da2126f"
+    }
+  ],
+  "resolved_fields_sha256": "947ce9517931efdd20474dba8fe66db892fdaf8467a98b16d50ca785db4b140d",
   "vm_cases": [
     {
       "case": "settle",

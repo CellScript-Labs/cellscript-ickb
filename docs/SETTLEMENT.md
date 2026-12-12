@@ -42,4 +42,6 @@ rustup toolchain install nightly-2023-12-04 --profile minimal --target riscv64im
 ./scripts/compare-settlement.sh
 ```
 
-The output is `target/settlement/replacements.json`. Tests use the pinned compiler, SDK, Rust and Cargo dependencies, with a 100 million cycle ceiling. Review the reported hashes before changing any reference. A first-class Recipe, Developer and Architect acceptance, signed chain inclusion and a complete protocol migration remain separate work.
+The output is `target/settlement/replacements.json`. Tests use the pinned compiler, SDK, Rust and Cargo dependencies, with a 100 million cycle ceiling. Review the reported hashes before changing any reference. See the [separate Recipe and assurance review](ASSURANCE.md) for the later compiler. Signed chain inclusion and a complete protocol migration remain open.
+
+The native bundle hash incorporates absolute source paths. [Cross-directory findings](ISSUE_BUNDLE_PATHS.md) explain the difference between the complete local evidence and the tracked portable snapshot. The runner also writes `target/settlement/portable.json`.

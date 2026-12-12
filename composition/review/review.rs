@@ -15,11 +15,11 @@ use cellscript_ckb_adapter::{materialize_compiled_protocol_bundle_report, materi
 use serde_json::{Value, json};
 use std::{fs, path::Path};
 
-fn freeze(path: &Path, genesis: &str) {
+fn freeze(path: &Path, chain: &str, genesis: &str) {
     let original = fs::read_to_string(path.join("Cell.toml")).unwrap();
     fs::write(
         path.join("Cell.toml"),
-        format!("{original}\n[environments.dev]\nchain_id = \"ckb-local-fixture\"\ngenesis_hash = \"{genesis}\"\n"),
+        format!("{original}\n[environments.dev]\nchain_id = \"{chain}\"\ngenesis_hash = \"{genesis}\"\n"),
     )
     .unwrap();
     let mut manager = PackageManager::new(path);
@@ -38,13 +38,59 @@ fn review_modes() {
     let root = Path::new("target/settlement");
     let input: Value = serde_json::from_slice(&fs::read(root.join("input.json")).unwrap()).unwrap();
     let tx = fs::read(root.join("tx.mol")).unwrap();
+    let result = admit_modes(root, &input, &tx, &facts, None);
+    assert_eq!(result, serde_json::from_str::<Value>(include_str!("../modes.json")).unwrap());
+    eprintln!("{result}");
+}
+
+#[test]
+fn review_committed_settlement() {
+    use sha2::{Digest, Sha256};
+    let dir = Path::new("target/receipt-replay");
+    let input: Value = serde_json::from_slice(&fs::read(dir.join("bundle-input.json")).unwrap()).unwrap();
+    let tx = fs::read(dir.join("settlement.mol")).unwrap();
+    let receipt: Value = serde_json::from_slice(&fs::read("docs/signed.json").unwrap()).unwrap();
+    assert_eq!(input["network"], receipt["network"]);
+    assert_eq!(input["network"]["chain_id"], "ckb_integration_test");
+    let run = &receipt["cellscript"];
+    assert_eq!(run["filled"]["status"]["status"], "committed");
+    assert_eq!(run["admission"]["sha256"], format!("0x{}", hex::encode(Sha256::digest(&tx))));
+    let fixture: Value = serde_json::from_str(include_str!("../modes.json")).unwrap();
+    assert_eq!(run["filled"]["cycles"], format!("0x{:x}", fixture["cycles"].as_u64().unwrap()));
+    for (i, id) in ["limit", "order"].into_iter().enumerate() {
+        let path = dir.join(id);
+        fs::create_dir_all(path.join("src")).unwrap();
+        for name in ["Cell.toml", "Cell.lock"] {
+            fs::copy(Path::new("composition").join(id).join(name), path.join(name)).unwrap();
+        }
+        let source = if i == 0 { "src/match_order.cell" } else { ".deps/nervina/src/order.cell" };
+        fs::copy(source, path.join("src/main.cell")).unwrap();
+        let elf = fs::read(format!("target/settlement/{id}.elf")).unwrap();
+        assert_eq!(run["code_sha256"][i], format!("0x{}", hex::encode(Sha256::digest(&elf))));
+        fs::write(dir.join(format!("{id}.elf")), elf).unwrap();
+        let deployment = &input["artifacts"][i]["deployment"];
+        assert_eq!(deployment["network"], input["network"]);
+        assert_eq!(deployment["script"], run["posted"]["tx"]["outputs"][i]["lock"]);
+        assert_eq!(deployment["code_cell_dep"]["out_point"]["tx_hash"], run["deployment"]["tx_hash"]);
+        assert_eq!(deployment["code_cell_dep"]["out_point"]["index"], i);
+        assert_eq!(input["transaction"]["inputs"][i]["out_point"]["tx_hash"], run["posted"]["tx_hash"]);
+        assert_eq!(input["transaction"]["inputs"][i]["out_point"]["index"], i);
+    }
+    let result = admit_modes(dir, &input, &tx, &fixture, Some(run));
+    assert_eq!(result["raw_transaction_hash"], run["filled"]["tx_hash"]);
+    eprintln!("{result}");
+}
+
+fn admit_modes(root: &Path, input: &Value, tx: &[u8], facts: &Value, live: Option<&Value>) -> Value {
+    let chain = input["network"]["chain_id"].as_str().unwrap();
+    assert!(matches!(chain, "ckb-local-fixture" | "ckb_integration_test"));
     let mut developer = input.clone();
     let mut architect = input.clone();
     let genesis = input["network"]["genesis_hash"].as_str().unwrap();
     let mut recipe = json!({"roots":["settle"],"actions":{"settle":{"children":["limit","order"]}}});
     for (i, id) in ["limit", "order"].into_iter().enumerate() {
         let path = root.join(id).canonicalize().unwrap();
-        freeze(&path, genesis);
+        freeze(&path, chain, genesis);
         let p = camino::Utf8Path::from_path(&path).unwrap();
         let entry = EntrySelection::Lock("unlock".to_owned());
         let module = compile_ordinary_module(p, "dev", Default::default(), entry.clone()).unwrap();
@@ -85,7 +131,13 @@ fn review_modes() {
     write("developer.json", &developer);
     write("architect.json", &architect);
     write("recipe.json", &recipe);
-    assert_eq!(recipe, serde_json::from_str::<Value>(include_str!("../recipe.json")).unwrap());
+    let mut template = serde_json::from_str::<Value>(include_str!("../recipe.json")).unwrap();
+    if let Some(run) = live {
+        for (i, id) in ["limit", "order"].into_iter().enumerate() {
+            template["actions"][id]["entry"]["script"] = run["posted"]["tx"]["outputs"][i]["lock"].clone();
+        }
+    }
+    assert_eq!(recipe, template);
     let compiled = check_compiled_protocol_bundle_file(&root.join("developer.json")).unwrap();
     let checked = check_protocol_bundle_file(&root.join("architect.json")).unwrap();
     assert_eq!(compiled.status, "ok");
@@ -108,9 +160,18 @@ fn review_modes() {
     use ckb_testtool::ckb_types::prelude::Entity;
     assert_eq!(a.data().as_slice(), tx);
     assert_eq!(b.data().as_slice(), tx);
-    let evidence = json!({"developer":dev.artifact_assurance,"architect":arch.artifact_assurance,"execution_order":plan.execution_order(),
-        "raw_transaction_hash":dev.raw_transaction_hash,"tx_bytes":tx.len(),"cycles":facts["whole_tx_cycles"],"groups":facts["vm_cases"][0]["groups"]});
+    assert_eq!(dev.raw_transaction_hash, arch.raw_transaction_hash);
+    assert_eq!(dev.fee_shannons, 0);
+    assert_eq!(arch.fee_shannons, 0);
+    let evidence = if let Some(run) = live {
+        json!({"developer":dev.artifact_assurance,"architect":arch.artifact_assurance,"execution_order":plan.execution_order(),
+            "raw_transaction_hash":dev.raw_transaction_hash,"tx_bytes":tx.len(),"tx_sha256":run["admission"]["sha256"],
+            "genesis":genesis,"chain_id":chain,"deployment":run["deployment"]["tx_hash"],"signed_post":run["posted"]["tx_hash"],
+            "cycles":facts["cycles"],"fixture_groups":facts["groups"]})
+    } else {
+        json!({"developer":dev.artifact_assurance,"architect":arch.artifact_assurance,"execution_order":plan.execution_order(),
+        "raw_transaction_hash":dev.raw_transaction_hash,"tx_bytes":tx.len(),"cycles":facts["whole_tx_cycles"],"groups":facts["vm_cases"][0]["groups"]})
+    };
     write("modes.json", &evidence);
-    assert_eq!(evidence, serde_json::from_str::<Value>(include_str!("../modes.json")).unwrap());
-    eprintln!("{evidence}");
+    evidence
 }

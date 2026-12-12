@@ -136,3 +136,9 @@ The implementation itself also has an independent scaling limit. The first neste
 ## ICKB-16 · Medium · Numeric business exits and bundle metadata
 
 With 1f465296, compare the `short` case in [the pair test](tests/pair.rs) with `src/pair.cell`. Explicit `u64` returns preserve the upstream value 4 for malformed data. The same integer can identify a generated runtime error on a different path. The SDK should report the verified location and exit origin before assigning a diagnostic name. The [order comparison](docs/MATCH_ORDER.md) still has numeric differences. Preserving upstream codes requires explicit control flow and does not prove their meaning to a client.
+
+## Signed order assurance · Evidence update
+
+Run the [committed settlement comparison](docs/ASSURANCE.md#replay-a-committed-settlement) with compiler 3ebcd53b. Both assurance modes bind the deployment and reconstruct its 788 bytes. Duplicate or reordered actions and incorrect admission paths fail. The case resolves the synthetic-only evidence gap for this order match at this pin. The independent xUDT and unimplemented protocol roles remain outside the assurance claim.
+
+The 21-cycle DEX increase also appears in the committed transaction, from 101,778 to 101,799 whole settlement cycles. The review host lock adds base64 to the artifact checker. A low-severity `GenericArray::as_slice` warning remains in the CLI at line 1418 with the review node lockfile. The saved and live commands keep the two sets of compiler expectations separate.

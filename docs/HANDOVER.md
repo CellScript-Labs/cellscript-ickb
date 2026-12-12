@@ -10,7 +10,7 @@
 
 Use the checked header from a committed deposit for the later mint. Reserve each xUDT allocation once, keep the receipt, DAO, owner and order Script groups distinct and handle withdrawal maturity in another transaction.
 
-This deposit path is still open. For the two-Lock order path, run the [signed node test](SIGNED_NODE.md) on a disposable chain. Confirm the verifier identities, recover both posting signatures and compare the materialized settlement with the committed transaction. The [two-mode Recipe](ASSURANCE.md) remains a separate experiment.
+This deposit path is still open. For the two-Lock order path, run the [signed node test](SIGNED_NODE.md) on a disposable chain. Confirm the verifier identities, recover both posting signatures and compare the materialized settlement with the committed transaction. Use the [two-mode Recipe replay](ASSURANCE.md#replay-a-committed-settlement) for the separate compiler pin. Keep its receipt, deployment identities and lockfiles together.
 
 ## Owned-Owner identity
 

@@ -116,7 +116,21 @@ fn evidence() -> Result<Value> {
 fn verify_posting_settlement_and_token_spend() -> Result<()> {
     let saved = evidence()?;
     verify(&saved["original"], &saved["network"], false)?;
-    verify(&saved["cellscript"], &saved["network"], true)
+    let translated = &saved["cellscript"];
+    verify(translated, &saved["network"], true)?;
+    // Reconstruct the deployment-bound input and bytes from verified receipts.
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+    let replay = root.join("target/receipt-replay");
+    fs::create_dir_all(&replay)?;
+    let result = admit(
+        &root.join("target/settlement"),
+        &saved["network"],
+        &translated["posted"],
+        &translated["filled"]["tx"],
+        Some(&replay),
+    )?;
+    ensure!(result == translated["admission"]);
+    Ok(())
 }
 
 #[test]

@@ -1,0 +1,43 @@
+{
+  "architect": "independent",
+  "chain_id": "ckb_integration_test",
+  "cycles": 101799,
+  "deployment": "0x77b5b310d9138a2a9408a31baf7434b3a1b3c5c1e59dcc7f32b9ae8def77a8ac",
+  "developer": "compiled-source",
+  "execution_order": [
+    "limit",
+    "order",
+    "settle"
+  ],
+  "fixture_groups": [
+    {
+      "cycles": 39044,
+      "exit": 0,
+      "program": "limit",
+      "sha256": "b354f5e91e03d0480f1c91d20b947b87f18dc9d99567be17cf42e0531d5f45f2",
+      "stack_bytes": 4256,
+      "touched_bytes": 24576
+    },
+    {
+      "cycles": 44056,
+      "exit": 0,
+      "program": "order",
+      "sha256": "8a186318c08b4ba55b879e60af31d7bf14d902fa362089ef208cd09b94728e15",
+      "stack_bytes": 4992,
+      "touched_bytes": 20480
+    },
+    {
+      "cycles": 18699,
+      "exit": 0,
+      "program": "xudt",
+      "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+      "stack_bytes": 99312,
+      "touched_bytes": 2002944
+    }
+  ],
+  "genesis": "0xb1308c5915db1ae2ed1511f83daf95224bbdef11e226d7054b5720b9efee90d5",
+  "raw_transaction_hash": "0xb75629e18e740f0df189574d7fef59224d705863d70eb834792429d0a355f608",
+  "signed_post": "0x5a7b60f1a03e83197aa5c654ea145a61c373c2d8a5de2420efd47f4cda1b236c",
+  "tx_bytes": 788,
+  "tx_sha256": "0xac7ae8790e6e2fae00e3cc742f82f2ec1df07a750c736c5616b39f313b2b574d"
+}

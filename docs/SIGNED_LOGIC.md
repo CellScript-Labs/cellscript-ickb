@@ -15,9 +15,9 @@ rustup toolchain install 1.95.0 --profile minimal
 CARGO_BUILD_JOBS=4 CARGO_PROFILE_DEV_DEBUG=0 ./scripts/node-logic.sh
 ```
 
-Set `CKB_BIN` to reuse a local executable built at the [CKB pin](../node/ckb.rev). The [script](../scripts/node-logic.sh) prepares dependencies, compiles the default Logic ELF, then runs the [signed trial](../node/src/logic.rs) using the [integration spec](https://github.com/nervosnetwork/ckb/blob/f7fa4436737756f97a24e254f22c13a36316ecea/test/template/specs/integration.toml). The two nodes start in sequence with separate stores, loopback listeners, dummy mining and zero transaction fees. The runner checks CKB 0.207.0 and its short revision. The archived binary SHA-256 was `1324c336361f7293914cccd691ce9fe249a122b49a02800d82607a49c6f9644b`. Builds may differ.
+Set `CKB_BIN` to reuse a local executable built at the [CKB pin](../node/ckb.rev). The [script](../scripts/node-logic.sh) prepares dependencies, compiles the default Logic ELF, then runs the [signed trial](../node/src/logic.rs) using the [integration spec](https://github.com/nervosnetwork/ckb/blob/f7fa4436737756f97a24e254f22c13a36316ecea/test/template/specs/integration.toml). By default the two nodes start in sequence with separate stores, loopback listeners, dummy mining and zero transaction fees. The runner checks CKB 0.207.0 and its short revision. The archived binary SHA-256 was `1324c336361f7293914cccd691ce9fe249a122b49a02800d82607a49c6f9644b`. Builds may differ.
 
-The printed directory under `target/logic-node.*` contains a fresh `signed-logic.json` and `checks.log`. The script checks both archived and new receipts and exercises evidence mutations. To recheck all three archived runs after preparation and compilation, use
+The printed directory under `target/logic-node.*` contains a fresh `signed-logic.json` and `checks.log`. The script checks both archived and new receipts and exercises evidence mutations. To recheck all four archived runs after preparation and compilation, use
 
 ```bash
 cargo test --locked --manifest-path node/Cargo.toml logic::verification::archived -- --ignored --exact --nocapture
@@ -64,7 +64,7 @@ Two more experiments repeat the entire sequence with new keys and chains and app
 
 The first experiment uses [Logic Data1](signed-withdrawal.json). The second uses [Logic Data2](signed-withdrawal-data2.json) for both implementations. xUDT remains Data1, secp256k1 remains Data and DAO remains Type. Changing Logic's hash type changes the Script hash and the token owner even for identical program bytes. Each experiment committed 10 transactions and rejected 24 control transactions in dry-run.
 
-In each additional transaction, input 0 consumes the original deposit under the Logic **Lock**. Input 1 consumes the transferred token Cell under the second holder's secp256k1 signature. The witnesses are an empty byte string at index 0 and a signed WitnessArgs at index 1. The holder burns all 97,390,488,752 units, receives a 1,082 CKB DAO withdrawal request carrying deposit height 53 and recovers 200 CKB in an ordinary Cell. Both outputs use the holder's Lock. No Logic Type executes in this transaction. This is the [prepare step](https://github.com/nervosnetwork/ckb-sdk-rust/blob/1fbf3d4c9b35ef90bdb9e6621a8d26edde6325ce/src/tx_builder/dao.rs#L152-L183). Maturity and final DAO withdrawal were not exercised.
+In each additional transaction, input 0 consumes the original deposit under the Logic **Lock**. Input 1 consumes the transferred token Cell under the second holder's secp256k1 signature. The witnesses are an empty byte string at index 0 and a signed WitnessArgs at index 1. The holder burns all 97,390,488,752 units, receives a 1,082 CKB DAO withdrawal request carrying deposit height 53 and recovers 200 CKB in an ordinary Cell. Both outputs use the holder's Lock. No Logic Type executes in this transaction. This is the [prepare step](https://github.com/nervosnetwork/ckb-sdk-rust/blob/1fbf3d4c9b35ef90bdb9e6621a8d26edde6325ce/src/tx_builder/dao.rs#L152-L183). These two trials stop at preparation. The [full maturity trial](#full-dao-maturity-on-the-original-integration-spec) continues through final withdrawal.
 
 | Logic mode | Implementation | Deposit Logic Type | Conversion Logic Type | Withdrawal Logic Lock | Withdrawal total |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -76,3 +76,32 @@ In each additional transaction, input 0 consumes the original deposit under the 
 The independent replay reports withdrawal costs by Lock input order and then by first appearance of each Type. That gives Logic, secp256k1, DAO and xUDT. The four additional dry-runs on each arm check missing holder signature (−2), burning one unit too few (11), missing deposit header (original 2, CellScript 46) and retaining Logic as the request Lock (6).
 
 The crossed-identity control fails at the first rejecting Type group. The [pinned node](https://github.com/nervosnetwork/ckb/blob/f7fa4436737756f97a24e254f22c13a36316ecea/script/src/types.rs#L657-L659) orders Type groups by Script hash. In the Data2 trial the original Logic receipt spent toward the CellScript token identity fails at the input Logic Type (11). The reverse direction fails at the output xUDT Type (−52). Both Data1 withdrawal arms fail at xUDT (−52). These different first failures are observable when a deployment changes identity.
+
+## Full DAO maturity on the original integration spec
+
+The [separate maturity trial](signed-maturity.json) repeats both Data1 deployments, deposits, conversions, transfers and preparation transactions from fresh keys. In the last transaction the token holder spends the DAO request and receives principal plus interest in an ordinary Cell. This transaction executes only the genesis secp256k1 Lock and DAO Type. The preceding preparation step executes the original or translated Logic Lock. This experiment retains the Data1 scope limitation described above.
+
+```bash
+CARGO_BUILD_JOBS=4 CARGO_PROFILE_DEV_DEBUG=0 ./scripts/node-logic.sh --maturity
+```
+
+This option starts two separate nodes concurrently. The [runner](../node/src/logic_maturity.rs) uses the unchanged genesis, epoch parameters and DAO binary. The pinned node's [generate_epochs implementation](https://github.com/nervosnetwork/ckb/blob/f7fa4436737756f97a24e254f22c13a36316ecea/rpc/src/module/test.rs#L671-L696) obtains, processes and commits each block template. Single-block generation at the boundary captures the two adjacent headers surrounding the required epoch fraction. This recorded pair took about 14 minutes and used about 2.5 GiB for the two node stores together. The two trial processes ran in parallel and their receipts were combined after checking their CKB and network identities. The runner now starts the two chains in separate threads.
+
+The deposit at height 53 had epoch 0 + 53/1,000. The request at height 62 fell in that same epoch. The [minimum unlock point](https://github.com/nervosnetwork/ckb-sdk-rust/blob/1fbf3d4c9b35ef90bdb9e6621a8d26edde6325ce/src/util.rs#L98-L120) was epoch 180 + 53/1,000. Both runs kept the original fractional position in the absolute epoch `since`. The first qualifying tip reached height 321,196 (epoch 180 + 96/1,800) and both redemptions committed at height 321,199.
+
+Both signed transactions passed the node's Script-only dry-run before maturity. The pool's `test_tx_pool_accept` rejected the same bytes with `Immature(Inputs[0])` at the request tip. Once the chain reached the required epoch, the pool check passed. Ordinary submission and the live output check followed. No rejected transaction was sent to the pool.
+
+The request occupies 102 CKB, including the new 20-byte Lock args. The deposit occupied 82 CKB. The runner checks the [withdrawal calculation](https://github.com/nervosnetwork/ckb-sdk-rust/blob/1fbf3d4c9b35ef90bdb9e6621a8d26edde6325ce/src/tx_builder/dao.rs#L349-L365) against `calculate_dao_maximum_withdraw` using the two real outpoints. With deposit rate 10,267,943,130,873,150 and preparation rate 10,311,334,388,787,869, each zero-fee output contains 108,614,137,789 shannons, including 414,137,789 shannons of interest.
+
+The final transaction uses a single WitnessArgs slot. Its `lock` field holds the 65-byte signature and its `input_type` field selects the deposit header at index 0 with an eight-byte little-endian integer. Signing replaces only `lock` with the placeholder. In both offline replays changing the header index to 1 after signing preserves the raw transaction hash and causes the secp256k1 Lock to reject.
+
+The [receipt checks](../node/src/logic_receipts.rs) validate both boundary header hashes and their parent link, compare epoch fractions, reconstruct the exact committed transaction and reproduce the Script costs. Checkpoints provide progress observations. The archive does not include every intervening header. Reproducing the node's contextual admission checks requires a fresh maturity run.
+
+| Final spend | Original Logic chain | CellScript Logic chain |
+| --- | ---: | ---: |
+| secp256k1 cycles | 1,705,180 | 1,696,610 |
+| DAO cycles | 11,978 | 11,978 |
+| Total cycles | 1,717,158 | 1,708,588 |
+| Zero signature placeholder | −11 | −11 |
+
+The two runs committed all twelve transactions. Each arm rejected the twelve earlier controls, the zero signature placeholder in the final Script dry-run and the valid early spend in the pool check. The post-signing header-index mutation was a separate offline test. All variation in final Script costs came from the secp256k1 group.

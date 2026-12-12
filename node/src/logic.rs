@@ -3,6 +3,9 @@
 use super::*;
 use trade::code_dep;
 
+#[path = "logic_maturity.rs"]
+mod maturity;
+
 const ORIGINALS: &str = "tests/benchmarks/ickb_diff/original_binaries";
 const SECP: &str = "0x709f3fda12f561cfacf92273c57a98fede188a3f1a59b1f888d113f9cce08649";
 const DAO_CODE: &str = "0x82d76d1b75fe2fd9a27dfbaa65a039221a380d76c926f378d3f81cf3e7e13f2e";
@@ -18,6 +21,7 @@ pub(super) enum Trial {
     Transfer,
     Withdrawal,
     WithdrawalData2,
+    Maturity,
 }
 
 impl Trial {
@@ -26,6 +30,7 @@ impl Trial {
             Self::Transfer => "signed-logic.json",
             Self::Withdrawal => "signed-withdrawal.json",
             Self::WithdrawalData2 => "signed-withdrawal-data2.json",
+            Self::Maturity => "signed-maturity.json",
         }
     }
 }
@@ -232,6 +237,9 @@ fn run(net: &mut CkbDevnet, genesis: &Value, translated: bool, trial: Trial) -> 
         "code_sha256":code.each_ref().map(|elf|sha256_hex(elf)), "deployment":deploy, "deposit":deposit,
         "accumulated_rate":rate.to_string(),"units":amount.to_string(),"mint":mint,"transfer":transfer,"rejected":rejected});
     if let Some(request) = withdrawal {
+        if trial == Trial::Maturity {
+            report["redemption"] = maturity::redeem(net, &contracts, &deposit, &request, &holder)?;
+        }
         report["withdrawal"] = request;
     }
     Ok(report)
@@ -239,19 +247,28 @@ fn run(net: &mut CkbDevnet, genesis: &Value, translated: bool, trial: Trial) -> 
 
 pub(super) fn replay(repo: &Path, binary: &Path, dir: &Path, version: &str, trial: Trial) -> Result<()> {
     let mut report = json!({"ckb":version,"revision":include_str!("../ckb.rev").trim(),"binary_sha256":sha256_hex(&fs::read(binary)?)});
-    for (name, translated) in [("original", false), ("cellscript", true)] {
+    let run_chain = |name: &str, translated: bool| -> Result<(Value, Value)> {
         let mut net = CkbDevnet::new(repo.to_path_buf(), binary.to_path_buf(), dir.join(name))?;
         net.start()?;
         let genesis = net.get_block_by_number(0)?;
         let info = net.rpc("get_blockchain_info", vec![])?;
         ensure!(info["chain"] == "ckb_integration_test");
         let network = json!({"chain_id":info["chain"],"genesis_hash":genesis["header"]["hash"]});
-        if translated {
-            ensure!(network == report["network"]);
-        }
-        report["network"] = network;
-        report[name] = run(&mut net, &genesis, translated, trial)?;
-    }
+        Ok((network, run(&mut net, &genesis, translated, trial)?))
+    };
+    let ((network, original), (other, cellscript)) = if trial == Trial::Maturity {
+        thread::scope(|s| -> Result<_> {
+            let first = s.spawn(|| run_chain("original", false));
+            let second = run_chain("cellscript", true);
+            Ok((first.join().map_err(|_| anyhow::anyhow!("original chain run panicked"))??, second?))
+        })?
+    } else {
+        (run_chain("original", false)?, run_chain("cellscript", true)?)
+    };
+    ensure!(network == other);
+    report["network"] = network;
+    report["original"] = original;
+    report["cellscript"] = cellscript;
     ensure!(
         report["original"]["accumulated_rate"] == report["cellscript"]["accumulated_rate"],
         "deposit rates differed"

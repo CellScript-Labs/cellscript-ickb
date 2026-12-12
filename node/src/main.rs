@@ -21,10 +21,14 @@ fn witness(signature: &[u8]) -> Vec<u8> {
 
 // Each signed transaction has one secp input in its group and no extra witnesses.
 fn sign(tx: &mut Value, index: usize, key: &SecretKey) -> Result<()> {
+    sign_group(tx, index, key, witness)
+}
+
+fn sign_group(tx: &mut Value, index: usize, key: &SecretKey, encode: fn(&[u8]) -> Vec<u8>) -> Result<()> {
     let rpc: ckb_jsonrpc_types::Transaction = serde_json::from_value(tx.clone())?;
     ensure!(rpc.inputs.len() == rpc.witnesses.len() && index < rpc.inputs.len());
     let packed: packed::Transaction = rpc.into();
-    let empty = witness(&[0; 65]);
+    let empty = encode(&[0; 65]);
     let mut preimage = packed.calc_tx_hash().as_slice().to_vec();
     preimage.extend((empty.len() as u64).to_le_bytes());
     preimage.extend(empty);
@@ -32,7 +36,7 @@ fn sign(tx: &mut Value, index: usize, key: &SecretKey) -> Result<()> {
     let (id, bytes) = Secp256k1::new().sign_ecdsa_recoverable(&message, key).serialize_compact();
     let mut sig = bytes.to_vec();
     sig.push(i32::from(id) as u8);
-    tx["witnesses"][index] = json!(hex0x(&witness(&sig)));
+    tx["witnesses"][index] = json!(hex0x(&encode(&sig)));
     Ok(())
 }
 
@@ -159,6 +163,7 @@ fn main() -> Result<()> {
         Some("--logic") => Some(logic::Trial::Transfer),
         Some("--logic-withdrawal") => Some(logic::Trial::Withdrawal),
         Some("--logic-withdrawal-data2") => Some(logic::Trial::WithdrawalData2),
+        Some("--logic-maturity") => Some(logic::Trial::Maturity),
         Some(arg) => bail!("unknown trial {arg}"),
         None => None,
     };

@@ -162,9 +162,15 @@ fn verify(report: &Value, translated: bool, trial: Trial) -> Result<()> {
         expected["witnesses"][1] = request["tx"]["witnesses"][1].clone();
         ensure!(expected == request["tx"]);
         let tx = insert(&mut vm, &expected, request)?.into_view();
-        ensure!(block(request, &tx)?.number() > height);
+        let prepared = block(request, &tx)?;
+        ensure!(prepared.number() > height);
         verify_signature(request, 1, transfer, 0)?;
         replay_groups(&vm, "withdrawal", request, &tx)?;
+        if trial == Trial::Maturity {
+            vm.insert_header(prepared.clone());
+            vm.link_cell_with_block(packed::OutPoint::new(tx.hash(), 0), prepared.hash(), 1);
+            verify_redemption(&mut vm, &contracts, deposit, request, &run["redemption"])?;
+        }
         let mut short = unsigned.clone();
         short["outputs"][1]["type"] = contracts.token.clone();
         short["outputs_data"][1] = json!(hex0x(&1u128.to_le_bytes()));
@@ -204,6 +210,7 @@ fn verify(report: &Value, translated: bool, trial: Trial) -> Result<()> {
 fn check(report: &Value, trial: Trial) -> Result<()> {
     for arm in ["original", "cellscript"] {
         ensure!(report[arm].get("withdrawal").is_some() == (trial != Trial::Transfer));
+        ensure!(report[arm].get("redemption").is_some() == (trial == Trial::Maturity));
     }
     ensure!(report["revision"] == include_str!("../ckb.rev").trim());
     ensure!(report["original"]["units"] == report["cellscript"]["units"]);
@@ -221,7 +228,7 @@ fn check(report: &Value, trial: Trial) -> Result<()> {
 #[ignore = "requires the pinned node template and both Logic binaries"]
 fn archived() -> Result<()> {
     let docs = Path::new(env!("CARGO_MANIFEST_DIR")).join("../docs");
-    for trial in [Trial::Transfer, Trial::Withdrawal, Trial::WithdrawalData2] {
+    for trial in [Trial::Transfer, Trial::Withdrawal, Trial::WithdrawalData2, Trial::Maturity] {
         eprintln!("{}", trial.filename());
         let report: Value = serde_json::from_slice(&fs::read(docs.join(trial.filename()))?)?;
         check(&report, trial)?;
@@ -249,6 +256,13 @@ fn altered_evidence() -> Result<()> {
     let mut changed = report.clone();
     changed["cellscript"]["rejected"][5]["tx"] = arm["mint"]["tx"].clone();
     ensure!(verify(&changed, true, Trial::Transfer).is_err());
+
+    let docs = Path::new(env!("CARGO_MANIFEST_DIR")).join("../docs");
+    let report: Value = serde_json::from_slice(&fs::read(docs.join(Trial::Maturity.filename()))?)?;
+    let mut changed = report.clone();
+    changed["cellscript"]["redemption"]["first_mature_tip"] =
+        report["cellscript"]["redemption"]["previous_tip"].clone();
+    ensure!(verify(&changed, true, Trial::Maturity).is_err());
     Ok(())
 }
 
@@ -257,9 +271,67 @@ fn altered_evidence() -> Result<()> {
 fn fresh() -> Result<()> {
     let path = std::env::var("LOGIC_RECEIPT")?;
     let report: Value = serde_json::from_slice(&fs::read(&path)?)?;
-    let trial = [Trial::Transfer, Trial::Withdrawal, Trial::WithdrawalData2]
+    let trial = [Trial::Transfer, Trial::Withdrawal, Trial::WithdrawalData2, Trial::Maturity]
         .into_iter()
         .find(|trial| Path::new(&path).ends_with(trial.filename()))
         .context("unknown Logic receipt name")?;
     check(&report, trial)
+}
+
+fn verify_redemption(
+    vm: &mut Vm,
+    contracts: &Contracts,
+    deposit: &Value,
+    withdrawal: &Value,
+    paid: &Value,
+) -> Result<()> {
+    let (mut expected, target) = maturity::build_redemption(contracts, deposit, withdrawal)?;
+    let previous = maturity::header(&paid["previous_tip"])?;
+    let first = maturity::header(&paid["first_mature_tip"])?;
+    let prepared = maturity::header(&withdrawal["header"])?;
+    ensure!(prepared.number() < previous.number());
+    let mut prior = prepared.number();
+    for row in paid["checkpoints"].as_array().context("checkpoint list")? {
+        let n = u64::from_str_radix(row["number"].as_str().context("height")?.trim_start_matches("0x"), 16)?;
+        ensure!(prior < n && n < first.number());
+        prior = n;
+    }
+    ensure!(prior > prepared.number());
+    ensure!(previous.epoch() < target && first.epoch() >= target);
+    ensure!(previous.number() + 1 == first.number() && first.parent_hash() == previous.hash());
+    ensure!(paid["maximum"] == expected["outputs"][0]["capacity"]);
+    ensure!(paid["before_maturity_dry_run"]["cycles"] == paid["cycles"]);
+    ensure!(paid["mature_acceptance"] == json!({"fee":"0x0","cycles":paid["cycles"]}));
+    ensure!(paid["immature_rejection"].as_str().context("early pool result")?.contains("Immature(Inputs[0])"));
+    let error =
+        vm.verify_tx(&unpack(&expected)?.into_view(), LIMIT).err().context("unsigned redemption accepted")?.to_string();
+    let control = &paid["unsigned_control"];
+    ensure!(control["matched_expected"] == true && control["status"] == "rejected");
+    for text in [&error, control["reason"].as_str().context("unsigned rejection")?] {
+        ensure!(text.contains("Inputs[0].Lock") && text.contains(&SECP[2..]) && text.contains("error code -11 "));
+    }
+    expected["witnesses"][0] = paid["tx"]["witnesses"][0].clone();
+    ensure!(expected == paid["tx"]);
+    let tx = insert(vm, &expected, paid)?.into_view();
+    let committed = block(paid, &tx)?;
+    ensure!(committed.number() > first.number() && committed.epoch() >= target);
+    crate::receipts::verify_group(paid, 0, withdrawal, 0, maturity::witness)?;
+    replay_groups(vm, "redemption", paid, &tx)?;
+
+    // The final DAO spend has one physical witness shared by secp and DAO.
+    // Keep the original signature but change the referenced deposit header.
+    let mut changed = paid.clone();
+    let raw = decode_hex(changed["tx"]["witnesses"][0].as_str().context("redemption witness")?)?;
+    let altered = packed::WitnessArgs::from_slice(&raw)?
+        .as_builder()
+        .input_type(Some(Bytes::copy_from_slice(&1u64.to_le_bytes())).pack())
+        .build();
+    changed["tx"]["witnesses"][0] = json!(hex0x(altered.as_slice()));
+    let altered = unpack(&changed["tx"])?.into_view();
+    ensure!(tx.hash() == altered.hash());
+    ensure!(block(&changed, &altered).is_err());
+    ensure!(crate::receipts::verify_group(&changed, 0, withdrawal, 0, maturity::witness).is_err());
+    let error = vm.verify_tx(&altered, LIMIT).err().context("altered DAO index accepted")?.to_string();
+    ensure!(error.contains("Inputs[0].Lock") && error.contains(&SECP[2..]));
+    Ok(())
 }

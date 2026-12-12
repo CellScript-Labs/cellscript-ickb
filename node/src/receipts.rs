@@ -2,16 +2,26 @@ use super::*;
 use secp256k1::ecdsa::{RecoverableSignature, RecoveryId};
 
 pub(super) fn verify_signature(receipt: &Value, index: usize, source: &Value, output: usize) -> Result<()> {
+    verify_group(receipt, index, source, output, witness)
+}
+
+pub(super) fn verify_group(
+    receipt: &Value,
+    index: usize,
+    source: &Value,
+    output: usize,
+    encode: fn(&[u8]) -> Vec<u8>,
+) -> Result<()> {
     let tx = &receipt["tx"];
     let rpc: ckb_jsonrpc_types::Transaction = serde_json::from_value(tx.clone())?;
     let packed: packed::Transaction = rpc.into();
     ensure!(tx["inputs"][index]["previous_output"] == out_point(committed_transaction_hash(source)?, output as u64));
     ensure!(packed.raw().inputs().len() == packed.witnesses().len());
-    let witness_args = packed::WitnessArgs::from_slice(&packed.witnesses().get(index).unwrap().raw_data())?;
+    let witness_args = packed::WitnessArgs::from_slice(&packed.witnesses().get(index).context("witness")?.raw_data())?;
     let bytes = witness_args.lock().to_opt().context("signature missing")?.raw_data();
-    ensure!(bytes.len() == 65 && witness_args.as_slice() == witness(&bytes));
+    ensure!(bytes.len() == 65 && witness_args.as_slice() == encode(&bytes));
     let sig = RecoverableSignature::from_compact(&bytes[..64], RecoveryId::try_from(i32::from(bytes[64]))?)?;
-    let placeholder = witness(&[0; 65]);
+    let placeholder = encode(&[0; 65]);
     let mut data = packed.calc_tx_hash().as_slice().to_vec();
     data.extend((placeholder.len() as u64).to_le_bytes());
     data.extend(placeholder);

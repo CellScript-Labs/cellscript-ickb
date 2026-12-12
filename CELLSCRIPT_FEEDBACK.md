@@ -226,3 +226,9 @@ Use the [replay](research/logic-admission/) with compiler `c4a998a866828cec0de11
 **Composition scope.** The 493-byte transfer runs only external secp256k1 and xUDT scripts. Neither admission accepts a bundle containing zero native artifacts. Retain the external transaction as evidence and resolve its output exactly for the next step. An external-only transport API must distinguish byte preservation from checked artifact admission.
 
 **Metadata progress.** [Selector inventory](research/logic-admission/proof.json) distinguishes eight selector entries on schema 80, including dynamic loop and conditional selectors, versus four constant-zero entries on schema 79. The 14 inferred reads and ELF bytes agree. Keep the exact ordered selectors in regression checks. The historical strict findings concern separate models.
+
+### Shared DAO witness and maturity · High for wallet integration · 2026-12-13
+
+Reproduce with [the full withdrawal trial](docs/SIGNED_LOGIC.md#full-dao-maturity-on-the-original-integration-spec), compiler `1f465296` and node `f7fa4436`. On each Data1 chain the wallet and the original DAO share one WitnessArgs. The recovered signature must cover the deposit header index. With identical raw transaction hash, changing just that index after signing fails the original Lock. The [independent replay](node/src/logic_receipts.rs) rejects the mutation. Preserve every covered field during signing and verify the final bytes with the actual Lock and DAO. The final spend has no executing CellScript program and uses the external route.
+
+Script-only execution succeeds before maturity on both chains. The node rejects those same signed bytes as immature in its pool, then accepts them at the epoch boundary. Keep script evidence, contextual acceptance and block commitments separate in Recipe and wallet status. This is a demonstrated integration requirement. The trial neither changes DAO consensus parameters nor provides native Data2 evidence.

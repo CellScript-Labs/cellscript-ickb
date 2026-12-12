@@ -1,0 +1,16 @@
+version = 5
+schema = "cellscript-lock-v0.30-single-package-coordinate-v1"
+resolver_model = "single-package-coordinate-v1"
+
+[package]
+edition = "2027"
+name = "settlement-limit"
+version = "0.1.0"
+source_hash = "e7d56adbc32737e93a843708c27126fb363cee8ce91df4e1aa120397df0deec7"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[root]
+manifest_digest = "sha256:5fd760327636a865b97c8481966bd608b3da4b83de74f9181b6cebc1b6a3c1a8"
+
+[dependencies]

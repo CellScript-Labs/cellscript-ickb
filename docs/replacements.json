@@ -1,0 +1,510 @@
+[
+  {
+    "cases": [
+      {
+        "case": "settle",
+        "groups": [
+          {
+            "cycles": 65843,
+            "exit": 0,
+            "program": "limit",
+            "sha256": "baf689bea596f8206d8c80e914ef36f828c9f95dad72049d2595c824df90da3a",
+            "stack_bytes": 6432,
+            "touched_bytes": 585728
+          },
+          {
+            "cycles": 44039,
+            "exit": 0,
+            "program": "order",
+            "sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+            "stack_bytes": 1472,
+            "touched_bytes": 557056
+          },
+          {
+            "cycles": 18699,
+            "exit": 0,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0xaafe549e206ea13eb0f86b9e8d3702ac69ca304fb85eb84d648c2066338601c5"
+      },
+      {
+        "case": "one-shannon-short",
+        "groups": [
+          {
+            "cycles": 64777,
+            "exit": 18,
+            "program": "limit",
+            "sha256": "baf689bea596f8206d8c80e914ef36f828c9f95dad72049d2595c824df90da3a",
+            "stack_bytes": 6432,
+            "touched_bytes": 585728
+          },
+          {
+            "cycles": 44039,
+            "exit": 0,
+            "program": "order",
+            "sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+            "stack_bytes": 1472,
+            "touched_bytes": 557056
+          },
+          {
+            "cycles": 18699,
+            "exit": 0,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0xde5b0c607c028f2e9c14d67b77357ab3f9b68af1d375d356c17326663d05621f"
+      },
+      {
+        "case": "one-token-unit-short",
+        "groups": [
+          {
+            "cycles": 65839,
+            "exit": 0,
+            "program": "limit",
+            "sha256": "baf689bea596f8206d8c80e914ef36f828c9f95dad72049d2595c824df90da3a",
+            "stack_bytes": 6432,
+            "touched_bytes": 585728
+          },
+          {
+            "cycles": 44038,
+            "exit": 12,
+            "program": "order",
+            "sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+            "stack_bytes": 1472,
+            "touched_bytes": 557056
+          },
+          {
+            "cycles": 18699,
+            "exit": 0,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0x5183125fe4945587d08e479ff1140aff0eb9d27124df25539246d982011b03b5"
+      },
+      {
+        "case": "nonconserving",
+        "groups": [
+          {
+            "cycles": 65843,
+            "exit": 0,
+            "program": "limit",
+            "sha256": "baf689bea596f8206d8c80e914ef36f828c9f95dad72049d2595c824df90da3a",
+            "stack_bytes": 6432,
+            "touched_bytes": 585728
+          },
+          {
+            "cycles": 44039,
+            "exit": 0,
+            "program": "order",
+            "sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+            "stack_bytes": 1472,
+            "touched_bytes": 557056
+          },
+          {
+            "cycles": 18693,
+            "exit": -52,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0x7ce110f77e1de8db580515d4897da531df9d4c857bcbf22d3dcb43c35b39ac71"
+      }
+    ],
+    "cycles": 128581,
+    "limit_cellscript": false,
+    "order_cellscript": false
+  },
+  {
+    "cases": [
+      {
+        "case": "settle",
+        "groups": [
+          {
+            "cycles": 39044,
+            "exit": 0,
+            "program": "limit",
+            "sha256": "b354f5e91e03d0480f1c91d20b947b87f18dc9d99567be17cf42e0531d5f45f2",
+            "stack_bytes": 4256,
+            "touched_bytes": 24576
+          },
+          {
+            "cycles": 44039,
+            "exit": 0,
+            "program": "order",
+            "sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+            "stack_bytes": 1472,
+            "touched_bytes": 557056
+          },
+          {
+            "cycles": 18699,
+            "exit": 0,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0x34597ea5570480ddee43fdb7eff40f17e98714caf05fdc5280d03d2b3983c2be"
+      },
+      {
+        "case": "one-shannon-short",
+        "groups": [
+          {
+            "cycles": 37259,
+            "exit": 49,
+            "program": "limit",
+            "sha256": "b354f5e91e03d0480f1c91d20b947b87f18dc9d99567be17cf42e0531d5f45f2",
+            "stack_bytes": 4256,
+            "touched_bytes": 24576
+          },
+          {
+            "cycles": 44039,
+            "exit": 0,
+            "program": "order",
+            "sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+            "stack_bytes": 1472,
+            "touched_bytes": 557056
+          },
+          {
+            "cycles": 18699,
+            "exit": 0,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0x5401bf5c4a710602dcdb114498ce066ed637009512b9e763c85645f672a3bdf9"
+      },
+      {
+        "case": "one-token-unit-short",
+        "groups": [
+          {
+            "cycles": 39040,
+            "exit": 0,
+            "program": "limit",
+            "sha256": "b354f5e91e03d0480f1c91d20b947b87f18dc9d99567be17cf42e0531d5f45f2",
+            "stack_bytes": 4256,
+            "touched_bytes": 24576
+          },
+          {
+            "cycles": 44038,
+            "exit": 12,
+            "program": "order",
+            "sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+            "stack_bytes": 1472,
+            "touched_bytes": 557056
+          },
+          {
+            "cycles": 18699,
+            "exit": 0,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0x810ebbbc4d372aadc2ff40a12e1a3b284153188d1f42851087a40936edc862a6"
+      },
+      {
+        "case": "nonconserving",
+        "groups": [
+          {
+            "cycles": 39044,
+            "exit": 0,
+            "program": "limit",
+            "sha256": "b354f5e91e03d0480f1c91d20b947b87f18dc9d99567be17cf42e0531d5f45f2",
+            "stack_bytes": 4256,
+            "touched_bytes": 24576
+          },
+          {
+            "cycles": 44039,
+            "exit": 0,
+            "program": "order",
+            "sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+            "stack_bytes": 1472,
+            "touched_bytes": 557056
+          },
+          {
+            "cycles": 18693,
+            "exit": -52,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0x4b0c365a694ef7850f6a34bcd8878e3c896e1fc720535ba41b85693f977bed7a"
+      }
+    ],
+    "cycles": 101782,
+    "limit_cellscript": true,
+    "order_cellscript": false
+  },
+  {
+    "cases": [
+      {
+        "case": "settle",
+        "groups": [
+          {
+            "cycles": 65843,
+            "exit": 0,
+            "program": "limit",
+            "sha256": "baf689bea596f8206d8c80e914ef36f828c9f95dad72049d2595c824df90da3a",
+            "stack_bytes": 6432,
+            "touched_bytes": 585728
+          },
+          {
+            "cycles": 44035,
+            "exit": 0,
+            "program": "order",
+            "sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+            "stack_bytes": 5008,
+            "touched_bytes": 20480
+          },
+          {
+            "cycles": 18699,
+            "exit": 0,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0x110b405a01f4a2e05b8af2257a6df229687762deabe8babb2dd8f7d6bb2bc1b5"
+      },
+      {
+        "case": "one-shannon-short",
+        "groups": [
+          {
+            "cycles": 64777,
+            "exit": 18,
+            "program": "limit",
+            "sha256": "baf689bea596f8206d8c80e914ef36f828c9f95dad72049d2595c824df90da3a",
+            "stack_bytes": 6432,
+            "touched_bytes": 585728
+          },
+          {
+            "cycles": 44035,
+            "exit": 0,
+            "program": "order",
+            "sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+            "stack_bytes": 5008,
+            "touched_bytes": 20480
+          },
+          {
+            "cycles": 18699,
+            "exit": 0,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0xceb0774b3292dd22adeb73442486ed5f4799ec7732c16ea8f383a82c98a917c9"
+      },
+      {
+        "case": "one-token-unit-short",
+        "groups": [
+          {
+            "cycles": 65839,
+            "exit": 0,
+            "program": "limit",
+            "sha256": "baf689bea596f8206d8c80e914ef36f828c9f95dad72049d2595c824df90da3a",
+            "stack_bytes": 6432,
+            "touched_bytes": 585728
+          },
+          {
+            "cycles": 44012,
+            "exit": 5,
+            "program": "order",
+            "sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+            "stack_bytes": 5008,
+            "touched_bytes": 20480
+          },
+          {
+            "cycles": 18699,
+            "exit": 0,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0x6e76bb0b3669f6827c3a49d139f2e7d3dd374c432047039755bbc414f56a0259"
+      },
+      {
+        "case": "nonconserving",
+        "groups": [
+          {
+            "cycles": 65843,
+            "exit": 0,
+            "program": "limit",
+            "sha256": "baf689bea596f8206d8c80e914ef36f828c9f95dad72049d2595c824df90da3a",
+            "stack_bytes": 6432,
+            "touched_bytes": 585728
+          },
+          {
+            "cycles": 44035,
+            "exit": 0,
+            "program": "order",
+            "sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+            "stack_bytes": 5008,
+            "touched_bytes": 20480
+          },
+          {
+            "cycles": 18693,
+            "exit": -52,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0xe8746241a2d26f96f4ad56650b14391a05eb63d2636cc0366b470b1a67d5a64b"
+      }
+    ],
+    "cycles": 128577,
+    "limit_cellscript": false,
+    "order_cellscript": true
+  },
+  {
+    "cases": [
+      {
+        "case": "settle",
+        "groups": [
+          {
+            "cycles": 39044,
+            "exit": 0,
+            "program": "limit",
+            "sha256": "b354f5e91e03d0480f1c91d20b947b87f18dc9d99567be17cf42e0531d5f45f2",
+            "stack_bytes": 4256,
+            "touched_bytes": 24576
+          },
+          {
+            "cycles": 44035,
+            "exit": 0,
+            "program": "order",
+            "sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+            "stack_bytes": 5008,
+            "touched_bytes": 20480
+          },
+          {
+            "cycles": 18699,
+            "exit": 0,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0xbd9644cccd0eb258b5c46f8a0ead7db34444651a91d180022062b64e550b3ca8"
+      },
+      {
+        "case": "one-shannon-short",
+        "groups": [
+          {
+            "cycles": 37259,
+            "exit": 49,
+            "program": "limit",
+            "sha256": "b354f5e91e03d0480f1c91d20b947b87f18dc9d99567be17cf42e0531d5f45f2",
+            "stack_bytes": 4256,
+            "touched_bytes": 24576
+          },
+          {
+            "cycles": 44035,
+            "exit": 0,
+            "program": "order",
+            "sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+            "stack_bytes": 5008,
+            "touched_bytes": 20480
+          },
+          {
+            "cycles": 18699,
+            "exit": 0,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0x62fd8102fc43e5029d9a216d2fd3d458b1609432ad4a1ddc5c288f58c5717cd1"
+      },
+      {
+        "case": "one-token-unit-short",
+        "groups": [
+          {
+            "cycles": 39040,
+            "exit": 0,
+            "program": "limit",
+            "sha256": "b354f5e91e03d0480f1c91d20b947b87f18dc9d99567be17cf42e0531d5f45f2",
+            "stack_bytes": 4256,
+            "touched_bytes": 24576
+          },
+          {
+            "cycles": 44012,
+            "exit": 5,
+            "program": "order",
+            "sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+            "stack_bytes": 5008,
+            "touched_bytes": 20480
+          },
+          {
+            "cycles": 18699,
+            "exit": 0,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0x113aa3a193e4fa96abec155bec36770b5a4aa0566a4b30d0976efdb161ead943"
+      },
+      {
+        "case": "nonconserving",
+        "groups": [
+          {
+            "cycles": 39044,
+            "exit": 0,
+            "program": "limit",
+            "sha256": "b354f5e91e03d0480f1c91d20b947b87f18dc9d99567be17cf42e0531d5f45f2",
+            "stack_bytes": 4256,
+            "touched_bytes": 24576
+          },
+          {
+            "cycles": 44035,
+            "exit": 0,
+            "program": "order",
+            "sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+            "stack_bytes": 5008,
+            "touched_bytes": 20480
+          },
+          {
+            "cycles": 18693,
+            "exit": -52,
+            "program": "xudt",
+            "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+            "stack_bytes": 99312,
+            "touched_bytes": 2002944
+          }
+        ],
+        "tx_hash": "0xdc62f632b316eb87192bbff8fc47cf6055289a391f5d802c4c4bcc44eee72bcf"
+      }
+    ],
+    "cycles": 101778,
+    "limit_cellscript": true,
+    "order_cellscript": true
+  }
+]

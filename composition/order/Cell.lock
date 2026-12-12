@@ -1,0 +1,16 @@
+version = 5
+schema = "cellscript-lock-v0.30-single-package-coordinate-v1"
+resolver_model = "single-package-coordinate-v1"
+
+[package]
+edition = "2027"
+name = "settlement-order"
+version = "0.1.0"
+source_hash = "5a56fb335cd13d7dc4868911a2854f92c3892ada7559ab30121a11233e3bdb44"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[root]
+manifest_digest = "sha256:b0d8ac08bebac2b172cc4630df9fd6bdf5d2deadaf780c5ad48734c836a30b00"
+
+[dependencies]

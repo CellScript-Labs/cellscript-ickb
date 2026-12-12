@@ -63,3 +63,7 @@ See the [unfiled issue candidate and minimal reproducer](docs/ISSUE_NATIVE_FEATU
 ## Follow-up on the Limit Order model · 1f465296
 
 [Single-order Lock replay](docs/MATCH_ORDER.md) confirms that the existing generic occupied-capacity reads and wide comparison suffice for the selected path. The maximum amount and partial fill one unit short are captured in [paired results](docs/match.json). The old model's narrow intermediate and execution role are migration issues. No protocol-specific compiler facility is requested. The two outstanding Type-action conservation obligations still apply to that model.
+
+## Bundle admission and external dependencies · Evidence update
+
+The [settlement test](tests/settlement.rs) on compiler 1f465296 binds two native Lock packages and materializes a 788-byte transaction. Both metadata checks pass. PB200 and PB206 are enforced and the adapter rejects modified transaction fields. The original xUDT contributes 18,699 cycles in the successful trace. It remains a foreign dependency with no checked CellScript lowering. A portable Recipe needs to keep that provenance explicit and prevent a two-artifact structural check being read as assurance for all three executing groups. This is an integration boundary, with no VM defect observed.

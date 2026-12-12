@@ -22,6 +22,8 @@ Until such an arrangement is established, this repository remains an independent
 
 ## What runs today
 
+[Atomic settlement with Nervina DEX](docs/SETTLEMENT.md) binds two independently checked Locks in a ProtocolBundle and runs them with the pinned xUDT Type. The comparison includes both original programs and both single replacements.
+
 [Native match Lock](src/match_order.cell) · [31 paired results](docs/MATCH_ORDER.md) · [0.17 migration study](docs/ICKB_MIGRATION.md)
 
 The migration retains the Logic, Limit Order and Owned-Owner models and the existing double-sided transaction experiments. Receipt conversion and the order value predicate also run against the latest upstream vectors.

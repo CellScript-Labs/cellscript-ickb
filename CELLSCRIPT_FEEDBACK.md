@@ -168,3 +168,17 @@ The [second transaction set](docs/settlement-variant.json) reproduced a false re
 Run `./scripts/compare-settlement.sh`. The [new checker](node/src/costs.rs) measures all three groups against each deployment's actual posted inputs, checks their sum against whole-transaction Script verification and compares that exact total with the receipt. The synthetic snapshot is unchanged. An altered receipt carrying the other run's total fails. `./scripts/node.sh` now applies the same verification to fresh receipts.
 
 The new verifier dependency requires consistent host versions. The initial ckb-verification 1.2.1 selection referred to a transaction error missing in the pinned ckb-types 1.1.1. Mixing ckb-verification 1.1.0 with ckb-script 1.2.1 also failed to build. Both test harness locks now match the successful controlled measurement versions for these dependencies. The version issue occurred in the host toolkit.
+
+## ProtocolBundle pre-signing check · High for SDK integration · Fixed locally
+
+The [settlement](docs/SIGNED_NODE.md) checks both admission modes and reconstructs the full transaction. The fill itself needs no additional signature. Reviewing the transition to signing for other transactions uncovered a separate ordering issue in the [pinned SDK adapter](https://github.com/CellScript-Labs/CellScript/blob/1f465296582894c0269e890a6fd05c8f9fc1e1b8/crates/cellscript-ckb-adapter/src/lib.rs#L2066). This repository retains its public compiler pin. No claim about an incorrect iCKB signature or a node accepting different bytes follows from this test.
+
+In a CellScript checkout containing the fix, run the following host test against the CKB SDK 5.1.0 dependency.
+
+```bash
+cargo test --locked -p cellscript-ckb-adapter --lib protocol_bundle::tests::recovery::unlock_checks_the_complete_unsigned_transaction_before_sdk_dispatch -- --exact
+```
+
+The test prepares a one-input transaction, replaces a two-byte Lock placeholder with another of the same length, and separately appends an empty witness. Both variants retain the raw transaction hash. The unmodified transaction should reach the dummy dependency provider. Both modified transactions should stop before SDK dispatch. With the regression test alone on local development revision `5ee88b677`, the equal-length change reached the provider. Signed evidence already rechecked the input after the SDK returned.
+
+Local CellScript change `f0eb0bc07` checks the prepared raw hash, serialized hash, size and preparation state before calling SDK unlockers. The same test now passes all three cases. The evidence check after signing remains in place. This change leaves the wire format and [raw witness encoding request](https://github.com/CellScript-Labs/cellscript-cobuild/blob/0575c0b5878ed6d2aad435c703999e1086f2e93c/docs/ISSUE_RAW_WITNESSES.md) separate. No fallback accepts transactions whose bytes changed after preparation.

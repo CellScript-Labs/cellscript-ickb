@@ -1,5 +1,7 @@
 # iCKB in CellScript
 
+[Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.
+
 **Experimental research.** Three migrated models, 187 historical pairs, 31 native order pairs and 48 native Owned-Owner pairs. Seven Logic and two Limit Order proof obligations remain open. Do not use these artifacts to control funds.
 
 **[0.40 Failure ABI experiment](research/failure-abi/)** · 79/79 paired verdicts and numeric exits agree, including 52 rejections. The public baseline below remains pinned for independent reproduction.

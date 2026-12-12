@@ -1,0 +1,533 @@
+{
+  "schema": "grand-translation-failure-abi-extension-v1",
+  "baseline": "61e46753dfb0f6941826c3c8e16e64d430875a2a",
+  "upstream": "567e95c96883b3daa69ba6ad41f89b4df4f1cd46",
+  "historical_compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "control_compiler": "72c1bc7fa3f55c1218201bde1395682c7289fad6",
+  "compiler": "788968d6f1bdc04d3e7ba85af533309e0ecf8112",
+  "equivalence_proven": false,
+  "entries": {
+    "pair": {
+      "source": "src/pair.cell",
+      "control_source": {
+        "sha256": "204c1a5e5a37f251477a1585a5f94e9f7a54e29aeb876adb0b1fc53c1989d7d7",
+        "physical_lines": 181,
+        "source_bytes": 7756
+      },
+      "mapped_source": {
+        "sha256": "204c1a5e5a37f251477a1585a5f94e9f7a54e29aeb876adb0b1fc53c1989d7d7",
+        "physical_lines": 181,
+        "source_bytes": 7756
+      },
+      "control_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "current-script"
+            },
+            "access": "script"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "out-point"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "type-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "type-script"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": []
+      },
+      "mapped_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "current-script"
+            },
+            "access": "script"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "out-point"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "type-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "type-script"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": []
+      },
+      "control_proof_records": 66,
+      "mapped_proof_records": 66,
+      "mapped_failure_proofs": 0,
+      "failure_abi": null,
+      "checker_accepted": true,
+      "strict_issues": 0
+    },
+    "match_order": {
+      "source": "src/match_order.cell",
+      "control_source": {
+        "sha256": "872ea5cdf8721043e2617d92dee85d1b2f6759ac63c7d3815bb777e6db3af919",
+        "physical_lines": 81,
+        "source_bytes": 3130
+      },
+      "mapped_source": {
+        "sha256": "2320d9bb728554897e9eda0d2da12d13040a396f212f3268bf7bff61044f48bb",
+        "physical_lines": 121,
+        "source_bytes": 5418
+      },
+      "control_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "current-script"
+            },
+            "access": "script"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "capacity"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "occupied-capacity"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "type-script"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "type-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "capacity"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "occupied-capacity"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "type-script"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": []
+      },
+      "mapped_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "current-script"
+            },
+            "access": "script"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "capacity"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "occupied-capacity"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "type-script"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "type-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "capacity"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "occupied-capacity"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "type-script"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": []
+      },
+      "control_proof_records": 33,
+      "mapped_proof_records": 60,
+      "mapped_failure_proofs": 25,
+      "failure_abi": {
+        "schema": "cellscript-failure-abi-v1",
+        "assignments": [
+          {
+            "module": "ickb::match_order",
+            "declaration": "OrderError",
+            "variant": "AttemptToChangeFulfilled",
+            "exit": 19
+          },
+          {
+            "module": "ickb::match_order",
+            "declaration": "OrderError",
+            "variant": "BothRatioNull",
+            "exit": 12
+          },
+          {
+            "module": "ickb::match_order",
+            "declaration": "OrderError",
+            "variant": "ConcaveRatio",
+            "exit": 11
+          },
+          {
+            "module": "ickb::match_order",
+            "declaration": "OrderError",
+            "variant": "DecreasingValue",
+            "exit": 18
+          },
+          {
+            "module": "ickb::match_order",
+            "declaration": "OrderError",
+            "variant": "DifferentInfo",
+            "exit": 16
+          },
+          {
+            "module": "ickb::match_order",
+            "declaration": "OrderError",
+            "variant": "Encoding",
+            "exit": 4
+          },
+          {
+            "module": "ickb::match_order",
+            "declaration": "OrderError",
+            "variant": "InsufficientMatch",
+            "exit": 20
+          },
+          {
+            "module": "ickb::match_order",
+            "declaration": "OrderError",
+            "variant": "InvalidAction",
+            "exit": 7
+          },
+          {
+            "module": "ickb::match_order",
+            "declaration": "OrderError",
+            "variant": "InvalidCkbMinMatchLog",
+            "exit": 10
+          },
+          {
+            "module": "ickb::match_order",
+            "declaration": "OrderError",
+            "variant": "InvalidConfiguration",
+            "exit": 21
+          },
+          {
+            "module": "ickb::match_order",
+            "declaration": "OrderError",
+            "variant": "InvalidMatch",
+            "exit": 17
+          },
+          {
+            "module": "ickb::match_order",
+            "declaration": "OrderError",
+            "variant": "InvalidRatio",
+            "exit": 9
+          },
+          {
+            "module": "ickb::match_order",
+            "declaration": "OrderError",
+            "variant": "MissingUdtType",
+            "exit": 13
+          },
+          {
+            "module": "ickb::match_order",
+            "declaration": "OrderError",
+            "variant": "NotEmptyArgs",
+            "exit": 5
+          }
+        ]
+      },
+      "checker_accepted": true,
+      "strict_issues": 0
+    }
+  },
+  "samples": [
+    {
+      "name": "pair",
+      "entry": "pair",
+      "pairs": 48,
+      "accepted": 16,
+      "rejected": 32,
+      "before_exit_differences": 0,
+      "after_exit_differences": 0,
+      "unannotated_replay_sha256": "2a100822ced4cd737d9b1f7272980b5a074b4aff77bc26700e9fc9fc1d5b4c80",
+      "candidate_replay_sha256": "2a100822ced4cd737d9b1f7272980b5a074b4aff77bc26700e9fc9fc1d5b4c80",
+      "upstream": {
+        "elf_sha256": "2d0ee2005e43adefc216f3036627d763c480cf6169b370b573a01bbf83131af4",
+        "elf_bytes": 27920,
+        "code_cell_shannons": 2798100000000,
+        "accepted_cycles": 1677604,
+        "rejected_cycles": 1243851,
+        "peak_stack_bytes": 1680,
+        "max_touched_bytes": 573440
+      },
+      "control": {
+        "elf_sha256": "645725743b432a5b50bf46cd3b0f92d96fb97d95b7af5cbac999af47061f6150",
+        "elf_bytes": 12208,
+        "code_cell_shannons": 1226900000000,
+        "accepted_cycles": 2027460,
+        "rejected_cycles": 1293488,
+        "peak_stack_bytes": 7504,
+        "max_touched_bytes": 24576
+      },
+      "mapped": {
+        "elf_sha256": "645725743b432a5b50bf46cd3b0f92d96fb97d95b7af5cbac999af47061f6150",
+        "elf_bytes": 12208,
+        "code_cell_shannons": 1226900000000,
+        "accepted_cycles": 2027460,
+        "rejected_cycles": 1293488,
+        "peak_stack_bytes": 7504,
+        "max_touched_bytes": 24576
+      }
+    },
+    {
+      "name": "match",
+      "entry": "match_order",
+      "pairs": 31,
+      "accepted": 11,
+      "rejected": 20,
+      "before_exit_differences": 20,
+      "after_exit_differences": 0,
+      "unannotated_replay_sha256": "55e4dad9f35552a7277370ab74c0b48bf9cee20dfea8cc4f788d4314c4eb4140",
+      "candidate_replay_sha256": "2f50ae4e6f6a3dac71d286002119d6a0457a39b126c86b12dcc210f023ccec6a",
+      "upstream": {
+        "elf_sha256": "baf689bea596f8206d8c80e914ef36f828c9f95dad72049d2595c824df90da3a",
+        "elf_bytes": 34200,
+        "code_cell_shannons": 3426100000000,
+        "accepted_cycles": 661592,
+        "rejected_cycles": 950104,
+        "peak_stack_bytes": 6512,
+        "max_touched_bytes": 585728
+      },
+      "control": {
+        "elf_sha256": "b354f5e91e03d0480f1c91d20b947b87f18dc9d99567be17cf42e0531d5f45f2",
+        "elf_bytes": 9752,
+        "code_cell_shannons": 981300000000,
+        "accepted_cycles": 370847,
+        "rejected_cycles": 514503,
+        "peak_stack_bytes": 4256,
+        "max_touched_bytes": 24576
+      },
+      "mapped": {
+        "elf_sha256": "58814a601d874b886aa53d92fbeb5634d4be25623ee1376c9c312d44068bf7e1",
+        "elf_bytes": 12656,
+        "code_cell_shannons": 1271700000000,
+        "accepted_cycles": 361251,
+        "rejected_cycles": 479508,
+        "peak_stack_bytes": 5904,
+        "max_touched_bytes": 24576
+      }
+    }
+  ]
+}

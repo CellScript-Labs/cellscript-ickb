@@ -1,0 +1,129 @@
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -331,0 +332 @@
++ "base64 0.22.1",
+diff --git a/composition/limit/Cell.lock b/composition/limit/Cell.lock
+--- a/composition/limit/Cell.lock
++++ b/composition/limit/Cell.lock
+@@ -9 +9 @@
+-source_hash = "e7d56adbc32737e93a843708c27126fb363cee8ce91df4e1aa120397df0deec7"
++source_hash = "65d52d13ae3070d06eea8b591cb0d7fadc50d0b6169a8cca9b97f82fc058d788"
+diff --git a/composition/order/Cell.lock b/composition/order/Cell.lock
+--- a/composition/order/Cell.lock
++++ b/composition/order/Cell.lock
+@@ -9 +9 @@
+-source_hash = "5a56fb335cd13d7dc4868911a2854f92c3892ada7559ab30121a11233e3bdb44"
++source_hash = "6d8db382d83c283634dc36076567947b072faf9263a3ac1a543ce3bc0969ce46"
+diff --git a/src/main.rs b/src/main.rs
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -39,0 +40,24 @@
++        // Bind the selected evidence to independently checked ELF sidecars.
++        let trial: serde_json::Value = serde_json::from_str(include_str!("../docs/failure-report.json")).unwrap();
++        if let Some(entry) = trial["entries"].get(name) {
++            assert_eq!(strict.issue_count, 0, "{name}");
++            let md = serde_json::to_value(&program.metadata).unwrap();
++            let surface = md["actions"].get(0).unwrap_or(&md["locks"][0]);
++            assert_eq!(surface["effects"], entry["mapped_effects"]);
++            assert_eq!(md["typed_semantics"]["failure_abi"], entry["failure_abi"]);
++            let proofs = md["runtime"]["proof_plan"].as_array().unwrap();
++            assert_eq!(entry["mapped_proof_records"], proofs.len());
++            let failures = proofs.iter().filter(|p| p["category"] == "failure-abi").collect::<Vec<_>>();
++            assert_eq!(entry["mapped_failure_proofs"], failures.len());
++            for proof in failures {
++                assert_eq!(proof["status"], "checked");
++                assert_eq!(proof["evidence_tier"], "checked-runtime");
++                assert!(entry["failure_abi"]["assignments"].as_array().unwrap().iter().any(|a| {
++                    let identity = ["module", "declaration", "variant"].map(|key| a[key].as_str().unwrap()).join("::");
++                    proof["feature"] == identity && proof["name"].as_str().unwrap().ends_with(&format!("={}", a["exit"]))
++                }));
++            }
++            let digest = hex::encode(Sha256::digest(&program.artifact_bytes));
++            assert!(trial["samples"].as_array().unwrap().iter().any(|s| s["entry"] == name && s["mapped"]["elf_sha256"] == digest));
++        }
++
+diff --git a/tests/match_order.rs b/tests/match_order.rs
+--- a/tests/match_order.rs
++++ b/tests/match_order.rs
+@@ -122,2 +122,10 @@
+-    assert_eq!(claims.len(), 21);
+-    assert!(claims.iter().all(|record| record["status"] == "ckb-runtime"));
++    assert_eq!(claims.len(), 55);
++    assert_eq!(claims.iter().filter(|p| p["category"] == "failure-abi").count(), 20);
++    for record in claims {
++        if record["category"] == "failure-abi" {
++            assert_eq!(record["status"], "checked");
++            assert_eq!(record["evidence_tier"], "checked-runtime");
++        } else {
++            assert_eq!(record["status"], "ckb-runtime");
++        }
++    }
+@@ -175,0 +184 @@
++        assert_eq!(a["group"]["exit"], b["group"]["exit"], "{}", t.name);
+@@ -184,0 +194,47 @@
++}
++
++// Separate differential controls for the >u64 quantity path, exact
++// rounding and failure priority. These are outside the 31 recorded pairs.
++#[test]
++fn wide_quantity_and_precedence() {
++    let build = cellscript::compile_path_with_executable_surface_policy(
++        "src/match_order.cell",
++        cellscript::CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() },
++        Some(cellscript::CompileEntryScope::Lock("unlock".into())),
++        cellscript::ExecutableSurfacePolicy::DenyFailClosed,
++    ).unwrap();
++    build.validate().unwrap();
++    let candidate = cellscript::strip_vm_abi_trailer(&build.artifact_bytes);
++    let reference = include_bytes!("benchmarks/ickb_diff/original_binaries/limit_order");
++    assert_eq!(hex::encode(Sha256::digest(reference)), "baf689bea596f8206d8c80e914ef36f828c9f95dad72049d2595c824df90da3a");
++    let max = u64::MAX;
++    let wide = 1u128 << 64;
++    let buy = Trade {name:"buy-wide", before:0, after:wide, x:2, y:1, ratios:[max,1,0,0],log:0,exit:0};
++    let sell = Trade {name:"sell-wide", before:wide+1, after:1, x:1,y:3, ratios:[0,0,max,1], ..buy};
++    let mut rows = Vec::new();
++    for t in [
++        buy,
++        Trade{name:"buy-wide-loss",x:3,exit:18,..buy},
++        Trade{name:"buy-ceil-at",x:4,ratios:[max,2,0,0],after:(3*max as u128).div_ceil(2),..buy},
++        Trade{name:"buy-ceil-below",x:4,ratios:[max,2,0,0],after:(3*max as u128)/2,exit:18,..buy},
++        Trade{name:"buy-maximum",after:u128::MAX,ratios:[max,max,0,0],..buy},
++        sell,
++        Trade{name:"sell-wide-loss",y:2,exit:18,..sell},
++        Trade{name:"sell-wide-short",log:1,exit:20,..sell},
++        Trade{name:"sell-floor-at",y:4,ratios:[0,0,max,2],before:1+(3*max as u128)/2,..sell},
++        Trade{name:"sell-floor-above",y:4,ratios:[0,0,max,2],before:2+(3*max as u128)/2,exit:18,..sell},
++        Trade{name:"sell-maximum-loss",before:u128::MAX,after:0,ratios:[0,0,max,max],exit:18,..sell},
++        Trade{name:"ratio-before-log",log:65,ratios:[1,0,0,0],exit:9,..buy},
++        Trade{name:"log-before-concavity",log:65,ratios:[1,2,1,1],exit:10,..buy},
++        Trade{name:"loss-before-minimum",log:64,y:2,exit:18,..sell},
++    ] {
++        let a = execute(reference,t);
++        let b = execute(candidate,t);
++        assert_eq!(a["group"]["exit"],t.exit,"{}",t.name);
++        assert_eq!(b["group"]["exit"],t.exit,"{}",t.name);
++        assert_eq!(a["in"],b["in"]);
++        assert_eq!(a["out"],b["out"]);
++        assert_eq!(a["group"]["tx_bytes"],b["group"]["tx_bytes"]);
++        rows.push(json!({"case":t.name,"data_before":a["in"],"data_after":a["out"],"free_before":t.x,"free_after":t.y,"upstream":a["group"],"cellscript":b["group"]}));
++    }
++    std::fs::write("target/wide.json",serde_json::to_string_pretty(&rows).unwrap()+"\n").unwrap();
+diff --git a/tests/pair.rs b/tests/pair.rs
+--- a/tests/pair.rs
++++ b/tests/pair.rs
+@@ -190 +190 @@
+-    assert_eq!(plan.len(), 17);
++    assert_eq!(plan.len(), 19);
+diff --git a/tests/settlement.rs b/tests/settlement.rs
+--- a/tests/settlement.rs
++++ b/tests/settlement.rs
+@@ -265,0 +266,8 @@
++            let exits = match case {
++                "settle" => [0,0,0],
++                "one-shannon-short" => [18,0,0],
++                "one-token-unit-short" => [0,12,0],
++                "nonconserving" => [0,0,-52],
++                _ => unreachable!(),
++            };
++            assert_eq!(trace.exit_code, Some(exits[i]));

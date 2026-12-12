@@ -1,0 +1,17 @@
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -331,0 +332 @@
++ "base64 0.22.1",
+diff --git a/tests/match_order.rs b/tests/match_order.rs
+--- a/tests/match_order.rs
++++ b/tests/match_order.rs
+@@ -122 +122 @@
+-    assert_eq!(claims.len(), 21);
++    assert_eq!(claims.len(), 33);
+diff --git a/tests/pair.rs b/tests/pair.rs
+--- a/tests/pair.rs
++++ b/tests/pair.rs
+@@ -190 +190 @@
+-    assert_eq!(plan.len(), 17);
++    assert_eq!(plan.len(), 19);

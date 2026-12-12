@@ -2,6 +2,8 @@
 
 **Experimental research.** Three migrated models, 187 historical pairs, 31 native order pairs and 48 native Owned-Owner pairs. Seven Logic and two Limit Order proof obligations remain open. Do not use these artifacts to control funds.
 
+**[0.40 Failure ABI experiment](research/failure-abi/)** · 79/79 paired verdicts and numeric exits agree, including 52 rejections. The public baseline below remains pinned for independent reproduction.
+
 | Reference | Identity |
 | --- | --- |
 | Original project | [ickb/contracts](https://github.com/ickb/contracts) at [`567e95c96883b3daa69ba6ad41f89b4df4f1cd46`](https://github.com/ickb/contracts/tree/567e95c96883b3daa69ba6ad41f89b4df4f1cd46) |

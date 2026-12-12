@@ -1,0 +1,121 @@
+module ickb::match_order;
+
+error OrderError {
+    Encoding = 4,
+    NotEmptyArgs = 5,
+    InvalidAction = 7,
+    InvalidRatio = 9,
+    InvalidCkbMinMatchLog = 10,
+    ConcaveRatio = 11,
+    BothRatioNull = 12,
+    MissingUdtType = 13,
+    DifferentInfo = 16,
+    InvalidMatch = 17,
+    DecreasingValue = 18,
+    AttemptToChangeFulfilled = 19,
+    InsufficientMatch = 20,
+    InvalidConfiguration = 21,
+}
+
+private fn check_ratios(a: u128, b: u128, c: u128, d: u128, exponent: u64) -> bool {
+    require (a == 0) == (b == 0) else OrderError::InvalidRatio;
+    require (c == 0) == (d == 0) else OrderError::InvalidRatio;
+    require exponent <= 64 else OrderError::InvalidCkbMinMatchLog;
+    require a * d >= b * c else OrderError::ConcaveRatio;
+    require a > 0 || c > 0 else OrderError::BothRatioNull;
+    return true;
+}
+
+// A positive u128 bound compared with a u128 quantity times a nonzero
+// u64 ratio. The wide branch uses ceil(bound / ratio) without overflow.
+private fn covers(amount: u128, ratio: u128, bound: u128) -> bool {
+    if amount <= 18446744073709551615 { return amount * ratio >= bound; }
+    return amount > (bound - 1) / ratio;
+}
+
+// A single matched order references an existing master by absolute OutPoint.
+// A Type group for this Script would require the full mint or melt rules.
+public lock unlock() {
+    require ckb::cell_lock_args_empty(source::group_input(0)) else OrderError::NotEmptyArgs;
+    let identity = ckb::current_script_hash();
+    let before = source::group_input(0);
+    require ckb::cell_count(before) == 1;
+    let inputs = ckb::cell_count(source::input(0));
+    for i in 0..inputs {
+        if ckb::cell_has_type(source::input(i)) {
+            require !(ckb::cell_type_hash(source::input(i)) == identity);
+        }
+    }
+    let outputs = ckb::cell_count(source::output(0));
+    let mut index = outputs;
+    for i in 0..outputs {
+        let output = source::output(i);
+        if ckb::cell_has_type(output) {
+            require !(ckb::cell_type_hash(output) == identity);
+        }
+        if ckb::cell_lock_hash(output) == identity {
+            require index == outputs;
+            index = i;
+        }
+    }
+    require index < outputs else OrderError::InvalidConfiguration;
+    let after = source::output(index);
+    require ckb::cell_data_size(before) == 89 else OrderError::Encoding;
+    require ckb::cell_data_u32_le(before, 16) == 1 else OrderError::InvalidAction;
+    let a = ckb::cell_data_u64_le(before, 56) as u128;
+    let b = ckb::cell_data_u64_le(before, 64) as u128;
+    let c = ckb::cell_data_u64_le(before, 72) as u128;
+    let d = ckb::cell_data_u64_le(before, 80) as u128;
+    let exponent = ckb::cell_data_u8(before, 88);
+    require check_ratios(a, b, c, d, exponent);
+    require ckb::cell_has_type(before) else OrderError::MissingUdtType;
+
+    require ckb::cell_data_size(after) == 89 else OrderError::Encoding;
+    require ckb::cell_data_u32_le(after, 16) == 1 else OrderError::InvalidAction;
+    let out_a = ckb::cell_data_u64_le(after, 56) as u128;
+    let out_b = ckb::cell_data_u64_le(after, 64) as u128;
+    let out_c = ckb::cell_data_u64_le(after, 72) as u128;
+    let out_d = ckb::cell_data_u64_le(after, 80) as u128;
+    let out_log = ckb::cell_data_u8(after, 88);
+    require check_ratios(out_a, out_b, out_c, out_d, out_log);
+    require ckb::cell_has_type(after) else OrderError::MissingUdtType;
+
+    require ckb::cell_data_bytes32(before, 20) == ckb::cell_data_bytes32(after, 20) else OrderError::InvalidConfiguration;
+    require ckb::cell_data_u32_le(before, 52) == ckb::cell_data_u32_le(after, 52) else OrderError::InvalidConfiguration;
+    require ckb::cell_type_hash(before) == ckb::cell_type_hash(after) else OrderError::DifferentInfo;
+    require a == out_a && b == out_b && c == out_c && d == out_d && exponent == out_log else OrderError::DifferentInfo;
+
+    let mut minimum: u128 = 1;
+    for i in 0..exponent {
+        minimum = minimum * 2;
+    }
+    let x = ckb::cell_capacity(before) as u128;
+    let y = ckb::cell_capacity(after) as u128;
+    let first_high = ckb::cell_data_u64_le(before, 8) as u128;
+    let last_high = ckb::cell_data_u64_le(after, 8) as u128;
+    let first = first_high * 18446744073709551616 + ckb::cell_data_u64_le(before, 0) as u128;
+    let last = last_high * 18446744073709551616 + ckb::cell_data_u64_le(after, 0) as u128;
+    // Subtract on the known larger side. Capacity and ratio are each
+    // at most u64::MAX, while minimum is at most 2^64.
+    if x > y {
+        require a > 0 && first <= last else OrderError::InvalidMatch;
+        require covers(last - first, b, (x - y) * a) else OrderError::DecreasingValue;
+        require x > ckb::cell_occupied_capacity(before) as u128 else OrderError::AttemptToChangeFulfilled;
+        if y > ckb::cell_occupied_capacity(after) as u128 {
+            require x >= y + minimum else OrderError::InsufficientMatch;
+        }
+    } else {
+        require c > 0 && first > last else OrderError::InvalidMatch;
+        let quantity = first - last;
+        let payment = (y - x) * c;
+        if quantity <= 18446744073709551615 {
+            require quantity * d <= payment else OrderError::DecreasingValue;
+        } else {
+            require quantity <= payment / d else OrderError::DecreasingValue;
+        }
+        if last > 0 {
+            require covers(quantity, d, minimum * c) else OrderError::InsufficientMatch;
+        }
+    }
+    true
+}

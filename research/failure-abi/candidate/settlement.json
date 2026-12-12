@@ -1,0 +1,241 @@
+{
+  "conflicts": [
+    "PB200",
+    "PB206"
+  ],
+  "materialized": {
+    "artifact_assurance": "independent",
+    "capacity_source": "bundle-skeleton-not-live-resolved",
+    "chain_evidence": "not-executed",
+    "ckb_vm_execution": "not-executed",
+    "code_cell_dep_expectations": [
+      {
+        "artifact": "limit",
+        "artifact_hash": "0xe786548bff503bcd2cd72c07dd9f9cd4340236be3a66913b2dce609d995c97ae",
+        "dep_type": "code",
+        "out_point_index": 0,
+        "out_point_tx_hash": "0x683e879a5612df073cf072d6d97677985c07e40795f27847cd94371fbd8d645d",
+        "script_code_hash": "0xe786548bff503bcd2cd72c07dd9f9cd4340236be3a66913b2dce609d995c97ae",
+        "script_hash_type": "data2",
+        "transaction_cell_dep_index": 0
+      },
+      {
+        "artifact": "order",
+        "artifact_hash": "0x407573de06c1b599f2f6f102bc2c6f446dca01517ebb0748807b16d056ac113b",
+        "dep_type": "code",
+        "out_point_index": 0,
+        "out_point_tx_hash": "0x96a04623280d7384894d7dd36bb8fe206a00992b9e741aa3c74f8a876d36cfd1",
+        "script_code_hash": "0x407573de06c1b599f2f6f102bc2c6f446dca01517ebb0748807b16d056ac113b",
+        "script_hash_type": "data2",
+        "transaction_cell_dep_index": 1
+      }
+    ],
+    "deployment_line_cell_expectations": [],
+    "fee_shannons": 0,
+    "input_capacity_shannons": 200000000000,
+    "live_input_expectations": [
+      {
+        "capacity_shannons": 100000000000,
+        "cell_output_hash": "0xaf6e4b58e3b982ebc6110955aa5320b488ca63dacdfea0fc14e411df8fbc5f40",
+        "data_hash": "0xa460a0f7e77363035e849ee81d858073f1ac1a4818775e7630d447f9a31ab92d",
+        "index": 0,
+        "out_point_index": 0,
+        "out_point_tx_hash": "0xa3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3"
+      },
+      {
+        "capacity_shannons": 100000000000,
+        "cell_output_hash": "0xcf03fcd944ae7198b2295352aa400dea4f2ff4c1b64d28c736972d9015960b35",
+        "data_hash": "0x44f4c69744d5f8c55d642062949dcae49bc4e7ef43d388c5a12f42b5633d163e",
+        "index": 1,
+        "out_point_index": 1,
+        "out_point_tx_hash": "0xa3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3"
+      }
+    ],
+    "network_chain_id": "ckb-local-fixture",
+    "network_genesis_hash": "0xeeb56f52227f297d8c0d4812e1d984e0175dbf755155c8a7cc306a8c81d0f204",
+    "occupied_output_capacity_shannons": 33700000000,
+    "output_capacity_shannons": 200000000000,
+    "raw_transaction_hash": "0x88410848712e04d6b02c406795a37f585b6347e311a27853a0eb1b46e6624918",
+    "schema": "cellscript-protocol-bundle-materialization-v1",
+    "script_groups": [
+      {
+        "artifact": "limit",
+        "code_cell_dep_index": 0,
+        "direct_script_group": true,
+        "entry": "unlock",
+        "entry_kind": "lock",
+        "execution": "not-executed",
+        "input_indexes": [
+          {
+            "global_index": 0,
+            "group_index": 0
+          }
+        ],
+        "output_indexes": [],
+        "script_hash": "0x12f318265c5915d638e7fbeb04423bffbceff98d8a85153cc969ca65c7f5f630",
+        "script_role": "lock",
+        "transaction_bytes_hash": "0xc1c7e1b60da01f646d3c5314d8b1e3f3b413acbbca57495d952a221c76413a00"
+      },
+      {
+        "artifact": "order",
+        "code_cell_dep_index": 1,
+        "direct_script_group": true,
+        "entry": "unlock",
+        "entry_kind": "lock",
+        "execution": "not-executed",
+        "input_indexes": [
+          {
+            "global_index": 1,
+            "group_index": 0
+          }
+        ],
+        "output_indexes": [],
+        "script_hash": "0x3bffc58dc542be0f8c85c186320c1b29afefee34abeaf17422c30851c8f3d32e",
+        "script_role": "lock",
+        "transaction_bytes_hash": "0xc1c7e1b60da01f646d3c5314d8b1e3f3b413acbbca57495d952a221c76413a00"
+      }
+    ],
+    "serialized_transaction_hash": "0xc1c7e1b60da01f646d3c5314d8b1e3f3b413acbbca57495d952a221c76413a00",
+    "serialized_transaction_size_bytes": 788,
+    "state": "MaterializedProtocolBundleTx",
+    "transaction_serialization": "verified"
+  },
+  "participants": [
+    {
+      "exact_handle_hash": "a63b3c5c3236408b393ef4696ccb1d201b71c67890b052995c3ad06f7cf150c1",
+      "id": "limit",
+      "source_content_hash": "6e3086da3ef2b5ab2ceb9484bebb56a0d5d55e002b1700c0c6958fe488208e08",
+      "verified_bundle_id": "29787b88bd3a2b78549039eb0ae919eef7807417c526a6037b1dbc37beefb67c"
+    },
+    {
+      "exact_handle_hash": "befb4eab7874d564b16428e50766fcc5cb0f670ab73d8733af0bc9247f75b150",
+      "id": "order",
+      "source_content_hash": "a41f09314388e2b2c2f3531c4c31b74392cf4ea00884d909fcbf749946e9fc86",
+      "verified_bundle_id": "769cde05e5c547996a4cb62c033ff4026b97b3f6e058c82688ed68bc37c6985c"
+    }
+  ],
+  "resolved_fields_sha256": "b55b8d3195e96b7f9e592170f3c32266db1df9afd72ad10165a22eba05eb3a32",
+  "vm_cases": [
+    {
+      "case": "settle",
+      "groups": [
+        {
+          "cycles": 36533,
+          "exit": 0,
+          "program": "limit",
+          "sha256": "58814a601d874b886aa53d92fbeb5634d4be25623ee1376c9c312d44068bf7e1",
+          "stack_bytes": 5904,
+          "touched_bytes": 24576
+        },
+        {
+          "cycles": 45327,
+          "exit": 0,
+          "program": "order",
+          "sha256": "24c037e36e4f95ac9afca5bd4124e09fc40a80181aefcb73aff4a44e1cc083b5",
+          "stack_bytes": 5008,
+          "touched_bytes": 20480
+        },
+        {
+          "cycles": 18699,
+          "exit": 0,
+          "program": "xudt",
+          "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+          "stack_bytes": 99312,
+          "touched_bytes": 2002944
+        }
+      ],
+      "tx_hash": "0x88410848712e04d6b02c406795a37f585b6347e311a27853a0eb1b46e6624918"
+    },
+    {
+      "case": "one-shannon-short",
+      "groups": [
+        {
+          "cycles": 36303,
+          "exit": 18,
+          "program": "limit",
+          "sha256": "58814a601d874b886aa53d92fbeb5634d4be25623ee1376c9c312d44068bf7e1",
+          "stack_bytes": 5904,
+          "touched_bytes": 24576
+        },
+        {
+          "cycles": 45327,
+          "exit": 0,
+          "program": "order",
+          "sha256": "24c037e36e4f95ac9afca5bd4124e09fc40a80181aefcb73aff4a44e1cc083b5",
+          "stack_bytes": 5008,
+          "touched_bytes": 20480
+        },
+        {
+          "cycles": 18699,
+          "exit": 0,
+          "program": "xudt",
+          "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+          "stack_bytes": 99312,
+          "touched_bytes": 2002944
+        }
+      ],
+      "tx_hash": "0x72741a8bad7383b9c8f786d8eea11dc7de2b40787dfc4fe6449e1c0538e5cf99"
+    },
+    {
+      "case": "one-token-unit-short",
+      "groups": [
+        {
+          "cycles": 36533,
+          "exit": 0,
+          "program": "limit",
+          "sha256": "58814a601d874b886aa53d92fbeb5634d4be25623ee1376c9c312d44068bf7e1",
+          "stack_bytes": 5904,
+          "touched_bytes": 24576
+        },
+        {
+          "cycles": 45280,
+          "exit": 12,
+          "program": "order",
+          "sha256": "24c037e36e4f95ac9afca5bd4124e09fc40a80181aefcb73aff4a44e1cc083b5",
+          "stack_bytes": 5008,
+          "touched_bytes": 20480
+        },
+        {
+          "cycles": 18699,
+          "exit": 0,
+          "program": "xudt",
+          "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+          "stack_bytes": 99312,
+          "touched_bytes": 2002944
+        }
+      ],
+      "tx_hash": "0x32c762ae4e89648a7877707f2f0f7f48cd6e541b11ca5c45e6ebe1007ee27087"
+    },
+    {
+      "case": "nonconserving",
+      "groups": [
+        {
+          "cycles": 36533,
+          "exit": 0,
+          "program": "limit",
+          "sha256": "58814a601d874b886aa53d92fbeb5634d4be25623ee1376c9c312d44068bf7e1",
+          "stack_bytes": 5904,
+          "touched_bytes": 24576
+        },
+        {
+          "cycles": 45327,
+          "exit": 0,
+          "program": "order",
+          "sha256": "24c037e36e4f95ac9afca5bd4124e09fc40a80181aefcb73aff4a44e1cc083b5",
+          "stack_bytes": 5008,
+          "touched_bytes": 20480
+        },
+        {
+          "cycles": 18693,
+          "exit": -52,
+          "program": "xudt",
+          "sha256": "e9b92e5783f692f6ee99ca20eeda5f3da282e0f4010eb4fbd3db4e3058239349",
+          "stack_bytes": 99312,
+          "touched_bytes": 2002944
+        }
+      ],
+      "tx_hash": "0x835ca4f18594ef9d66b37d03762c5f74182497849cc3e1984e34c05e164b2449"
+    }
+  ],
+  "whole_tx_cycles": 100559
+}

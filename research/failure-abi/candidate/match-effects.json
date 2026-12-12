@@ -1,0 +1,96 @@
+{
+  "context_reads": [
+    {
+      "source": {
+        "kind": "current-script"
+      },
+      "access": "script"
+    },
+    {
+      "source": {
+        "kind": "group-input"
+      },
+      "access": "capacity"
+    },
+    {
+      "source": {
+        "kind": "group-input"
+      },
+      "access": "cardinality"
+    },
+    {
+      "source": {
+        "kind": "group-input"
+      },
+      "access": "cell-data"
+    },
+    {
+      "source": {
+        "kind": "group-input"
+      },
+      "access": "lock-script"
+    },
+    {
+      "source": {
+        "kind": "group-input"
+      },
+      "access": "occupied-capacity"
+    },
+    {
+      "source": {
+        "kind": "group-input"
+      },
+      "access": "type-script"
+    },
+    {
+      "source": {
+        "kind": "input"
+      },
+      "access": "cardinality"
+    },
+    {
+      "source": {
+        "kind": "input"
+      },
+      "access": "type-script"
+    },
+    {
+      "source": {
+        "kind": "output"
+      },
+      "access": "capacity"
+    },
+    {
+      "source": {
+        "kind": "output"
+      },
+      "access": "cardinality"
+    },
+    {
+      "source": {
+        "kind": "output"
+      },
+      "access": "cell-data"
+    },
+    {
+      "source": {
+        "kind": "output"
+      },
+      "access": "lock-script"
+    },
+    {
+      "source": {
+        "kind": "output"
+      },
+      "access": "occupied-capacity"
+    },
+    {
+      "source": {
+        "kind": "output"
+      },
+      "access": "type-script"
+    }
+  ],
+  "lifecycle_ops": [],
+  "process_ops": []
+}

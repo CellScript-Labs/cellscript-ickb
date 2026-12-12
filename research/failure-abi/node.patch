@@ -1,0 +1,21 @@
+diff --git a/node/Cargo.lock b/node/Cargo.lock
+--- a/node/Cargo.lock
++++ b/node/Cargo.lock
+@@ -356,0 +357 @@
++ "base64 0.22.1",
+diff --git a/node/src/main.rs b/node/src/main.rs
+--- a/node/src/main.rs
++++ b/node/src/main.rs
+@@ -122,2 +122,2 @@
+-        ("one shannon short", FILL - 1, FILL, FILL, "Inputs[0].Lock", 0, if translated { 49 } else { 18 }),
+-        ("one token unit short", FILL, FILL + 1, FILL - 1, "Inputs[1].Lock", 1, if translated { 5 } else { 12 }),
++        ("one shannon short", FILL - 1, FILL, FILL, "Inputs[0].Lock", 0, 18),
++        ("one token unit short", FILL, FILL + 1, FILL - 1, "Inputs[1].Lock", 1, 12),
+diff --git a/node/src/receipts.rs b/node/src/receipts.rs
+--- a/node/src/receipts.rs
++++ b/node/src/receipts.rs
+@@ -85,2 +85,2 @@
+-        ("Inputs[0].Lock", ckb_hash_hex(&code[0]), if translated { 49 } else { 18 }),
+-        ("Inputs[1].Lock", ckb_hash_hex(&code[1]), if translated { 5 } else { 12 }),
++        ("Inputs[0].Lock", ckb_hash_hex(&code[0]), 18),
++        ("Inputs[1].Lock", ckb_hash_hex(&code[1]), 12),

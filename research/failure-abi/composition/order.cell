@@ -1,0 +1,110 @@
+module nervina::order;
+
+error OrderError {
+    IndexOutOfBound = 1,
+    Encoding = 4,
+    LockArgsInvalid = 5,
+    DexOwnerLockNotMatch = 6,
+    DexFTTotalValueNotMatch = 7,
+    DexNFTTotalValueNotMatch = 8,
+    DexSetupInvalid = 9,
+    TotalValueOverflow = 10,
+    UnitTypeNotMatch = 11,
+    TotalValueNotMatch = 12,
+}
+
+private const MAX_U128: u128 = 340282366920938463463374607431768211455;
+
+// The executing Script's Molecule Bytes payload starts after its 53-byte prefix.
+private const PAYLOAD: u64 = 53;
+
+private fn owner_word(offset: u64) -> u64 {
+    let order = source::group_input(0);
+    let mut result: u64 = 0;
+    for n in 0..4 {
+        result = result * 256 + ckb::cell_lock_u8(order, PAYLOAD + offset + 3 - n);
+    }
+    return result;
+}
+
+private fn owner_input(index: u64, length: u64) -> bool {
+    let candidate = source::input(index);
+    if ckb::cell_lock_size(candidate) != length {
+        return false;
+    }
+    for i in 0..length {
+        if ckb::cell_lock_u8(source::group_input(0), PAYLOAD + i) != ckb::cell_lock_u8(candidate, i) {
+            return false;
+        }
+    }
+    return true;
+}
+
+private fn verify_payment(position: u64, length: u64, setup: u64) -> bool {
+    let order = source::group_input(0);
+    require position < ckb::cell_count(source::output(0)) else OrderError::IndexOutOfBound;
+    let payment = source::output(position);
+    require ckb::cell_lock_size(payment) == length else OrderError::DexOwnerLockNotMatch;
+    for i in 0..length {
+        require ckb::cell_lock_u8(order, PAYLOAD + i) == ckb::cell_lock_u8(payment, i) else OrderError::DexOwnerLockNotMatch;
+    }
+    let mut quote: u128 = 0;
+    for i in 0..16 {
+        quote = quote * 256 + ckb::cell_lock_u8(order, PAYLOAD + length + 1 + i) as u128;
+    }
+    if (setup == 2) || (setup == 6) {
+        require ckb::cell_has_type(payment) else OrderError::UnitTypeNotMatch;
+        let unit = ckb::cell_type_hash(payment).0;
+        for i in 0..32 {
+            require ckb::cell_lock_u8(order, PAYLOAD + length + 17 + i) == unit[i] as u64 else OrderError::UnitTypeNotMatch;
+        }
+        require ckb::cell_data_size(payment) == 16 else OrderError::Encoding;
+        let high = ckb::cell_data_u64_le(payment, 8) as u128;
+        let low = ckb::cell_data_u64_le(payment, 0) as u128;
+        require high * 18446744073709551616 + low >= quote else OrderError::TotalValueNotMatch;
+        return true;
+    }
+    let paid = ckb::cell_capacity(payment) as u128;
+    if setup == 4 {
+        require paid >= quote else OrderError::DexNFTTotalValueNotMatch;
+        return true;
+    }
+    let principal = ckb::cell_capacity(order) as u128;
+    require quote <= MAX_U128 - principal else OrderError::TotalValueOverflow;
+    require paid >= principal + quote else OrderError::DexFTTotalValueNotMatch;
+    return true;
+}
+
+public lock unlock() {
+    let order = source::group_input(0);
+    let size = ckb::cell_lock_size(order);
+    require size >= PAYLOAD + 66 else OrderError::LockArgsInvalid;
+    let length = owner_word(0);
+    require length >= 53 else OrderError::Encoding;
+    require size >= PAYLOAD + length + 17 else OrderError::LockArgsInvalid;
+    // Exact Script table layout, including the embedded args vector length.
+    require owner_word(4) == 16 else OrderError::Encoding;
+    require owner_word(8) == 48 else OrderError::Encoding;
+    require owner_word(12) == 49 else OrderError::Encoding;
+    require owner_word(49) + 53 == length else OrderError::Encoding;
+    let setup = ckb::cell_lock_u8(order, PAYLOAD + length);
+    require (setup == 0) || (setup == 2) || (setup == 4) || (setup == 6) else OrderError::DexSetupInvalid;
+    if (setup == 2) || (setup == 6) {
+        require size >= PAYLOAD + length + 49 else OrderError::LockArgsInvalid;
+    }
+    let inputs = ckb::cell_count(source::input(0));
+    let mut position = inputs;
+    for index in 0..inputs {
+        if owner_input(index, length) {
+            return true;
+        }
+        if position == inputs {
+            if ckb::cell_lock_hash(source::input(index)) == ckb::current_script_hash() {
+                position = index;
+            }
+        }
+    }
+    require position < inputs else OrderError::IndexOutOfBound;
+    require verify_payment(position, length, setup);
+    true
+}

@@ -48,4 +48,5 @@ jobs:
       - run: ./scripts/prepare.sh --node
       - run: cargo test --locked --manifest-path node/Cargo.toml -- logic::verification::archived logic::verification::altered_evidence --ignored --exact --test-threads=1 | tee target/logic-archive.log
         shell: bash
-      - run: grep -Fq 'test result: ok. 2 passed;' target/logic-archive.log
+      - run: |
+          grep -Fq 'test result: ok. 2 passed;' target/logic-archive.log

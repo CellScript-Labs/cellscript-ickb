@@ -15,3 +15,7 @@ This deposit path is still open. For the two-Lock order path, run the [signed no
 ## Owned-Owner identity
 
 Keep the [native pair results](PAIR.md) separate from the legacy model. Run `./scripts/pair-upstream.sh` to inspect the preserved failure report. Compare the actual original and translated code hashes before building any new Owner Type or Owned Lock. An existing withdrawal remains bound to the program that created its pair. Require separate live node, signature, maturity and migration review before considering any replacement.
+
+## Replaying signed costs
+
+Keep [both signed transaction sets](SIGNED_NODE.md#two-archived-deployments) separate from the fixed VM matrix. Run `./scripts/compare-settlement.sh` after any dependency change and `./scripts/node.sh` on a fresh local chain. Preserve the exact per-transaction checks and the control that rejects another transaction's cycle count. Retain the review harness lock separately from the public host lock.

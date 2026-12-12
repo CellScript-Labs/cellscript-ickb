@@ -169,4 +169,6 @@ fn main() -> Result<()> {
 }
 
 #[cfg(test)]
+mod costs;
+#[cfg(test)]
 mod receipts;

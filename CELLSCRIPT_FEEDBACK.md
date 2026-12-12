@@ -160,3 +160,11 @@ The [public replay](docs/HISTORY.md) at 1f465296 checks the pinned 187-row matri
 ## Witness layout and signing coverage · Integration review
 
 With compiler `1f465296` and the [pinned reference](upstream.rev) run `cargo test --locked --test witness` after preparing the project. The [inventory](docs/witness.json) covers 6 application transactions and 10 slots, including 0 extras. The paired layouts, Lock and Type group positions and archived fingerprints pass. The branch-specific [witness policy](docs/WITNESS.md) lists signing and trust boundaries. The tests concern this corpus. Generic read coverage, conflicting writers and the signing order for new combinations still need review. Record any divergence with the exact upstream payload, reader, signing transcript and independent replay before assigning a compiler regression.
+
+## Settlement cost assumed constant across deployments · Medium · Fixed in the harness
+
+The [second transaction set](docs/settlement-variant.json) reproduced a false rejection with public compiler `1f465296` and CKB 0.207.0. The original transaction used 128,596 cycles. The old receipt checker expected the synthetic fixture's 128,581. Both fills have the same witness bytes. The [group replay](docs/SIGNED_NODE.md#two-archived-deployments) isolated a 15-cycle change in the original arm's xUDT Type. Neither Lock changed its measured cost. This is an evidence error in the research harness. No compiler regression has been established.
+
+Run `./scripts/compare-settlement.sh`. The [new checker](node/src/costs.rs) measures all three groups against each deployment's actual posted inputs, checks their sum against whole-transaction Script verification and compares that exact total with the receipt. The synthetic snapshot is unchanged. An altered receipt carrying the other run's total fails. `./scripts/node.sh` now applies the same verification to fresh receipts.
+
+The new verifier dependency requires consistent host versions. The initial ckb-verification 1.2.1 selection referred to a transaction error missing in the pinned ckb-types 1.1.1. Mixing ckb-verification 1.1.0 with ckb-script 1.2.1 also failed to build. Both test harness locks now match the successful controlled measurement versions for these dependencies. The version issue occurred in the host toolkit.

@@ -26,7 +26,7 @@ fn verify_signature(receipt: &Value, index: usize, source: &Value, output: usize
 
 const SECP: &str = "0x709f3fda12f561cfacf92273c57a98fede188a3f1a59b1f888d113f9cce08649";
 
-fn verify(run: &Value, network: &Value, translated: bool) -> Result<()> {
+fn verify(run: &Value, network: &Value, translated: bool) -> Result<[u64; 3]> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
     let code = programs(root, translated)?;
     let deploy = &run["deployment"];
@@ -78,10 +78,7 @@ fn verify(run: &Value, network: &Value, translated: bool) -> Result<()> {
     ensure!(payment == paid["tx"]);
     verify_signature(paid, 0, filled, 1)?;
 
-    let costs: Value = serde_json::from_str(include_str!("../../docs/replacements.json"))?;
-    let groups = &costs[if translated { 3 } else { 0 }]["cases"][0]["groups"];
-    let cycles = groups.as_array().context("groups")?.iter().map(|g| g["cycles"].as_u64().unwrap()).sum::<u64>();
-    ensure!(filled["cycles"] == format!("0x{cycles:x}"));
+    let measured = costs::settlement(run, &code)?;
     let checks = [
         ("Inputs[0].Lock", SECP.to_owned(), -2),
         ("Inputs[1].Lock", SECP.to_owned(), -2),
@@ -98,7 +95,7 @@ fn verify(run: &Value, network: &Value, translated: bool) -> Result<()> {
         let reason = item["reason"].as_str().context("rejection message")?;
         ensure!(reason.contains(source) && reason.contains(&hash[2..]) && reason.contains(&format!("error code {exit} ")));
     }
-    Ok(())
+    Ok(measured)
 }
 
 fn evidence() -> Result<Value> {
@@ -141,8 +138,52 @@ fn reject_swapped_witnesses_and_modified_admission() -> Result<()> {
     // Witness changes preserve the raw transaction hash. Public key recovery must still fail.
     ensure!(verify_signature(&changed["posted"], 0, &changed["deployment"], 3).is_err());
     ensure!(verify(&changed, &saved["network"], true).is_err());
+    let mut changed = saved["original"].clone();
+    changed["filled"]["cycles"] = json!("0x1");
+    ensure!(verify(&changed, &saved["network"], false).is_err());
     let mut changed = saved["cellscript"].clone();
     changed["admission"]["fee"] = json!(1);
     ensure!(verify(&changed, &saved["network"], true).is_err());
+    Ok(())
+}
+
+#[test]
+#[ignore = "requires a separately generated transaction receipt"]
+fn independent_chain() -> Result<()> {
+    let path = std::env::var("SETTLEMENT_RECEIPT")?;
+    let report: Value = serde_json::from_slice(&fs::read(&path)?)?;
+    ensure!(report["revision"] == include_str!("../ckb.rev").trim());
+    ensure!(report["network"] == evidence()?["network"]);
+    for (arm, translated) in [("original", false), ("cellscript", true)] {
+        verify(&report[arm], &report["network"], translated)?;
+    }
+    Ok(())
+}
+
+#[test]
+#[ignore = "public compiler only, requires the two archived deployments"]
+fn archived_group_costs() -> Result<()> {
+    let baseline = evidence()?;
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+    let variant: Value = serde_json::from_slice(&fs::read(root.join("docs/settlement-variant.json"))?)?;
+    for key in ["revision", "network", "binary_sha256"] {
+        ensure!(variant[key] == baseline[key]);
+    }
+    for (arm, translated, first, second) in [
+        ("original", false, [65843, 44039, 18699], [65843, 44039, 18714]),
+        ("cellscript", true, [39044, 44035, 18699], [39044, 44035, 18699]),
+    ] {
+        let a = &baseline[arm];
+        let b = &variant[arm];
+        ensure!(a["code_sha256"] == b["code_sha256"]);
+        ensure!(a["filled"]["tx_hash"] != b["filled"]["tx_hash"]);
+        ensure!(a["filled"]["tx"]["witnesses"] == b["filled"]["tx"]["witnesses"]);
+        ensure!(verify(a, &baseline["network"], translated)? == first);
+        ensure!(verify(b, &variant["network"], translated)? == second);
+    }
+    // A cost copied from another committed transaction is still the wrong cost.
+    let mut changed = variant["original"].clone();
+    changed["filled"]["cycles"] = baseline["original"]["filled"]["cycles"].clone();
+    ensure!(verify(&changed, &variant["network"], false).is_err());
     Ok(())
 }

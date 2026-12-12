@@ -34,7 +34,24 @@ Each run creates an isolated local node under `target/devnet.*` and stops it on 
 | Extra unit without issuer input | −52 | −52 |
 | Missing buyer signature on transfer | −2 | −2 |
 
-Each negative case runs only through the node's dry-run RPC and checks the failing group, code hash and error. The 788-byte settlement costs match the corresponding [VM measurements](replacements.json) on repeated fresh chains. Account keys, deployment identities, transaction and block hashes, and signature costs can change. The successful settlement saves 26,803 cycles on this specific trade. The limited match coverage explains why this result cannot be generalized to an entire protocol or compiler release.
+Each negative case runs only through the node's dry-run RPC and checks the failing group, code hash and error. The first recorded 788-byte settlement matched the corresponding [controlled comparison](replacements.json). The difference in this first trial was 26,803 cycles. Fresh participants and previous outputs can change the measured costs even with identical witnesses. The limited match coverage explains why this result cannot be generalized to an entire protocol or compiler release.
+
+## Two archived deployments
+
+The [first trial](signed.json) and [new trial](settlement-variant.json) used the same three programs on each respective arm and identical fill witnesses. Both have two 16-byte WitnessArgs tables with no fields present. Input outpoints, issuer identities, recipient Locks and the corresponding order and token bindings change. Neither claim below extrapolates from the synthetic transaction.
+
+| Recorded settlement | Limit Order Lock | DEX Lock | xUDT Type | Total cycles |
+| --- | ---: | ---: | ---: | ---: |
+| First, original | 65,843 | 44,039 | 18,699 | 128,581 |
+| New, original | 65,843 | 44,039 | 18,714 | 128,596 |
+| First, translated | 39,044 | 44,035 | 18,699 | 101,778 |
+| New, translated | 39,044 | 44,035 | 18,699 | 101,778 |
+
+The original arm differs by 15 cycles in the external xUDT group. The individual instruction responsible has not been isolated. The measured difference between arms in the second trial is 26,818 cycles. Neither witness changes nor a new compiler revision explain this observation. The programme's [witness inventory](WITNESS.md) counts the first trial. This second trial is separate.
+
+Run `./scripts/compare-settlement.sh` to reproduce both deployments and the synthetic matrix. The [cost check](../node/src/costs.rs) restores the omitted deployment bytes, inserts the deployment and posted Cells under their actual outpoints, and verifies the recorded settlement transaction on CKB-VM. The three independently measured successful groups must sum exactly to the VM total, which must equal that receipt's node dry-run observation. The test retains all four exact rows and rejects a cost copied between trials. The live driver repeats the check using the new receipt.
+
+The host replay now uses ckb-testtool 1.1.1, ckb-verification and ckb-script 1.1.0 and ckb-vm 0.24.14 in both the public and compiler-review test harnesses. The earlier node driver locks used ckb-script 1.2.1 and ckb-vm 0.24.15 without this verifier. The reference node and its binary pin are unchanged. All other existing locked package versions remain unchanged.
 
 ## Verification boundary
 

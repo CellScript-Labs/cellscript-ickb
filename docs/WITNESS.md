@@ -12,6 +12,8 @@
 
 The [recorded settlement](ASSURANCE.md) binds the 788-byte transaction. Changing an empty table to a zero-byte slot changes that transaction's representation. The [Owned-Owner study](PAIR.md) derives pairing from Cells. The DAO program checks its own witnesses and the owner Lock authorizes spending. Witness parameters from the [historical models](ICKB_MIGRATION.md) are projections. Do not treat them as the wire ABI or as independent authorization. The 187 historical scenarios remain separate from the signed order inventory.
 
+The [additional archived settlement](SIGNED_NODE.md#two-archived-deployments) has identical fill witnesses and a different xUDT cycle count on the original arm. Compare actual transaction dependencies and prior Cells even when every witness byte matches. The additional regression is outside the original inventory count.
+
 ## Translation rules
 
 1. **Freeze the reference.** Bind each operation to its upstream commit, executable hash, Script role, argument and data codecs, witness schema revision and signing procedure. Use the actual bytes read by that revision. Keep convenience projections, synthetic inputs, adapters and protocol redesigns in separate evidence sets.

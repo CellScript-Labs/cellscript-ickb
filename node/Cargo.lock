@@ -432,6 +432,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "ckb-always-success-script"
+version = "0.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8b3b72a38c9920a29990df12002c4d069a147c8782f0c211f8a01b2df8f42bfd"
+
+[[package]]
 name = "ckb-chain-spec"
 version = "1.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -474,6 +480,19 @@ dependencies = [
  "rand 0.8.8",
  "secp256k1",
  "thiserror 1.0.69",
+]
+
+[[package]]
+name = "ckb-dao"
+version = "1.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9ed08e6129c2915f8d7d73014fbed79ff428f7baed72ac69768784d25d20fb78"
+dependencies = [
+ "byteorder",
+ "ckb-chain-spec",
+ "ckb-dao-utils",
+ "ckb-traits",
+ "ckb-types",
 ]
 
 [[package]]
@@ -675,9 +694,9 @@ dependencies = [
 
 [[package]]
 name = "ckb-script"
-version = "1.2.1"
+version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a3e628187318db2c2082eca87540a6ed33a519c4291cbde37449b31cc7af3c07"
+checksum = "ab66949d545f03e7fff661ce68794fb60469d527476a3bf7f1133b6107dcbb69"
 dependencies = [
  "byteorder",
  "ckb-chain-spec",
@@ -764,6 +783,38 @@ dependencies = [
 ]
 
 [[package]]
+name = "ckb-systemtime"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "38e01076978d1df514364e80c4d20b1ab4a4133caeac5484f04851d980fc45ee"
+dependencies = [
+ "web-time",
+]
+
+[[package]]
+name = "ckb-testtool"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "47f7dc1615323d16c3170cf907948205ea9bbfeb42e4b271e825bb1b7be792f7"
+dependencies = [
+ "ckb-always-success-script",
+ "ckb-chain-spec",
+ "ckb-crypto",
+ "ckb-error",
+ "ckb-hash",
+ "ckb-jsonrpc-types",
+ "ckb-mock-tx-types",
+ "ckb-resource",
+ "ckb-script",
+ "ckb-traits",
+ "ckb-types",
+ "ckb-verification",
+ "faster-hex",
+ "lazy_static",
+ "rand 0.8.8",
+]
+
+[[package]]
 name = "ckb-traits"
 version = "1.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -797,10 +848,42 @@ dependencies = [
 ]
 
 [[package]]
-name = "ckb-vm"
-version = "0.24.15"
+name = "ckb-verification"
+version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "08410cfd9154507730d9c2e3de50952361143c48ea738e2ab92adcfb3eba8771"
+checksum = "441bd7d5254e76e4138bfca51d1bd8ddb54ace68a71a439a873da76709671d39"
+dependencies = [
+ "ckb-chain-spec",
+ "ckb-constant",
+ "ckb-dao",
+ "ckb-dao-utils",
+ "ckb-error",
+ "ckb-pow",
+ "ckb-script",
+ "ckb-systemtime",
+ "ckb-traits",
+ "ckb-types",
+ "ckb-verification-traits",
+ "derive_more 1.0.0",
+ "lru",
+ "tokio",
+]
+
+[[package]]
+name = "ckb-verification-traits"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8557e69dfca1330a1538a942c1bb468cab0a4323cdf72d4f99e4c670d9b908eb"
+dependencies = [
+ "bitflags 2.13.2",
+ "ckb-error",
+]
+
+[[package]]
+name = "ckb-vm"
+version = "0.24.14"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ad137e2f1c9a363ce19a883a2113b1dfcc00a936945e34b62e3726c49e7171fb"
 dependencies = [
  "byteorder",
  "bytes",
@@ -816,9 +899,9 @@ dependencies = [
 
 [[package]]
 name = "ckb-vm-definitions"
-version = "0.24.15"
+version = "0.24.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7933435dd0330ad7d152c60012e8621748fb86751304cb0edf7b2d1bab32e28c"
+checksum = "0b436017fd6676bea413d54e07a5a9cc1d7c4b5c02e4ab07d3527225a5de6677"
 dependencies = [
  "paste",
 ]
@@ -1638,9 +1721,12 @@ dependencies = [
  "cellscript-ckb-adapter",
  "cellscript-tools",
  "ckb-jsonrpc-types",
+ "ckb-testtool",
  "ckb-types",
  "getrandom 0.3.4",
+ "hex",
  "secp256k1",
+ "serde",
  "serde_json",
 ]
 

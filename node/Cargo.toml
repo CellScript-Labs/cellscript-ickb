@@ -18,3 +18,8 @@ secp256k1 = { version = "=0.30.0", features = ["recovery"] }
 serde_json = "1"
 cellscript = { path = "../.deps/cellscript", default-features = false, features = ["cli", "vm-runner"] }
 cellscript-ckb-adapter = { path = "../.deps/cellscript/crates/cellscript-ckb-adapter" }
+
+[dev-dependencies]
+ckb-testtool = "=1.1.1"
+serde = { version = "1", features = ["derive"] }
+hex = "0.4"

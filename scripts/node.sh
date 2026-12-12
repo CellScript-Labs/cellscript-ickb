@@ -12,3 +12,5 @@ RUN_DIR=$(mktemp -d "$PWD/target/devnet.XXXXXXXX")
 export RUN_DIR
 printf 'Local evidence directory %s\n' "$RUN_DIR"
 cargo run --locked --manifest-path node/Cargo.toml
+SETTLEMENT_RECEIPT="$RUN_DIR/signed.json" cargo test --locked --manifest-path node/Cargo.toml receipts::independent_chain -- --ignored --exact --nocapture | tee "$RUN_DIR/settlement-costs.log"
+grep -Fq 'test result: ok. 1 passed;' "$RUN_DIR/settlement-costs.log"

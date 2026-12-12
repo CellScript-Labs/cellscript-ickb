@@ -83,6 +83,7 @@ fn commit(net: &CkbDevnet, tx: &Value, label: &str) -> Result<Value> {
     bail!("{label} did not commit")
 }
 
+mod logic;
 mod trade;
 use trade::{CAP, FILL, Trade, admit, programs};
 
@@ -154,6 +155,16 @@ fn main() -> Result<()> {
     let pin = include_str!("../ckb.rev").trim();
     ensure!(version.starts_with(&format!("ckb 0.207.0 ({} ", &pin[..7])), "unexpected CKB version {version}");
     let dir = fs::canonicalize(std::env::var("RUN_DIR")?)?;
+    let trial = match std::env::args().nth(1).as_deref() {
+        Some("--logic") => Some(logic::Trial::Transfer),
+        Some("--logic-withdrawal") => Some(logic::Trial::Withdrawal),
+        Some("--logic-withdrawal-data2") => Some(logic::Trial::WithdrawalData2),
+        Some(arg) => bail!("unknown trial {arg}"),
+        None => None,
+    };
+    if let Some(trial) = trial {
+        return logic::replay(&repo, &binary, &dir, version.trim(), trial);
+    }
     let mut net = CkbDevnet::new(repo, binary.clone(), dir.clone())?;
     net.start()?;
     let genesis = net.get_block_by_number(0)?;

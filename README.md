@@ -2,7 +2,11 @@
 
 [Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.
 
-**Experimental research.** Three migrated models, 187 historical pairs, 31 native order pairs and 48 native Owned-Owner pairs. Seven Logic and two Limit Order proof obligations remain open. Do not use these artifacts to control funds.
+**Experimental research.** Three migrated models, 187 historical pairs, 31 native order pairs and 48 native Owned-Owner pairs. Seven Logic and two Limit Order proof obligations remain open on the historical models. Do not use these artifacts to control funds.
+
+**[Native iCKB Logic](docs/LOGIC.md)** · The new implementation covers actual DAO deposits, receipts and xUDT accounting. It matches all 136 primary verdicts, 11 boundary verdicts and two combined DAO outcomes. The [current upstream suite](docs/logic-upstream.json) retains six assertion differences. The [original two tests](docs/LOGIC_LEGACY.md) fail on the reference and both replacements.
+
+[Signed Logic on a pinned local CKB node](docs/SIGNED_LOGIC.md) covers deposits, header-backed receipt conversion, xUDT transfers and phase-one DAO withdrawals. The [two assurance modes](research/logic-admission/) reproduce deposit and conversion under Data2. The Action cannot be admitted as a Lock. [Seven implementation variants](research/logic-cache/) quantify the cost of matching deposits and receipts.
 
 **[0.40 Failure ABI experiment](research/failure-abi/)** · 79/79 paired verdicts and numeric exits agree, including 52 rejections. The public baseline below remains pinned for independent reproduction.
 
@@ -61,4 +65,4 @@ rustup toolchain install 1.97.1 --profile minimal
 
 The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The ignored exporter runs explicitly and compares a fresh unapproved candidate against the preserved matrix. See [handover notes](docs/HANDOVER.md) before changing a pin.
 
-For a separate cross-check against the original release bytes, vector generator and pinned upstream test suite, also install Rust 1.95.0 and run `./scripts/upstream.sh`. This leaves the upstream sources unmodified. The additional `./scripts/pair-upstream.sh` runs the [replacement experiment](docs/PAIR.md#upstream-replay) and returns a failing status for the two open differences.
+For a separate cross-check against the original release bytes, vector generator and pinned upstream test suite, also install Rust 1.95.0 and run `./scripts/upstream.sh`. This leaves the upstream sources unmodified. The [Logic comparison](docs/LOGIC.md) runs with the same tools via `./scripts/logic-upstream.sh`. The additional `./scripts/pair-upstream.sh` runs the [replacement experiment](docs/PAIR.md#upstream-replay) and returns a failing status for the two open differences.

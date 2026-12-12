@@ -1,0 +1,64 @@
+{
+  "baseline": {
+    "schema": 79,
+    "records": 50,
+    "projected": 29,
+    "selectors": [
+      [
+        "action:verify",
+        "source-input:Input#0"
+      ],
+      [
+        "action:verify",
+        "source-output:Output#0"
+      ],
+      [
+        "fn:empty_args",
+        "source-output:Output#0"
+      ],
+      [
+        "fn:aligned",
+        "source-output:Output#0"
+      ]
+    ]
+  },
+  "comparison": {
+    "schema": 80,
+    "records": 54,
+    "projected": 35,
+    "selectors": [
+      [
+        "action:verify",
+        "source-input:Input#0"
+      ],
+      [
+        "action:verify",
+        "source-input:Input#$for_index"
+      ],
+      [
+        "action:verify",
+        "source-output:Output#0"
+      ],
+      [
+        "action:verify",
+        "source-output:Output#$for_index"
+      ],
+      [
+        "fn:empty_args",
+        "source-output:Output#0"
+      ],
+      [
+        "fn:empty_args",
+        "source-output:Output#$for_index"
+      ],
+      [
+        "fn:aligned",
+        "source-output:Output#$for_index"
+      ],
+      [
+        "fn:aligned",
+        "source-output:Output#$if_tmp"
+      ]
+    ]
+  }
+}

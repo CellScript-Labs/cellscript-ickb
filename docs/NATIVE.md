@@ -1,6 +1,6 @@
 # iCKB implementation policy
 
-The Grand Translation Programme uses native reimplementation with semantic equivalence as the default. The [current implementation](../src/ickb_logic.cell) and its [signed evidence](SIGNED_NODE.md) retain their measured scope. Reusing an older encoding in an interoperability test does not broaden that scope.
+The Grand Translation Programme uses native reimplementation with semantic equivalence as the default. The [transaction-wide Logic entry](LOGIC.md) and [signed orders](SIGNED_NODE.md) have separate evidence. The [archived Logic model](../src/ickb_logic.cell) remains a historical baseline. Reusing an older encoding in an interoperability test does not broaden that scope.
 
 ## What to compare
 

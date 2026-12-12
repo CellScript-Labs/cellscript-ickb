@@ -1,0 +1,31 @@
+--- a/src/logic.cell
++++ b/src/logic.cell
+@@ -88,25 +87,0 @@
+-// Try the receipt stream against the deposits in each direction. Each
+-// deposit consumed by the cursor matches one unit of a validated receipt.
+-// The caller has already checked the total quantity and all data layouts.
+-private fn aligned(identity: Hash, outputs: u64, reverse: bool) -> bool {
+-    let mut cursor: u64 = 0;
+-    for i in 0..outputs {
+-        let receipt = source::output(i);
+-        if ckb::cell_has_type(receipt) && ckb::cell_type_hash(receipt) == identity {
+-            let amount = ckb::cell_data_u64_le(receipt, 4);
+-            let mut units = ckb::cell_data_u32_le(receipt, 0) as u64;
+-            while units > 0 {
+-                if cursor >= outputs { return false; }
+-                let index = if reverse { outputs - cursor - 1 } else { cursor };
+-                cursor += 1;
+-                let item = source::output(index);
+-                if ckb::cell_lock_hash(item) == identity {
+-                    if ckb::cell_capacity(item) - ckb::cell_occupied_capacity(item) != amount { return false; }
+-                    units = units - 1;
+-                }
+-            }
+-        }
+-    }
+-    return true;
+-}
+-
+@@ -182 +157 @@
+-    if multiple && !aligned(identity, outputs, false) && !aligned(identity, outputs, true) {
++    if multiple {

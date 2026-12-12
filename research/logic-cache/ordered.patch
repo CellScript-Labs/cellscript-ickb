@@ -1,0 +1,28 @@
+--- a/src/logic.cell
++++ b/src/logic.cell
+@@ -147,4 +146,0 @@
+-    // Cache at most 32 entries on each side in two fixed 256-byte vectors.
+-    // Larger groups use the same bounded transaction scans as before.
+-    let mut actual: Vec<u64> = Vec::new();
+-    let mut expected: Vec<u64> = Vec::new();
+@@ -162 +157,0 @@
+-            if deposits <= 32 { actual.push(value); }
+@@ -174,3 +168,0 @@
+-                    if receipts <= 32 {
+-                        for unit in 0..quantity { expected.push(amount); }
+-                    }
+@@ -189,14 +180,0 @@
+-    // Each successful lookup removes precisely one unmatched deposit.
+-    if multiple && deposits <= 32 {
+-        let mut open = actual.len();
+-        while open > 0 {
+-            open = open - 1;
+-            let requested = expected[open];
+-            let mut slot = open;
+-            while slot > 0 && actual[slot] != requested { slot = slot - 1; }
+-            if actual[slot] != requested { return RECEIPT_MISMATCH; }
+-            let last = actual[open];
+-            actual.set(slot, last);
+-        }
+-        multiple = false;
+-    }

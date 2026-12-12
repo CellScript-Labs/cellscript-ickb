@@ -1,7 +1,7 @@
 use super::*;
 use secp256k1::ecdsa::{RecoverableSignature, RecoveryId};
 
-fn verify_signature(receipt: &Value, index: usize, source: &Value, output: usize) -> Result<()> {
+pub(super) fn verify_signature(receipt: &Value, index: usize, source: &Value, output: usize) -> Result<()> {
     let tx = &receipt["tx"];
     let rpc: ckb_jsonrpc_types::Transaction = serde_json::from_value(tx.clone())?;
     let packed: packed::Transaction = rpc.into();

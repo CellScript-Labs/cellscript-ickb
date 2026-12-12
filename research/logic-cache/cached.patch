@@ -1,0 +1,59 @@
+--- a/src/logic.cell
++++ b/src/logic.cell
+@@ -147,2 +147,2 @@
+-    // A receipt can represent many deposits. Cache its amount and quantity
+-    // once. Extra receipts switch to the complete on-chain scans below.
++    // Cache at most 32 entries on each side in two fixed 256-byte vectors.
++    // Larger groups use the same bounded transaction scans as before.
+@@ -150,3 +150 @@
+-    let mut requested: Vec<u64> = Vec::new();
+-    let mut remaining: Vec<u64> = Vec::new();
+-    let mut cached = true;
++    let mut expected: Vec<u64> = Vec::new();
+@@ -176,5 +174,2 @@
+-                    if requested.len() < 32 {
+-                        requested.push(amount);
+-                        remaining.push(quantity as u64);
+-                    } else {
+-                        cached = false;
++                    if receipts <= 32 {
++                        for unit in 0..quantity { expected.push(amount); }
+@@ -194,27 +189,11 @@
+-    // Equal total quantity and one successful decrement per deposit
+-    // imply every receipt is exhausted, including duplicate amounts.
+-    if multiple && cached {
+-        let size = requested.len();
+-        let length = if deposits <= 32 { actual.len() } else { outputs };
+-        for i in 0..length {
+-            let mut amount: u64 = 0;
+-            if deposits <= 32 {
+-                amount = actual[i];
+-            } else {
+-                let item = source::output(i);
+-                if ckb::cell_lock_hash(item) == identity {
+-                    amount = ckb::cell_capacity(item) - ckb::cell_occupied_capacity(item);
+-                }
+-            }
+-            if amount > 0 {
+-                let mut matched = false;
+-                for j in 0..size {
+-                    if requested[j] == amount && remaining[j] > 0 {
+-                        let next = remaining[j] - 1;
+-                        remaining.set(j, next);
+-                        matched = true;
+-                        break;
+-                    }
+-                }
+-                if !matched { return RECEIPT_MISMATCH; }
+-            }
++    // Each successful lookup removes precisely one unmatched deposit.
++    if multiple && deposits <= 32 {
++        let mut open = actual.len();
++        while open > 0 {
++            open = open - 1;
++            let requested = expected[open];
++            let mut slot = open;
++            while slot > 0 && actual[slot] != requested { slot = slot - 1; }
++            if actual[slot] != requested { return RECEIPT_MISMATCH; }
++            let last = actual[open];
++            actual.set(slot, last);

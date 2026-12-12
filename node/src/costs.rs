@@ -5,13 +5,13 @@ use cost_measurement::{CycleObservation, measure_group};
 
 #[allow(dead_code)]
 #[path = "../../.deps/cellscript/tests/support/cost_measurement.rs"]
-mod cost_measurement;
+pub(super) mod cost_measurement;
 
-fn unpack(raw: &Value) -> Result<packed::Transaction> {
+pub(super) fn unpack(raw: &Value) -> Result<packed::Transaction> {
     Ok(serde_json::from_value::<ckb_jsonrpc_types::Transaction>(raw.clone())?.into())
 }
 
-fn insert(vm: &mut Vm, raw: &Value, receipt: &Value) -> Result<packed::Transaction> {
+pub(super) fn insert(vm: &mut Vm, raw: &Value, receipt: &Value) -> Result<packed::Transaction> {
     let tx = unpack(raw)?;
     let hash = tx.calc_tx_hash();
     ensure!(receipt["tx_hash"] == hex0x(hash.as_slice()));

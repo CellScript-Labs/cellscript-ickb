@@ -1,0 +1,281 @@
+{
+  "compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "effects": {
+    "context_reads": [
+      {
+        "access": "script",
+        "source": {
+          "kind": "current-script"
+        }
+      },
+      {
+        "access": "capacity",
+        "source": {
+          "kind": "input"
+        }
+      },
+      {
+        "access": "cardinality",
+        "source": {
+          "kind": "input"
+        }
+      },
+      {
+        "access": "cell-data",
+        "source": {
+          "kind": "input"
+        }
+      },
+      {
+        "access": "header",
+        "source": {
+          "kind": "input"
+        }
+      },
+      {
+        "access": "lock-script",
+        "source": {
+          "kind": "input"
+        }
+      },
+      {
+        "access": "occupied-capacity",
+        "source": {
+          "kind": "input"
+        }
+      },
+      {
+        "access": "type-script",
+        "source": {
+          "kind": "input"
+        }
+      },
+      {
+        "access": "capacity",
+        "source": {
+          "kind": "output"
+        }
+      },
+      {
+        "access": "cardinality",
+        "source": {
+          "kind": "output"
+        }
+      },
+      {
+        "access": "cell-data",
+        "source": {
+          "kind": "output"
+        }
+      },
+      {
+        "access": "lock-script",
+        "source": {
+          "kind": "output"
+        }
+      },
+      {
+        "access": "occupied-capacity",
+        "source": {
+          "kind": "output"
+        }
+      },
+      {
+        "access": "type-script",
+        "source": {
+          "kind": "output"
+        }
+      }
+    ],
+    "lifecycle_ops": [],
+    "process_ops": []
+  },
+  "source_sha256": "8a1bcb593458a21caf38bc4ed84a946da8c008069100e42692350e6b31eefe1a",
+  "upstream": "567e95c96883b3daa69ba6ad41f89b4df4f1cd46",
+  "variants": {
+    "default": {
+      "deployment": {
+        "ckb_data_hash": "2fb6f69269b807210c58e632de95d4361d641ff2ca9ec35ce4e06b692951db86",
+        "elf_bytes": 31600,
+        "elf_sha256": "9d1ca6a9ff685c68c5be1a45254406d8e59bfba44554273c6219853e3712bf45",
+        "logic_script_hash": "eafe0b27caac185009634af7b24d0cceb54d2f3a7a609f130e7b53bdc728fd99",
+        "xudt_args": "eafe0b27caac185009634af7b24d0cceb54d2f3a7a609f130e7b53bdc728fd9900000080",
+        "xudt_code_hash": "50bd8d6680b8b9cf98b73f3c08faf8b2a21914311954118ad6609be6e78a1b95",
+        "xudt_script_hash": "8ef3c5becdfd398c8ab97f2dda78fb074afbfe2b50d429121b8f4dd4efdeaef3"
+      },
+      "proof": {
+        "capability_count": 29,
+        "proof_plan_sha256": "6a81d2f61768d0f92e6f621098186344749c5391bf343fa0e8cc94ee2df9ffcb",
+        "record_count": 50,
+        "records_by_origin_and_scope": {
+          "action:verify/group": 28,
+          "fn:aligned/selected_cells": 12,
+          "fn:empty_args/selected_cells": 9,
+          "fn:token_hash/selected_cells": 1
+        },
+        "strict_issues": 0
+      },
+      "suite": {
+        "differences": [
+          {
+            "actual": 49,
+            "expected": -1,
+            "group": "Inputs[0].Type",
+            "reason": "exit",
+            "test": "tests::fuzz::reach::sums_past_two_to_the_128_stop_the_script"
+          },
+          {
+            "actual": 46,
+            "expected": 2,
+            "group": "Inputs[0].Type",
+            "reason": "exit",
+            "test": "tests::ickb_logic::phase2_headers::phase2_conversion_with_one_missing_receipt_header_dep_is_rejected"
+          },
+          {
+            "actual": 46,
+            "expected": 2,
+            "group": "Inputs[0].Type",
+            "reason": "exit",
+            "test": "tests::ickb_logic::phase2_headers::phase2_conversion_without_receipt_header_dep_is_rejected"
+          },
+          {
+            "actual": 46,
+            "expected": 2,
+            "group": "Inputs[0].Lock",
+            "reason": "exit",
+            "test": "tests::owned_owner::withdrawal_amount_and_headers::withdrawal_with_one_missing_deposit_header_dep_is_rejected"
+          },
+          {
+            "actual": 46,
+            "expected": 2,
+            "group": "Inputs[0].Lock",
+            "reason": "exit",
+            "test": "tests::owned_owner::withdrawal_amount_and_headers::withdrawal_without_deposit_header_dep_is_rejected"
+          },
+          {
+            "reason": "deployment-data-hash",
+            "test": "tests::release_binary_hashes_match_deployment_references"
+          }
+        ],
+        "full": {
+          "failed": 6,
+          "ignored": 2,
+          "passed": 260
+        },
+        "ickb_logic": {
+          "failed": 2,
+          "ignored": 0,
+          "passed": 65
+        },
+        "process_exit": 101,
+        "test_lines_sha256": "40f499031b21c7aa8f580fc0f51dbe0ff0effb218864786e4df7c5a24714c360"
+      }
+    },
+    "no-inline": {
+      "deployment": {
+        "ckb_data_hash": "c69422aee3e976377efe2f70a9202d2d626f5d7ddf11ac13a4b81bdb0379881a",
+        "elf_bytes": 28664,
+        "elf_sha256": "e59b421f334f79f102c76358d2b5f2045e19164cd9a14219630daddfcbcdff5f",
+        "logic_script_hash": "0655a98decc019305d057be8fde882c26ff6b9183819cac5e5af3c0cfd65cfea",
+        "xudt_args": "0655a98decc019305d057be8fde882c26ff6b9183819cac5e5af3c0cfd65cfea00000080",
+        "xudt_code_hash": "50bd8d6680b8b9cf98b73f3c08faf8b2a21914311954118ad6609be6e78a1b95",
+        "xudt_script_hash": "52a6dd28c103b1307392f599989208efbc85fd91a445f9c2bf9acb4d192facc6"
+      },
+      "proof": {
+        "capability_count": 29,
+        "proof_plan_sha256": "8c21a71e9a1e7f32813939ae5bdd244405bb4b7da16e99d6fd3bce0c994be39d",
+        "record_count": 71,
+        "records_by_origin_and_scope": {
+          "action:verify/group": 21,
+          "fn:aligned/selected_cells": 12,
+          "fn:balanced/selected_cells": 12,
+          "fn:check_scripts/selected_cells": 16,
+          "fn:empty_args/selected_cells": 9,
+          "fn:token_hash/selected_cells": 1
+        },
+        "strict_issues": 0
+      },
+      "suite": {
+        "differences": [
+          {
+            "actual": 49,
+            "expected": -1,
+            "group": "Inputs[0].Type",
+            "reason": "exit",
+            "test": "tests::fuzz::reach::sums_past_two_to_the_128_stop_the_script"
+          },
+          {
+            "actual": 46,
+            "expected": 2,
+            "group": "Inputs[0].Type",
+            "reason": "exit",
+            "test": "tests::ickb_logic::phase2_headers::phase2_conversion_with_one_missing_receipt_header_dep_is_rejected"
+          },
+          {
+            "actual": 46,
+            "expected": 2,
+            "group": "Inputs[0].Type",
+            "reason": "exit",
+            "test": "tests::ickb_logic::phase2_headers::phase2_conversion_without_receipt_header_dep_is_rejected"
+          },
+          {
+            "actual": 46,
+            "expected": 2,
+            "group": "Inputs[0].Lock",
+            "reason": "exit",
+            "test": "tests::owned_owner::withdrawal_amount_and_headers::withdrawal_with_one_missing_deposit_header_dep_is_rejected"
+          },
+          {
+            "actual": 46,
+            "expected": 2,
+            "group": "Inputs[0].Lock",
+            "reason": "exit",
+            "test": "tests::owned_owner::withdrawal_amount_and_headers::withdrawal_without_deposit_header_dep_is_rejected"
+          },
+          {
+            "reason": "deployment-data-hash",
+            "test": "tests::release_binary_hashes_match_deployment_references"
+          }
+        ],
+        "full": {
+          "failed": 6,
+          "ignored": 2,
+          "passed": 260
+        },
+        "ickb_logic": {
+          "failed": 2,
+          "ignored": 0,
+          "passed": 65
+        },
+        "process_exit": 101,
+        "test_lines_sha256": "40f499031b21c7aa8f580fc0f51dbe0ff0effb218864786e4df7c5a24714c360"
+      }
+    },
+    "reference": {
+      "deployment": {
+        "ckb_data_hash": "2a8100ab5990fa055ab1b50891702e1e895c7bd1df6322cd725c1a6115873bd3",
+        "elf_bytes": 54656,
+        "elf_sha256": "895fb68f8e549c45dbed5555d602396419428d67b394bd45b677c7b4d92cd9b7",
+        "logic_script_hash": "b73b6ab39d79390c6de90a09c96b290c331baf1798ed6f97aed02590929734e8",
+        "xudt_args": "b73b6ab39d79390c6de90a09c96b290c331baf1798ed6f97aed02590929734e800000080",
+        "xudt_code_hash": "50bd8d6680b8b9cf98b73f3c08faf8b2a21914311954118ad6609be6e78a1b95",
+        "xudt_script_hash": "d485c2271949c232e3f5d46128336c716f90bcbf3cb278696083689fbbcd407a"
+      },
+      "suite": {
+        "differences": [],
+        "full": {
+          "failed": 0,
+          "ignored": 2,
+          "passed": 266
+        },
+        "ickb_logic": {
+          "failed": 0,
+          "ignored": 0,
+          "passed": 67
+        },
+        "process_exit": 0,
+        "test_lines_sha256": "b292dbd75d9397d9b9dde66e81f13cc7004cdb82d42ad97eb24e0d83ddb9a6f1"
+      }
+    }
+  }
+}

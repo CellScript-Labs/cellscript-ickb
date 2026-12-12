@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+unset ICKB_LOGIC_NO_INLINE_ELF
 cd "$(dirname "$0")/.."
 ./scripts/prepare.sh
 cargo run --locked

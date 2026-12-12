@@ -5,16 +5,20 @@ use sha2::{Digest, Sha256};
 use std::fs;
 
 fn main() {
-    for name in ["ickb_logic", "limit_order", "owned_owner", "match_order", "pair"] {
+    for name in ["ickb_logic", "limit_order", "owned_owner", "match_order", "pair", "logic"] {
         let src = format!("src/{name}.cell");
         let file = Utf8Path::new("target/artifacts").join(format!("{name}.elf"));
         let opts =
             CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() };
-        let program = if name == "match_order" {
+        let program = if matches!(name, "match_order" | "logic") {
+            let entry = match name {
+                "match_order" => cellscript::CompileEntryScope::Lock("unlock".into()),
+                _ => cellscript::CompileEntryScope::Action("verify".into()),
+            };
             cellscript::compile_path_with_executable_surface_policy(
                 src.as_str(),
                 opts,
-                Some(cellscript::CompileEntryScope::Lock("unlock".into())),
+                Some(entry),
                 cellscript::ExecutableSurfacePolicy::DenyFailClosed,
             )
         } else if name == "pair" {
@@ -44,7 +48,7 @@ fn main() {
             program.metadata.runtime.proof_plan.len(),
             strict.issue_count
         );
-        if name == "pair" {
+        if matches!(name, "pair" | "logic") {
             program.validate().unwrap();
             assert_eq!(strict.issue_count, 0, "{:?}", strict.issues);
         }

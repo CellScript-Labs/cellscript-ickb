@@ -10,7 +10,7 @@
 
 Use the checked header from a committed deposit for the later mint. Reserve each xUDT allocation once, keep the receipt, DAO, owner and order Script groups distinct and handle withdrawal maturity in another transaction.
 
-This deposit path is still open. For the two-Lock order path, run the [signed node test](SIGNED_NODE.md) on a disposable chain. Confirm the verifier identities, recover both posting signatures and compare the materialized settlement with the committed transaction. Use the [two-mode Recipe replay](ASSURANCE.md#replay-a-committed-settlement) for the separate compiler pin. Keep its receipt, deployment identities and lockfiles together.
+Use the [signed Logic replay](SIGNED_LOGIC.md) to verify deposit, conversion, transfer and the withdrawal request. Compare it with [the admission ledger](../research/logic-admission/). The Data1 run is outside the native deployment profile. On Data2, the two Type-group steps pass both admission modes. The same ELF under a Lock remains outside the declared Action. Preserve the signature and the empty first witness during a holder withdrawal. For the two-Lock order path, run the [signed node test](SIGNED_NODE.md) on a disposable chain. Confirm the verifier identities, recover both posting signatures and compare the materialized settlement with the committed transaction. Use the [two-mode Recipe replay](ASSURANCE.md#replay-a-committed-settlement) for the separate compiler pin. Keep its receipt, deployment identities and lockfiles together.
 
 ## Owned-Owner identity
 

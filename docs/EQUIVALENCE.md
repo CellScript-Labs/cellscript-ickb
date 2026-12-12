@@ -1,4 +1,4 @@
-# Standalone iCKB evidence · 2026-12-12
+# Standalone iCKB evidence · 2026-12-13
 
 ## Reference and coverage
 
@@ -11,6 +11,8 @@ The migration retains the Logic, Limit Order and Owned-Owner models and the exis
 The frozen release binaries are treated as foreign dependencies. The Rust script suite, DAO, secp256k1, xUDT, Molecule layouts and signed MetaPoint distances remain visible in the evidence.
 
 The [research baseline](https://github.com/CellScript-Labs/cellscript-ickb-equivalence/tree/9120a799eec0636f863fc11617a6e5f37bae1505) stays at its historical commit. This separate repository allows handover of the implementation, tests and build independent of the compiler's worktree. The initial sources match the three pinned files byte for byte.
+
+The [transaction-wide Logic entry](LOGIC.md) compares 136 primary, 11 boundary and two DAO fixtures, plus two versions of the unchanged upstream tests. The [original test suite](LOGIC_LEGACY.md) and current host suite have different expectations. The new program validates its own accounting directly. The model obligations below remain open.
 
 The new [Owned-Owner replay](PAIR.md) runs both Script roles with the original unmodified DAO identity. All 48 transaction pairs match, including numeric exits. The broader upstream suite retains two differences. These tests have separate evidence from the original 187 rows.
 

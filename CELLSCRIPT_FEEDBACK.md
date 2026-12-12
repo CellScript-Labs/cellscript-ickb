@@ -75,3 +75,32 @@ The [settlement test](tests/settlement.rs) on compiler 1f465296 binds two native
 ## DEX compile cost · Low · Open
 
 Run [the public and optional review commands](docs/ASSURANCE.md) on the same settlement. The independent order Lock from Nervina 749ec034 grows by 16 bytes and 21 cycles at 3ebcd53b relative to 1f465296. Both Developer and Architect select identical bytes on the review compiler. The Limit Order ELF and the original Type contribution remain unchanged. Compare the two DEX lowerings before attributing this to an optimization or assurance policy. Track this small change separately from the upstream protocol.
+
+## Exit compatibility inventory · Medium · Open
+
+Run `./scripts/check.sh` with compiler `1f465296` and the pinned dependencies. Inspect the [paired observations](docs/match.json) for the [translated entry](src/match_order.cell). For example, `wide-short` returns 20 upstream and 49 in the translation. A client using the upstream numeric error table would need a stable way to distinguish these failures. All 31 verdicts agree, but 20 of 20 rejections have different numbers. These rows exercise the native match Lock separately from the historical model failures.
+
+Rows below are one-based positions in the paired array. Only differing exits are shown. Preserve the observed number and check the failing condition using the trace and the matching artifact before assigning a business meaning. See the [cross-project SDK issue candidate](https://github.com/CellScript-Labs/cellscript-nervina-dex/blob/2b8dfef792685256ae507d7c6b1dfc1036c25c5c/docs/ISSUE_EXIT_DIAGNOSTICS.md).
+
+| Row | Fixture | Upstream exit | Translated exit |
+| ---: | --- | ---: | ---: |
+| 4 | `wide-short` | 20 | 49 |
+| 5 | `wide-loss` | 18 | 49 |
+| 6 | `partial-short` | 20 | 5 |
+| 10 | `maximum-log` | 20 | 49 |
+| 14 | `less-value` | 18 | 49 |
+| 15 | `both-decrease` | 17 | 5 |
+| 16 | `both-increase` | 17 | 5 |
+| 17 | `disabled` | 17 | 5 |
+| 19 | `invalid-ratio` | 9 | 5 |
+| 20 | `concave` | 11 | 5 |
+| 21 | `empty-ratios` | 12 | 5 |
+| 22 | `invalid-log` | 10 | 5 |
+| 24 | `master-index` | 21 | 5 |
+| 25 | `master-hash` | 21 | 5 |
+| 26 | `bad-action` | 7 | 5 |
+| 27 | `short-data` | 4 | 5 |
+| 28 | `changed-asset` | 16 | 5 |
+| 29 | `changed-info` | 16 | 5 |
+| 30 | `missing-type` | 13 | 5 |
+| 31 | `nonempty-args` | 5 | 38 |

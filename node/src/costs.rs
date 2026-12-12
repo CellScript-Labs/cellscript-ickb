@@ -6,6 +6,8 @@ use cost_measurement::{CycleObservation, measure_group};
 #[allow(dead_code)]
 #[path = "../../.deps/cellscript/tests/support/cost_measurement.rs"]
 pub(super) mod cost_measurement;
+#[path = "../../.deps/cellscript/tests/support/cost_trace.rs"]
+pub(super) mod cost_trace;
 
 pub(super) fn unpack(raw: &Value) -> Result<packed::Transaction> {
     Ok(serde_json::from_value::<ckb_jsonrpc_types::Transaction>(raw.clone())?.into())

@@ -30,11 +30,11 @@ fn write(path: &Path, data: &Value) {
 }
 
 // Bind the package and genesis from the archived lock, independently of transaction data.
-fn stage(path: &Path) {
+fn stage(path: &Path, dual: bool) {
     fs::create_dir_all(path.join("src")).unwrap();
     fs::copy("src/logic.cell", path.join("src/main.cell")).unwrap();
     for file in ["Cell.toml", "Cell.lock"] {
-        fs::copy(Path::new("research/logic-admission/package").join(file), path.join(file)).unwrap();
+        fs::copy(Path::new("research/logic-admission").join(if dual { "dual" } else { "package" }).join(file), path.join(file)).unwrap();
     }
 }
 
@@ -61,9 +61,10 @@ fn script_hash(script: &Value) -> String {
 
 fn main() {
     let arg = std::env::args().nth(1).unwrap();
+    let dual = arg == "dual-data2";
     let profile = match arg.as_str() {
         "logic" | "withdrawal" => "data1",
-        "withdrawal-data2" => "data2",
+        "withdrawal-data2" | "dual-data2" => "data2",
         other => panic!("unexpected profile {other}"),
     };
     let path = format!("docs/signed-{arg}.json");
@@ -75,10 +76,10 @@ fn main() {
     let dir = format!("target/logic-review-{arg}");
     let work = Path::new(&dir);
     let pkg = work.join("receipt");
-    stage(&pkg);
+    stage(&pkg, dual);
     let path = pkg.canonicalize().unwrap();
     let root = camino::Utf8Path::from_path(&path).unwrap();
-    let entry = EntrySelection::Action("verify".into());
+    let entry = if dual { EntrySelection::Artifact("logic".into()) } else { EntrySelection::Action("verify".into()) };
     let module = compile_ordinary_module(root, "dev", Default::default(), entry.clone()).unwrap();
     let independent = compile_module(root, "dev", Default::default(), entry).unwrap();
     let [elf, metadata, record, map] = independent.bundle();
@@ -89,7 +90,20 @@ fn main() {
     assert_eq!(*network, json!({"chain_id":chain,"genesis_hash":genesis}));
     let strict = cellscript::proof_plan::soundness::check_metadata(module.metadata(), true);
     assert_eq!(strict.issue_count, 0, "{:?}", strict.issues);
-    let public = fs::read("target/artifacts/logic.elf").unwrap();
+    let public = fs::read(if dual { "target/dual-package/build/main.elf" } else { "target/artifacts/logic.elf" }).unwrap();
+    if dual {
+        let contract = &module.metadata().typed_semantics.foundation.entry_contract;
+        assert_eq!(contract.script_role, "lock-and-type");
+        assert_eq!(contract.trigger, "lock-or-type-group");
+        assert_eq!(contract.exact_entry, "action:verify");
+        let control = work.join("plain");
+        stage(&control, false);
+        let plain = compile_ordinary_module(camino::Utf8Path::from_path(&control.canonicalize().unwrap()).unwrap(),
+            "dev", Default::default(), EntrySelection::Action("verify".into())).unwrap();
+        assert_eq!(plain.artifact(), elf, "shared role changed machine bytes");
+        assert_eq!(plain.metadata().typed_semantics.foundation.entry_contract.script_role, "type");
+        assert_ne!(plain.metadata().typed_semantics_hash, module.metadata().typed_semantics_hash);
+    }
     assert_eq!(digest, sha(&public), "deployment differs");
     assert_eq!(elf, public);
     let xudt = fs::read("tests/benchmarks/ickb_diff/original_binaries/xudt").unwrap();
@@ -133,6 +147,9 @@ fn main() {
             "code_cell_dep":{"out_point":{"tx_hash":saved["deployment"]["tx_hash"],"index":index},"dep_type":"code"}}});
         if name == "developer" {
             item["compiled_source"] = json!({"package":"receipt","environment":"dev"});
+            if dual {
+                item["compiled_source"]["artifact"] = json!("logic");
+            }
         } else {
             item["files"]["lowering_record"] = json!("record.json");
             item["files"]["source_map"] = json!("map.json");
@@ -146,10 +163,11 @@ fn main() {
     let mut steps = vec![];
     for name in ["deposit", "mint", "transfer", "withdrawal"] {
         if !saved[name].is_null() {
-            steps.push(review(work, saved, network, &descriptors, name));
+            steps.push(review(work, saved, network, &descriptors, name, dual));
         }
     }
-    let result = json!({"compiler":include_str!("../compiler.rev").trim(),
+    let revision = if dual { include_str!("../dual/compiler.rev") } else { include_str!("../compiler.rev") };
+    let result = json!({"compiler":revision.trim(),
         "public_compiler":fs::read_to_string("compiler.rev").unwrap().trim(),
         "sdk":include_str!("../sdk.rev").trim(),"network":network,
         "receipt_sha256":sha(&input),"logic_source_sha256":sha(&fs::read("src/logic.cell").unwrap()),
@@ -160,7 +178,7 @@ fn main() {
     write(&work.join("evidence.json"), &result);
 }
 
-fn review(work: &Path, saved: &Value, network: &Value, items: &[Value], name: &str) -> Value {
+fn review(work: &Path, saved: &Value, network: &Value, items: &[Value], name: &str, dual: bool) -> Value {
     let receipt = &saved[name];
     assert_eq!(receipt["status"]["status"], "committed");
     let tx = &receipt["tx"];
@@ -294,8 +312,8 @@ fn review(work: &Path, saved: &Value, network: &Value, items: &[Value], name: &s
         let admission = check(&path);
         let reason = match (name, mode) {
             ("transfer", _) => Some("ProtocolBundle must contain between 1 and"),
-            ("withdrawal", "developer") => Some("requires a direct Lock or Type artifact"),
-            ("withdrawal", _) => Some("Script role Lock is incompatible with Action entry"),
+            ("withdrawal", "developer") if !dual => Some("requires a direct Lock or Type artifact"),
+            ("withdrawal", _) if !dual => Some("Script role Lock is incompatible with Action entry"),
             (_, _) if logic["hash_type"] == "data1" => Some("deployment hash_type 'data1' is outside target profile 'ckb'"),
             _ => None,
         };
@@ -311,18 +329,19 @@ fn review(work: &Path, saved: &Value, network: &Value, items: &[Value], name: &s
         // The physical input and output cells stay fixed during these controls.
         let probe = work.join("changed.json");
         let mut changed = input.clone();
-        let mut signature = decode(&slots[0]["lock_bytes"]);
+        let signer = usize::from(name == "withdrawal");
+        let mut signature = decode(&slots[signer]["lock_bytes"]);
         signature[0] ^= 1;
-        changed["transaction"]["witnesses"][0]["lock_bytes"] = json!(bytes(&signature));
+        changed["transaction"]["witnesses"][signer]["lock_bytes"] = json!(bytes(&signature));
         write(&probe, &changed);
         let error = check(&probe).unwrap_err();
-        assert!(error.message.contains("witness[0].lock_bytes does not match"), "{error:?}");
+        assert!(error.message.contains(&format!("witness[{signer}].lock_bytes does not match")), "{error:?}");
         let mut changed = input.clone();
         changed["transaction"]["cell_deps"].as_array_mut().unwrap().swap(0, 1);
         write(&probe, &changed);
         let conflicts = check(&probe).unwrap().conflicts;
         assert!(conflicts.iter().any(|c| c.code == "PB203"));
-        if name == "mint" {
+        if matches!(name, "mint" | "withdrawal") {
             let mut changed = input.clone();
             changed["transaction"]["header_deps"] = json!([]);
             write(&probe, &changed);
@@ -340,8 +359,12 @@ fn review(work: &Path, saved: &Value, network: &Value, items: &[Value], name: &s
     // Output 0 is a DAO deposit or an xUDT Cell. Neither is the receipt Type head.
     let mut wrong = recipe.clone();
     let entry = &mut wrong["actions"][name]["entry"];
-    entry["location"] = json!("output");
-    entry["port"] = json!(outs[0]);
+    if name == "withdrawal" {
+        entry["port"] = json!(ins[1]);
+    } else {
+        entry["location"] = json!("output");
+        entry["port"] = json!(outs[0]);
+    }
     let misplaced = parse(wrong);
     assert!(misplaced.check_compiled_projection(&developer.bundle).is_err());
     assert!(misplaced.check_bundle(&architect.bundle).is_err());
@@ -363,13 +386,14 @@ fn review(work: &Path, saved: &Value, network: &Value, items: &[Value], name: &s
         assert_eq!(ev.network_genesis_hash, network["genesis_hash"]);
         assert_eq!(ev.fee_shannons, 0);
         assert_eq!(ev.script_groups[0].script_hash, script_hash(logic));
-        assert_eq!(ev.script_groups[0].script_role, "type");
-        assert_eq!(ev.script_groups[0].input_indexes.iter().map(|v| v.global_index as usize).collect::<Vec<_>>(), types_in);
+        let lock = name == "withdrawal";
+        assert_eq!(ev.script_groups[0].script_role, if lock { "lock" } else { "type" });
+        assert_eq!(ev.script_groups[0].input_indexes.iter().map(|v| v.global_index as usize).collect::<Vec<_>>(), if lock { &input_locks } else { &types_in }.as_slice());
         assert_eq!(ev.script_groups[0].output_indexes.iter().map(|v| v.global_index as usize).collect::<Vec<_>>(), types_out);
         result[mode] = json!({"admitted":true,"assurance":ev.artifact_assurance,
             "fee_shannons":ev.fee_shannons,"materialized_group":ev.script_groups[0]});
     }
-    result["controls"] = json!({"stale_signature_commitment":true,"cell_dep_order":"PB203","missing_claimed_header":if name=="mint"{Some("PB211")}else{None},
+    result["controls"] = json!({"stale_signature_commitment":true,"cell_dep_order":"PB203","missing_claimed_header":if matches!(name,"mint"|"withdrawal"){Some("PB211")}else{None},
         "wrong_recipe_location":true,"assurance_mixing":true});
     result
 }

@@ -1,0 +1,20 @@
+version = 5
+schema = "cellscript-lock-v0.30-single-package-coordinate-v1"
+resolver_model = "single-package-coordinate-v1"
+
+[package]
+edition = "2027"
+name = "ickb-logic-receipt"
+version = "0.1.0"
+source_hash = "c9a9d1f3b06c2387bc819fc6a7076e4bd9a16cc49e75e883d34af8c22b10afe5"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[root]
+manifest_digest = "sha256:cf6961fffba9aa0dfd949693232aeed30896f3543ffc0face837d52b8c4171f2"
+
+[dependencies]
+
+[environments.dev]
+chain_id = "ckb_integration_test"
+genesis_hash = "0xb1308c5915db1ae2ed1511f83daf95224bbdef11e226d7054b5720b9efee90d5"

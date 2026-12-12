@@ -1,5 +1,7 @@
 # Signed Logic transactions and ProtocolBundle admission
 
+**Historical control.** The [explicit dual-role trial](dual/) uses a new compiler pin and separately signed deployment. It preserves this record of the earlier refusals and extends both assurance modes through the withdrawal request.
+
 Both Developer and Architect reproduce the **640-byte deposit and 562-byte conversion** from the [Data2 run](../../docs/signed-withdrawal-data2.json). Both decline the Logic Lock spend, each Data1 receipt Type, and each transfer containing only external scripts. Every transaction in the table committed locally. Bundle admission is an additional check with its own scope.
 
 | Signed transaction | Logic group | Data1 admissions | Data2 admissions |

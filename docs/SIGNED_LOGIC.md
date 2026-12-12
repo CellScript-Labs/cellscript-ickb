@@ -1,5 +1,7 @@
 # Signed iCKB deposit and conversion
 
+See the [dual-role follow-up](../research/logic-admission/dual/) for the new Data2 deployment and signed withdrawal request admitted by both builders. The mature redemptions below use the earlier binaries.
+
 Each of two fresh local chains committed four transactions. Both issued one receipt against a real genesis DAO deposit, converted it into **97,390,488,752 units**, then transferred those units to a second address. The [recorded transactions](signed-logic.json) used the [original Logic](https://github.com/ickb/contracts/tree/567e95c96883b3daa69ba6ad41f89b4df4f1cd46/scripts/build/release) on one chain and the [default CellScript build](../src/logic.cell) on the other. Genesis DAO and xUDT bytes were identical across the chains.
 
 **The token identities differ.** The original xUDT rejected both attempts to mint under the other Logic identity. A new deployment cannot stand in for the existing issuer in this flow. No mainnet assets, wallets or public RPCs participated.

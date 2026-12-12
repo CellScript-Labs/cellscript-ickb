@@ -162,6 +162,7 @@ fn main() -> Result<()> {
     let trial = match std::env::args().nth(1).as_deref() {
         Some("--logic") => Some(logic::Trial::Transfer),
         Some("--logic-withdrawal") => Some(logic::Trial::Withdrawal),
+        Some("--logic-dual-data2") => Some(logic::Trial::DualData2),
         Some("--logic-withdrawal-data2") => Some(logic::Trial::WithdrawalData2),
         Some("--logic-maturity") => Some(logic::Trial::Maturity),
         Some("--logic-maturity-data2") => Some(logic::Trial::MaturityData2),

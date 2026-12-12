@@ -9,6 +9,8 @@ use crate::receipts::verify_signature;
 use ckb_testtool::{ckb_chain_spec::ChainSpec, ckb_script::ScriptGroupType, context::Context as Vm};
 use ckb_types::core::{BlockBuilder, HeaderView, TransactionView};
 
+use crate::costs::cost_trace;
+
 const LIMIT: u64 = 100_000_000;
 
 fn genesis(root: &Path, network: &Value, run: &Value) -> Result<Vm> {
@@ -87,11 +89,29 @@ fn replay_groups(vm: &Vm, name: &str, receipt: &Value, tx: &TransactionView) -> 
     Ok(())
 }
 
+fn measure_logic(vm: &Vm, tx: &TransactionView, contract: &Value, step: &str, elf: &[u8]) -> Result<()> {
+    let script: packed::Script = serde_json::from_value::<ckb_jsonrpc_types::Script>(contract.clone())?.into();
+    let role = if step == "withdrawal" { ScriptGroupType::Lock } else { ScriptGroupType::Type };
+    let trace = cost_trace::measure(vm, tx, &script, role, LIMIT);
+    ensure!(trace.status == "measured" && trace.exit_code == Some(0), "{:?}", trace.unavailable_reason);
+    let [machine] = trace.vms.as_slice() else { bail!("expected one Logic VM") };
+    ensure!(sha256_hex(elf) == format!("0x{}", machine.program_sha256));
+    let observation = json!({
+        "step":step, "role":if step == "withdrawal" { "lock" } else { "type" },
+        "tx_hash":hex0x(tx.hash().as_slice()),"script_hash":hex0x(script.calc_script_hash().as_slice()),
+        "elf_sha256":sha256_hex(elf),"elf_bytes":elf.len(),"deployment_ckb":elf.len()+100,
+        "cycles":trace.authoritative_cycles.context("missing Logic group cycles")?,
+        "stack_bytes":machine.observed_stack_bytes,"touched_guest_page_bytes":machine.touched_guest_page_bytes
+    });
+    eprintln!("LOGIC_GROUP {observation}");
+    Ok(())
+}
+
 fn verify(report: &Value, translated: bool, trial: Trial) -> Result<()> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().context("root")?;
     let run = &report[if translated { "cellscript" } else { "original" }];
     let mut vm = genesis(root, &report["network"], run)?;
-    let code = binaries(root, translated)?;
+    let code = binaries(root, translated, trial)?;
     let deploy = &run["deployment"];
     let deposit = &run["deposit"];
     let mint = &run["mint"];
@@ -131,12 +151,15 @@ fn verify(report: &Value, translated: bool, trial: Trial) -> Result<()> {
         height = header.number();
         verify_signature(receipt, 0, source, index)?;
         replay_groups(&vm, name, receipt, &tx)?;
+        if trial == Trial::DualData2 && name != "transfer" {
+            measure_logic(&vm, &tx, &contracts.logic, name, &code[0])?;
+        }
         vm.insert_header(header.clone());
         for i in 0..tx.outputs().len() {
             vm.link_cell_with_block(packed::OutPoint::new(tx.hash(), i as u32), header.hash(), 1);
         }
     }
-    let other = binaries(root, !translated)?;
+    let other = binaries(root, !translated, trial)?;
     let mut cross = contracts.mint(deposit, amount)?;
     cross["outputs"][0]["type"] = Contracts::new(deploy, &other[0], cellbase, groups, trial)?.token;
     let mut missing = contracts.mint(deposit, amount)?;
@@ -166,6 +189,9 @@ fn verify(report: &Value, translated: bool, trial: Trial) -> Result<()> {
         ensure!(prepared.number() > height);
         verify_signature(request, 1, transfer, 0)?;
         replay_groups(&vm, "withdrawal", request, &tx)?;
+        if trial == Trial::DualData2 {
+            measure_logic(&vm, &tx, &contracts.logic, "withdrawal", &code[0])?;
+        }
         if trial.redeems() {
             vm.insert_header(prepared.clone());
             vm.link_cell_with_block(packed::OutPoint::new(tx.hash(), 0), prepared.hash(), 1);
@@ -281,6 +307,7 @@ fn fresh() -> Result<()> {
     let report: Value = serde_json::from_slice(&fs::read(&path)?)?;
     let trial = Trial::ALL
         .into_iter()
+        .chain([Trial::DualData2])
         .find(|trial| Path::new(&path).ends_with(trial.filename()))
         .context("unknown Logic receipt name")?;
     check(&report, trial)

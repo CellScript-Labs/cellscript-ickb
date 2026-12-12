@@ -21,6 +21,7 @@ pub(super) enum Trial {
     Transfer,
     Withdrawal,
     WithdrawalData2,
+    DualData2,
     Maturity,
     MaturityData2,
 }
@@ -37,6 +38,7 @@ impl Trial {
         match self {
             Self::Transfer => "signed-logic.json",
             Self::Withdrawal => "signed-withdrawal.json",
+            Self::DualData2 => "signed-dual-data2.json",
             Self::WithdrawalData2 => "signed-withdrawal-data2.json",
             Self::Maturity => "signed-maturity.json",
             Self::MaturityData2 => "signed-maturity-data2.json",
@@ -44,9 +46,11 @@ impl Trial {
     }
 }
 
-fn binaries(root: &Path, translated: bool) -> Result<[Vec<u8>; 2]> {
+fn binaries(root: &Path, translated: bool, trial: Trial) -> Result<[Vec<u8>; 2]> {
     let originals = root.join(ORIGINALS);
-    let (path, digest) = if translated {
+    let (path, digest) = if translated && trial == Trial::DualData2 {
+        (root.join("target/dual-package/build/main.elf"), "0xa3378f25971e0010cdc3e0bd51a203d3461ec9841cf7a80e5bee5e9cbc160cc6")
+    } else if translated {
         (root.join("target/artifacts/logic.elf"), "0x9d1ca6a9ff685c68c5be1a45254406d8e59bfba44554273c6219853e3712bf45")
     } else {
         (originals.join("ickb_logic"), "0x895fb68f8e549c45dbed5555d602396419428d67b394bd45b677c7b4d92cd9b7")
@@ -86,7 +90,7 @@ struct Contracts {
 
 impl Contracts {
     fn new(deploy: &Value, code: &[u8], cellbase: &str, dep_groups: &str, trial: Trial) -> Result<Self> {
-        let kind = if matches!(trial, Trial::WithdrawalData2 | Trial::MaturityData2) { "data2" } else { "data1" };
+        let kind = if matches!(trial, Trial::WithdrawalData2 | Trial::MaturityData2 | Trial::DualData2) { "data2" } else { "data1" };
         let logic = json!({"code_hash":ckb_hash_hex(code),"hash_type":kind,"args":"0x"});
         let args = format!("{}00000080", script_hash(&logic)?);
         let token = json!({"code_hash":XUDT_CODE,"hash_type":"data1","args":args});
@@ -149,7 +153,7 @@ fn run(net: &mut CkbDevnet, genesis: &Value, translated: bool, trial: Trial) -> 
     ensure!(script_hash(&base["outputs"][2]["type"])? == DAO_CODE);
     let dao = fs::read(Path::new(ORIGINALS).join("dao"))?;
     ensure!(base["outputs_data"][2] == hex0x(&dao), "genesis DAO bytes differ from reference");
-    let code = binaries(Path::new("."), translated)?;
+    let code = binaries(Path::new("."), translated, trial)?;
     let (key, wallet) = user(&json!(SECP))?;
     let (holder, recipient) = user(&json!(SECP))?;
     ensure!(recipient != wallet);
@@ -193,7 +197,7 @@ fn run(net: &mut CkbDevnet, genesis: &Value, translated: bool, trial: Trial) -> 
     sign(&mut extra, 0, &key)?;
     reject(&extra, "overmint one unit", "Inputs[0].Type", &logic_hash, 11)?;
     let mut cross = mint.clone();
-    let other = binaries(Path::new("."), !translated)?;
+    let other = binaries(Path::new("."), !translated, trial)?;
     cross["outputs"][0]["type"] = Contracts::new(&deploy, &other[0], cellbase, groups, trial)?.token;
     sign(&mut cross, 0, &key)?;
     // Both Types fail. The pinned node visits Type groups in Script hash order.

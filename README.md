@@ -22,6 +22,8 @@ Until such an arrangement is established, this repository remains an independent
 
 ## What runs today
 
+[Signed orders on CKB 0.207.0](docs/SIGNED_NODE.md) cover joint posting, atomic settlement and a signed transfer of the received test tokens. The two replacement Locks settle through a ProtocolBundle bound to the local deployment. Run `./scripts/node.sh` with the linked prerequisites.
+
 [Developer and Architect review](docs/ASSURANCE.md) records the optional Recipe replay on the separate 3ebcd53b checkout. Public CI uses 1f465296.
 
 [Atomic settlement with Nervina DEX](docs/SETTLEMENT.md) binds two independently checked Locks in a ProtocolBundle and runs them with the pinned xUDT Type. The comparison includes both original programs and both single replacements.

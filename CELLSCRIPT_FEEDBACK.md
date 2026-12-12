@@ -104,3 +104,9 @@ Rows below are one-based positions in the paired array. Only differing exits are
 | 29 | `changed-info` | 16 | 5 |
 | 30 | `missing-type` | 13 | 5 |
 | 31 | `nonempty-args` | 5 | 38 |
+
+## Live order replay · Evidence update and low-severity host warning
+
+At 1f465296 the [local node](docs/SIGNED_NODE.md) accepted the exact materialized settlement after two signed orders. This narrows ICKB-10 for the order path. The live run retains a foreign xUDT verifier and does not establish a signed Recipe for the whole protocol.
+
+After preparation, run `cargo test --locked --manifest-path node/Cargo.toml` on Rust 1.97.1. As in [the Nervina runner](https://github.com/CellScript-Labs/cellscript-nervina-dex/blob/2b8dfef792685256ae507d7c6b1dfc1036c25c5c/CELLSCRIPT_FEEDBACK.md), the compiler emits a deprecated GenericArray::as_slice warning in src/cli/commands.rs at line 1402. Both offline tests pass. Review the supported digest slice API to keep downstream builds warning-free.

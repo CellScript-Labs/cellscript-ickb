@@ -17,7 +17,7 @@ CARGO_BUILD_JOBS=4 CARGO_PROFILE_DEV_DEBUG=0 ./scripts/node-logic.sh
 
 Set `CKB_BIN` to reuse a local executable built at the [CKB pin](../node/ckb.rev). The [script](../scripts/node-logic.sh) prepares dependencies, compiles the default Logic ELF, then runs the [signed trial](../node/src/logic.rs) using the [integration spec](https://github.com/nervosnetwork/ckb/blob/f7fa4436737756f97a24e254f22c13a36316ecea/test/template/specs/integration.toml). By default the two nodes start in sequence with separate stores, loopback listeners, dummy mining and zero transaction fees. The runner checks CKB 0.207.0 and its short revision. The archived binary SHA-256 was `1324c336361f7293914cccd691ce9fe249a122b49a02800d82607a49c6f9644b`. Builds may differ.
 
-The printed directory under `target/logic-node.*` contains a fresh `signed-logic.json` and `checks.log`. The script checks both archived and new receipts and exercises evidence mutations. To recheck all four archived runs after preparation and compilation, use
+The printed directory under `target/logic-node.*` contains a fresh `signed-logic.json` and `checks.log`. The script checks both archived and new receipts and exercises evidence mutations. To recheck all five archived runs after preparation and compilation, use
 
 ```bash
 cargo test --locked --manifest-path node/Cargo.toml logic::verification::archived -- --ignored --exact --nocapture
@@ -105,3 +105,24 @@ The [receipt checks](../node/src/logic_receipts.rs) validate both boundary heade
 | Zero signature placeholder | −11 | −11 |
 
 The two runs committed all twelve transactions. Each arm rejected the twelve earlier controls, the zero signature placeholder in the final Script dry-run and the valid early spend in the pool check. The post-signing header-index mutation was a separate offline test. All variation in final Script costs came from the secp256k1 group.
+
+## Full maturity with Data2 Logic
+
+The [Data2 archive](signed-maturity-data2.json) records two additional independent chains and twelve commitments. Both deployments use Logic Data2, xUDT Data1 and the original genesis DAO and secp256k1 scripts. Each deployed Logic identity determines its own xUDT args. Both token amounts are 97,390,488,752 units. This run tests new deployments with new keys.
+
+```bash
+CARGO_BUILD_JOBS=4 CARGO_PROFILE_DEV_DEBUG=0 ./scripts/node-logic.sh --maturity-data2
+```
+
+Both deposits committed at height 53 and the withdrawal requests at 62. The same sealed spend that failed the early pool check reached the first mature tip at 321,196 and committed at 321,199. Each payout is **108,614,137,789 shannons**, with 414,137,789 shannons of interest and zero fee. The replay verifies the amount on each chain and requires both totals to match. Substituting the previous tip for the first mature header or modifying one maximum fails the archive tests.
+
+| Selected group or total | Rust chain cycles | CellScript chain cycles |
+| --- | ---: | ---: |
+| Receipt conversion, Logic Type | 75,839 | 54,262 |
+| Withdrawal request, Logic Lock | 87,080 | 61,459 |
+| All groups in the withdrawal request | 1,819,032 | 1,784,976 |
+| Redemption, original secp256k1 | 1,679,416 | 1,697,131 |
+| Redemption, original DAO | 11,978 | 11,978 |
+| All groups in the redemption | 1,691,394 | 1,709,109 |
+
+Each chain rejected the twelve pre-redemption controls and the zero signature placeholder (−11). Both also rejected the premature spend at the pool after successful Script execution. Offline replay checks the signed header index in the shared WitnessArgs and separately checks the block commitment. The final spend contains no Logic group. Its cycle difference is entirely in signature verification. The preceding Logic Lock is still outside the Type-only [bundle assurance](../research/logic-admission/).

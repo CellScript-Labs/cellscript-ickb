@@ -164,6 +164,7 @@ fn main() -> Result<()> {
         Some("--logic-withdrawal") => Some(logic::Trial::Withdrawal),
         Some("--logic-withdrawal-data2") => Some(logic::Trial::WithdrawalData2),
         Some("--logic-maturity") => Some(logic::Trial::Maturity),
+        Some("--logic-maturity-data2") => Some(logic::Trial::MaturityData2),
         Some(arg) => bail!("unknown trial {arg}"),
         None => None,
     };

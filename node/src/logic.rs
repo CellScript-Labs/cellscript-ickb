@@ -22,15 +22,24 @@ pub(super) enum Trial {
     Withdrawal,
     WithdrawalData2,
     Maturity,
+    MaturityData2,
 }
 
 impl Trial {
+    #[cfg(test)]
+    const ALL: [Self; 5] = [Self::Transfer, Self::Withdrawal, Self::WithdrawalData2, Self::Maturity, Self::MaturityData2];
+
+    fn redeems(self) -> bool {
+        matches!(self, Self::Maturity | Self::MaturityData2)
+    }
+
     fn filename(self) -> &'static str {
         match self {
             Self::Transfer => "signed-logic.json",
             Self::Withdrawal => "signed-withdrawal.json",
             Self::WithdrawalData2 => "signed-withdrawal-data2.json",
             Self::Maturity => "signed-maturity.json",
+            Self::MaturityData2 => "signed-maturity-data2.json",
         }
     }
 }
@@ -77,7 +86,7 @@ struct Contracts {
 
 impl Contracts {
     fn new(deploy: &Value, code: &[u8], cellbase: &str, dep_groups: &str, trial: Trial) -> Result<Self> {
-        let kind = if trial == Trial::WithdrawalData2 { "data2" } else { "data1" };
+        let kind = if matches!(trial, Trial::WithdrawalData2 | Trial::MaturityData2) { "data2" } else { "data1" };
         let logic = json!({"code_hash":ckb_hash_hex(code),"hash_type":kind,"args":"0x"});
         let args = format!("{}00000080", script_hash(&logic)?);
         let token = json!({"code_hash":XUDT_CODE,"hash_type":"data1","args":args});
@@ -237,7 +246,7 @@ fn run(net: &mut CkbDevnet, genesis: &Value, translated: bool, trial: Trial) -> 
         "code_sha256":code.each_ref().map(|elf|sha256_hex(elf)), "deployment":deploy, "deposit":deposit,
         "accumulated_rate":rate.to_string(),"units":amount.to_string(),"mint":mint,"transfer":transfer,"rejected":rejected});
     if let Some(request) = withdrawal {
-        if trial == Trial::Maturity {
+        if trial.redeems() {
             report["redemption"] = maturity::redeem(net, &contracts, &deposit, &request, &holder)?;
         }
         report["withdrawal"] = request;
@@ -256,7 +265,7 @@ pub(super) fn replay(repo: &Path, binary: &Path, dir: &Path, version: &str, tria
         let network = json!({"chain_id":info["chain"],"genesis_hash":genesis["header"]["hash"]});
         Ok((network, run(&mut net, &genesis, translated, trial)?))
     };
-    let ((network, original), (other, cellscript)) = if trial == Trial::Maturity {
+    let ((network, original), (other, cellscript)) = if trial.redeems() {
         thread::scope(|s| -> Result<_> {
             let first = s.spawn(|| run_chain("original", false));
             let second = run_chain("cellscript", true);

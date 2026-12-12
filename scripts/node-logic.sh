@@ -8,7 +8,8 @@ case "${1:-}" in
   --withdrawal) mode=--logic-withdrawal; receipt=signed-withdrawal.json ;;
   --withdrawal-data2) mode=--logic-withdrawal-data2; receipt=signed-withdrawal-data2.json ;;
   --maturity) mode=--logic-maturity; receipt=signed-maturity.json ;;
-  *) echo "Usage: $0 [--withdrawal|--withdrawal-data2|--maturity]" >&2; exit 2 ;;
+  --maturity-data2) mode=--logic-maturity-data2; receipt=signed-maturity-data2.json ;;
+  *) echo "Usage: $0 [--withdrawal|--withdrawal-data2|--maturity|--maturity-data2]" >&2; exit 2 ;;
 esac
 ./scripts/prepare.sh --node
 cargo run --locked

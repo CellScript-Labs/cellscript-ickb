@@ -166,7 +166,7 @@ fn verify(report: &Value, translated: bool, trial: Trial) -> Result<()> {
         ensure!(prepared.number() > height);
         verify_signature(request, 1, transfer, 0)?;
         replay_groups(&vm, "withdrawal", request, &tx)?;
-        if trial == Trial::Maturity {
+        if trial.redeems() {
             vm.insert_header(prepared.clone());
             vm.link_cell_with_block(packed::OutPoint::new(tx.hash(), 0), prepared.hash(), 1);
             verify_redemption(&mut vm, &contracts, deposit, request, &run["redemption"])?;
@@ -210,10 +210,13 @@ fn verify(report: &Value, translated: bool, trial: Trial) -> Result<()> {
 fn check(report: &Value, trial: Trial) -> Result<()> {
     for arm in ["original", "cellscript"] {
         ensure!(report[arm].get("withdrawal").is_some() == (trial != Trial::Transfer));
-        ensure!(report[arm].get("redemption").is_some() == (trial == Trial::Maturity));
+        ensure!(report[arm].get("redemption").is_some() == trial.redeems());
     }
     ensure!(report["revision"] == include_str!("../ckb.rev").trim());
     ensure!(report["original"]["units"] == report["cellscript"]["units"]);
+    if trial.redeems() {
+        ensure!(report["original"]["redemption"]["maximum"] == report["cellscript"]["redemption"]["maximum"]);
+    }
     ensure!(report["original"]["accumulated_rate"] == report["cellscript"]["accumulated_rate"]);
     ensure!(report["original"]["deposit"]["header"]["number"] == report["cellscript"]["deposit"]["header"]["number"]);
     ensure!(
@@ -228,7 +231,7 @@ fn check(report: &Value, trial: Trial) -> Result<()> {
 #[ignore = "requires the pinned node template and both Logic binaries"]
 fn archived() -> Result<()> {
     let docs = Path::new(env!("CARGO_MANIFEST_DIR")).join("../docs");
-    for trial in [Trial::Transfer, Trial::Withdrawal, Trial::WithdrawalData2, Trial::Maturity] {
+    for trial in Trial::ALL {
         eprintln!("{}", trial.filename());
         let report: Value = serde_json::from_slice(&fs::read(docs.join(trial.filename()))?)?;
         check(&report, trial)?;
@@ -258,11 +261,16 @@ fn altered_evidence() -> Result<()> {
     ensure!(verify(&changed, true, Trial::Transfer).is_err());
 
     let docs = Path::new(env!("CARGO_MANIFEST_DIR")).join("../docs");
-    let report: Value = serde_json::from_slice(&fs::read(docs.join(Trial::Maturity.filename()))?)?;
-    let mut changed = report.clone();
-    changed["cellscript"]["redemption"]["first_mature_tip"] =
-        report["cellscript"]["redemption"]["previous_tip"].clone();
-    ensure!(verify(&changed, true, Trial::Maturity).is_err());
+    for trial in Trial::ALL.into_iter().filter(|t| t.redeems()) {
+        let report: Value = serde_json::from_slice(&fs::read(docs.join(trial.filename()))?)?;
+        let mut changed = report.clone();
+        changed["cellscript"]["redemption"]["first_mature_tip"] =
+            report["cellscript"]["redemption"]["previous_tip"].clone();
+        ensure!(verify(&changed, true, trial).is_err());
+        let mut changed = report.clone();
+        changed["cellscript"]["redemption"]["maximum"] = json!("0x1");
+        ensure!(check(&changed, trial).is_err());
+    }
     Ok(())
 }
 
@@ -271,7 +279,7 @@ fn altered_evidence() -> Result<()> {
 fn fresh() -> Result<()> {
     let path = std::env::var("LOGIC_RECEIPT")?;
     let report: Value = serde_json::from_slice(&fs::read(&path)?)?;
-    let trial = [Trial::Transfer, Trial::Withdrawal, Trial::WithdrawalData2, Trial::Maturity]
+    let trial = Trial::ALL
         .into_iter()
         .find(|trial| Path::new(&path).ends_with(trial.filename()))
         .context("unknown Logic receipt name")?;

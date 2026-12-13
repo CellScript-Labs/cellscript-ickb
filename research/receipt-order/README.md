@@ -23,3 +23,9 @@ The old runner checks the [reviewed 0.36 benchmark](https://github.com/CellScrip
 * The CellScript artifact digest changes in 173 rows. Four Owned-Owner fixtures update related Type hashes. Auxiliary code and patched reference identities also change. The report counts each field separately.
 * Ten accepted receipt cases each save 36 cycles. Accepted transaction cycles sum to 788,826 and 788,466. Rejected rows use zero as the historical unmeasured transaction value. The group measurements above come from separate VM executions.
 * The newer candidate keeps `NOT_PROVEN` and `production_equivalence_claim = false`. This study leaves the historical submodule and its claim manifest intact. The compiler backend gate still checks its pinned matrix. The native Logic deployment and the mapped order study have their own acceptance records.
+
+## Backend failure reconciliation
+
+The full backend gate on `b52e7e278` stopped at `ickb_diff` with 49 passes, 173 failures and one ignored maintenance test. All 173 scenario names and both executable SHA-256 values per failure match the changed executable set in this comparison. The other differences above remain observable.
+
+To check the same failure set, capture both streams of `./scripts/cellscript_gate.sh backend` in the pinned compiler checkout. Supply the absolute log path to this study with `ICKB_BACKEND_LOG=/absolute/path/to/backend.log ./research/receipt-order/replay.sh`. This optional check expects the failed 0.40 run and its Rust assertion format. It diagnoses that run without modifying either matrix or approving a new baseline.

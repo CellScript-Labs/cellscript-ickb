@@ -258,3 +258,5 @@ Retain the exact transaction comparison, require both group observations and rev
 ## Dual-role admission · 0.40 revalidation at b52e7e278
 
 Rebuilding the [Data2 dual-role study](research/logic-admission/dual/) preserves the original 31,528-byte Logic program and the two admission projections across deposit, mint and withdrawal. External-only transfer remains outside artifact admission. These are the same signed transactions as the 108a90a27 study. The observed first-error changes in the historical mint fixtures have separate coverage.
+
+**Backend follow-up at b52e7e278.** The full gate stopped at the same 173 historical comparisons. The [log reconciliation](research/receipt-order/#backend-failure-reconciliation) verifies each failing scenario against both the pinned and measured ELF hashes. It also checks the suite totals. The 187 decision pairs agree. The two first-error changes still require explicit review along with the other evidence changes. Keep the historical reference and claim flags intact.

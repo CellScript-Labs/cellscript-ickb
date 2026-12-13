@@ -290,3 +290,12 @@ At 65fc333cd, run the ignored `measurement::export_candidate_matrix` test agains
 The [independent replay](research/candidate/) checks 731a4af52, a modified copy and archives. It verifies the raw candidate, lockfile, reference, claim and runner hashes. The current compiler tests also check individual receipt and token exits. All 187 stable rows and four group observations match the earlier experiment. The regular strict suite at 731a4af52 still has 173 mismatches, 51 passes and one ignored exporter. No approval or reference change follows from these measurements.
 
 Unmeasured rejection costs outside the group probes remain unknown. The candidate receipt documents the observed checkout and executable. Independent builds and review are still needed for a claim about their relationship.
+
+## Dual-role admission on 48f9aa41b
+
+Replaying Data1 alone reached only target-profile and empty artifact
+refusals. The [paired Data2 replays](research/dual-sdk/) use two
+independently signed deployments of the same executable. Both SDK modes
+bind the withdrawal to the Lock role and reproduce the original slots
+and signed bytes. Keep the deployment hash type in the test matrix even
+when the program digest stays the same.

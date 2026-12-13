@@ -314,3 +314,14 @@ The [fixed hash checker rerun](research/v16-candidate/#fixed-blake2b-checker)
 at `97d7eacd5` preserved every stable execution field and both differences
 in first failure. The historical benchmark still requires a separate
 decision on the new research observations.
+
+## Benchmark review at 498086a9d
+
+**High for backend acceptance.** Run
+[`research/v16-candidate/replay.sh --rehearse`](research/v16-candidate/#rehearsing-a-matrix-change)
+to check all 173 historical failures against the old and new executable
+hashes. The candidate reproduced 187 differential cases in a disposable
+checkout. Both production claim checks rejected it as expected. Keep the
+strict checks in place while reviewing the executable changes and the
+two transactions whose first failing group changed. Publishing a reviewed
+benchmark requires a separate decision.

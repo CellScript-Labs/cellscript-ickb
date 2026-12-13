@@ -44,3 +44,30 @@ is the compiler revision. Run `research/v16-candidate/replay.sh --fixed-hash`
 to select it. The replay verifies the recorded baseline identity,
 candidate bytes, runner and per-scenario digests independently for
 each export. Both candidates remain `NOT_PROVEN`.
+
+## Rehearsing a matrix change
+
+Run `research/v16-candidate/replay.sh --rehearse` to repeat both exports
+at [498086a9d](https://github.com/CellScript-Labs/CellScript/commit/498086a9dd17717c7ef34802a6ce3def8dcd6ad8)
+and diagnose the two test results below. The command uses a disposable
+checkout. It first runs the complete serial `ickb_diff` suite against the
+pinned benchmark. For the second run it replaces only the matrix with the
+first unapproved export, then restores the original bytes. Neither run
+changes the claim manifest. The final check requires a clean checkout.
+
+| Suite input | Passed | Failed | Ignored | Failure diagnosis |
+| --- | ---: | ---: | ---: | --- |
+| Pinned benchmark 9120a799 | 51 | 173 | 1 | Each failed scenario and both executable hashes match a changed identity |
+| Candidate from the same runner | 222 | 2 | 1 | Structure and claim coverage require production approval |
+
+The [diagnostic](rehearsal.mjs) requires both suites to fail in exactly
+the recorded ways. It checks every differential test name against the
+first run and requires all 187 to pass with the candidate. The ignored
+test is the maintenance exporter, executed separately twice. The
+[historical comparison](../receipt-order/failures.mjs) checks the two
+executable hashes per failure against the actual matrices.
+
+This isolates the outstanding review decision. The two changed first
+failures remain visible. Both candidates retain `NOT_PROVEN` and
+`production_equivalence_claim = false`. A successful diagnostic leaves
+the compiler gate failed and the published benchmark unchanged.

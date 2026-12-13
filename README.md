@@ -4,6 +4,8 @@
 
 **[Candidate evidence and source identity](research/candidate/)** · Rebuild the 187 pairs from a clean checkout, a modified tree and source archives. The historical production reference stays pinned.
 
+**[Reviewing a new benchmark matrix](research/v16-candidate/#rehearsing-a-matrix-change)** · All 187 differential cases matched the candidate. Two production claim checks rejected it.
+
 **[Receipt failure ordering across compiler versions](research/receipt-order/)** · 187 stable decisions and two changes of first failing Type group. Each individual group retains its numeric exit.
 
 [Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.

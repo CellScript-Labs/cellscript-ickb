@@ -6,6 +6,7 @@ lab=$PWD/research/v16-candidate
 case "${1:-}" in
   "") [[ $# == 0 ]]; pin=compiler.rev ;;
   --fixed-hash) [[ $# == 1 ]]; pin=checker.rev ;;
+  --rehearse) [[ $# == 1 ]]; pin=rehearsal.rev ;;
   *) exit 2 ;;
 esac
 mkdir -p target
@@ -53,3 +54,25 @@ measure clean two
 test "$(find target/ickb-candidates -name provenance.json -type f | wc -l)" -eq 2
 test -z "$(git status --porcelain=v1 --untracked-files=all --ignore-submodules=none)"
 node "$lab/record.mjs" target/ickb-candidates/measured-* "$@"
+
+if [[ $pin == rehearsal.rev ]]; then
+  # Both suites must fail. Compare the failing assertions in a disposable
+  # checkout and leave the benchmark submodule at its original contents.
+  diagnose() {
+    local status=0
+    "${suite[@]}" -- --test-threads=1 >"$work/$1.log" 2>&1 || status=$?
+    test "$status" = 101
+  }
+  matrix=tests/benchmarks/ickb_diff/matrix.json
+  candidate=$(sed -n 's/.*unapproved candidate: //p' "$work/one.log")
+  diagnose historical
+  cp "$matrix" "$work/untouched.json"
+  (
+    trap 'cp "$work/untouched.json" "$matrix"' EXIT
+    cp "$candidate" "$matrix"
+    diagnose rehearsal
+  )
+  cmp "$matrix" "$work/untouched.json"
+  test -z "$(git status --porcelain=v1 --untracked-files=all --ignore-submodules=none)"
+  node "$lab/rehearsal.mjs" "$matrix" "$candidate" "$work/historical.log" "$work/rehearsal.log"
+fi

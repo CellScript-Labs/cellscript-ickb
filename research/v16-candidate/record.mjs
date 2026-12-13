@@ -6,8 +6,10 @@ import {join} from 'node:path'
 const read = path => JSON.parse(readFileSync(path,'utf8'))
 const pin = name => readFileSync(new URL(name,import.meta.url),"utf8").trim()
 const primary = pin("./compiler.rev")
-const revision = process.argv.length === 4 ? primary : pin("./checker.rev")
-if (process.argv.length !== 4) assert.deepEqual(process.argv.slice(4),["--fixed-hash"])
+const options = new Map([["--fixed-hash","./checker.rev"],["--rehearse","./rehearsal.rev"]])
+const args = process.argv.slice(4)
+assert.ok(args.length === 0 || (args.length === 1 && options.has(args[0])))
+const revision = args.length ? pin(options.get(args[0])) : primary
 const hash = data => '0x'+createHash('sha256').update(data).digest('hex')
 const [first,second] = process.argv.slice(2)
 function observation(folder) {

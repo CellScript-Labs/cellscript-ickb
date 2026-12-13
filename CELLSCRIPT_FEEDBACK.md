@@ -309,3 +309,8 @@ still demands the reviewed historical artifacts. The changed identities
 and both first-failure differences remain visible. Keep the original
 claim manifest isolated from this research record. A baseline decision
 requires independent review of the new executable identities.
+
+The [fixed hash checker rerun](research/v16-candidate/#fixed-blake2b-checker)
+at `97d7eacd5` preserved every stable execution field and both differences
+in first failure. The historical benchmark still requires a separate
+decision on the new research observations.

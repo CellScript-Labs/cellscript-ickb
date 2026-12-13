@@ -34,3 +34,13 @@ to absolute local mirror paths for an offline Git replay. The script
 prints the work directory and leaves the generated matrices, provenance
 and runner there. [The final comparison](record.mjs) checks both exports
 against each other and every entry in this record.
+
+## Fixed BLAKE2b checker
+
+At [97d7eacd5](checker.rev) two further clean exports reproduced all
+187 stable execution records and the four group observations, with
+the same historical benchmark and SDK. The only new expected value
+is the compiler revision. Run `research/v16-candidate/replay.sh --fixed-hash`
+to select it. The replay verifies the recorded baseline identity,
+candidate bytes, runner and per-scenario digests independently for
+each export. Both candidates remain `NOT_PROVEN`.

@@ -4,7 +4,10 @@ import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 const read = path => JSON.parse(readFileSync(path,'utf8'))
-const revision = readFileSync(new URL('./compiler.rev',import.meta.url),'utf8').trim()
+const pin = name => readFileSync(new URL(name,import.meta.url),"utf8").trim()
+const primary = pin("./compiler.rev")
+const revision = process.argv.length === 4 ? primary : pin("./checker.rev")
+if (process.argv.length !== 4) assert.deepEqual(process.argv.slice(4),["--fixed-hash"])
 const hash = data => '0x'+createHash('sha256').update(data).digest('hex')
 const [first,second] = process.argv.slice(2)
 function observation(folder) {
@@ -31,5 +34,7 @@ assert.deepEqual(a.scenarios,b.scenarios)
 assert.deepEqual(a.source.inputs,b.source.inputs)
 assert.equal(a.source.runner_sha256,b.source.runner_sha256)
 const records={compiler:revision,equivalence_status:'NOT_PROVEN',production_equivalence_claim:false,scenarios:a.scenarios}
-assert.deepEqual(records,read(new URL('./records.json',import.meta.url)))
+const archived = read(new URL("./records.json",import.meta.url))
+assert.equal(archived.compiler,primary)
+assert.deepEqual(records,{...archived,compiler:revision})
 console.log('Both clean exports of the candidate matrix reproduce every reviewed execution field except per-run context hashes.')

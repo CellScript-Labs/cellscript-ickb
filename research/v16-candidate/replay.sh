@@ -3,6 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 lab=$PWD/research/v16-candidate
+case "${1:-}" in
+  "") [[ $# == 0 ]]; pin=compiler.rev ;;
+  --fixed-hash) [[ $# == 1 ]]; pin=checker.rev ;;
+  *) exit 2 ;;
+esac
 mkdir -p target
 work=$(mktemp -d "$PWD/target/v16.XXXXXXXX")
 echo "Review directory $work"
@@ -19,7 +24,7 @@ checkout() {
 checkout "${CKB_SDK_REPO:-https://github.com/nervosnetwork/ckb-sdk-rust.git}" \
   "$(cat research/logic-admission/sdk.rev)" "$work/ckb-sdk-rust"
 checkout "${CELLSCRIPT_REPO:-https://github.com/CellScript-Labs/CellScript.git}" \
-  "$(cat "$lab/compiler.rev")" "$work/compiler"
+  "$(cat "$lab/$pin")" "$work/compiler"
 cd "$work/compiler"
 reference=$(git rev-parse HEAD:tests/benchmarks)
 test "$reference" = 9120a799eec0636f863fc11617a6e5f37bae1505
@@ -40,10 +45,11 @@ measure() {
   node "$work/review/candidate/check.mjs" "$mode" "$PWD" "$runner" "$log" "$(dirname "$path")"
 }
 mkdir -p "$work/review/candidate" "$work/review/receipt-order"
-cp "$lab/compiler.rev" "$lab/../candidate/check.mjs" "$work/review/candidate/"
+cp "$lab/$pin" "$work/review/candidate/compiler.rev"
+cp "$lab/../candidate/check.mjs" "$work/review/candidate/"
 cp "$lab/../receipt-order/report.json" "$work/review/receipt-order/"
 measure clean one
 measure clean two
 test "$(find target/ickb-candidates -name provenance.json -type f | wc -l)" -eq 2
 test -z "$(git status --porcelain=v1 --untracked-files=all --ignore-submodules=none)"
-node "$lab/record.mjs" target/ickb-candidates/measured-*
+node "$lab/record.mjs" target/ickb-candidates/measured-* "$@"

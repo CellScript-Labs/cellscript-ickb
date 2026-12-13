@@ -1,5 +1,7 @@
 # iCKB in CellScript
 
+**[Dual-role Logic on four fresh chains](research/logic-admission/pc-relative/)** · The corrected independent checker admits the rebuilt Logic artifact. Two Rust and CellScript pairs reproduce the signed lifecycle through withdrawal request.
+
 **[Candidate evidence and source identity](research/candidate/)** · Rebuild the 187 pairs from a clean checkout, a modified tree and source archives. The historical production reference stays pinned.
 
 **[Receipt failure ordering across compiler versions](research/receipt-order/)** · 187 stable decisions and two changes of first failing Type group. Each individual group retains its numeric exit.

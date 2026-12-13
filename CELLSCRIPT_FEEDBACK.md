@@ -4,6 +4,24 @@ Each entry identifies the affected surface, observed impact and a check for
 resolution. The component named in each row owns the follow-up. A test that
 reproduces a limitation does not close it.
 
+## PC-relative literal hash read · 2026-12-13
+
+**High · independent artifact checker · corrected at [b36b56f88](https://github.com/CellScript-Labs/CellScript/commit/b36b56f88e635459ab1d92f69b0951c569ba6dce).**
+At [a5c6ac439](https://github.com/CellScript-Labs/CellScript/commit/a5c6ac4395bf2309cb161cda4b8f1ee0cfbff757),
+building the [Logic package](research/logic-admission/dual/Cell.toml) with
+independent assurance produced V2420 for a valid 32-byte Script code hash.
+The AUIPC instruction at 0x13f94 resolves to 0x17968 after its paired
+addition. The read ends at 0x17988. Collapsing expanded branches shifted
+the calculated start by 48 bytes to 0x17938, before the read-only segment
+at 0x17948. Preserve the physical instruction address for PC-relative
+calculations while retaining normalized control flow.
+
+The [minimal reproducer](https://github.com/CellScript-Labs/CellScript/blob/b36b56f88e635459ab1d92f69b0951c569ba6dce/tests/artifact_checker/memory_hashes.rs)
+exercises both branch paths in CKB-VM and still rejects one-byte shifts.
+The [signed replay](research/logic-admission/pc-relative/) records the
+new ELF digest, two deployments per implementation and the limits of this
+result. Run `research/logic-admission/pc-relative/replay.sh --saved`.
+
 ## iCKB migration · 2026-12-12
 
 [Review and revision pins](docs/ICKB_MIGRATION.md) ·

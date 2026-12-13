@@ -1,5 +1,7 @@
 # iCKB in CellScript
 
+**[Missing deposit headers in both Logic roles](research/input-headers/)** · The revised translation returns the original exit 2 for both receipt conversion and withdrawal. The measured cost is 629 additional cycles on each successful path.
+
 **[Dual-role Logic on four fresh chains](research/logic-admission/pc-relative/)** · The corrected independent checker admits the rebuilt Logic artifact. Two Rust and CellScript pairs reproduce the signed lifecycle through withdrawal request.
 
 **[Candidate evidence and source identity](research/candidate/)** · Rebuild the 187 pairs from a clean checkout, a modified tree and source archives. The historical production reference stays pinned.

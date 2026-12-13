@@ -1,5 +1,9 @@
 # Project feedback register
 
+## Authoring v16 · Migration evidence
+
+All 3 selected entries retained their ELF and EffectFacts digests. Rebuild the package interface, typed evidence and scheduling sidecars together. See the [pinned comparison and reproduction](research/authoring-v16/README.md). The scheduler now requires instance binding. Preserve the historical compiler pin when replaying earlier evidence.
+
 Each entry identifies the affected surface, observed impact and a check for
 resolution. The component named in each row owns the follow-up. A test that
 reproduces a limitation does not close it.

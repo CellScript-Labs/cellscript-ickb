@@ -1,0 +1,266 @@
+// SPDX-License-Identifier: MIT
+// iCKB Logic. Based on ickb/contracts 567e95c9, MIT, and the historical conversion helper.
+module ickb::logic;
+
+pub const ENCODING: u64 = 4;
+pub const NONEMPTY_ARGS: u64 = 5;
+pub const SCRIPT_MISUSE: u64 = 6;
+pub const TOO_SMALL: u64 = 7;
+pub const TOO_BIG: u64 = 8;
+pub const EMPTY_RECEIPT: u64 = 9;
+pub const RECEIPT_MISMATCH: u64 = 10;
+pub const AMOUNT_MISMATCH: u64 = 11;
+pub const HUGE_UDT: u64 = 12;
+
+pub const GENESIS_ACCUMULATED_RATE: u128 = 10000000000000000;
+pub const ICKB_SOFT_CAP_PER_DEPOSIT: u128 = 10000000000000;
+pub const ICKB_OVERSIZE_FEE_DIVISOR: u128 = 10;
+pub const ZERO_U128: u128 = 0;
+
+fn dao_hash() -> Hash {
+    return Hash::from_bytes(b"\xcc\x77\xc4\xde\xac\x05\xd6\x8a\xb5\xb2\x68\x28\xf0\xbf\x45\x65\xa8\xd7\x31\x13\xd7\xbb\x7e\x92\xb8\x36\x2b\x8a\x74\xe5\x8e\x58");
+}
+
+fn token_hash(identity: Hash) -> Hash {
+    let code = Hash::from_bytes(b"\x50\xbd\x8d\x66\x80\xb8\xb9\xcf\x98\xb7\x3f\x3c\x08\xfa\xf8\xb2\xa2\x19\x14\x31\x19\x54\x11\x8a\xd6\x60\x9b\xe6\xe7\x8a\x1b\x95");
+    let raw = ckb::script_hash(identity).0;
+    let payload = bytes::concat(raw, b"\x00\x00\x00\x80");
+    let token = script::new(code, 2, script::args(payload));
+    return Hash::from_bytes(script::hash(token).0);
+}
+
+// Find the executing identity on an input Lock or Type, or an output Type.
+// Equal code hashes identify the same program only with the same hash type.
+// A serialized Script has 53 bytes before the raw arguments.
+fn empty_args(size: u64, code: Hash, kind: u64) -> u64 {
+    if size != 53 { return NONEMPTY_ARGS; }
+    let count = ckb::cell_count(source::output(0));
+    for i in 0..count {
+        let cell = source::output(i);
+        // The pinned release rejects serialized output Locks above 256 KiB.
+        if ckb::cell_lock_size(cell) > 262144 { return 255; }
+        if ckb::cell_lock_size(cell) != 53 && ckb::cell_lock_code_hash(cell) == code {
+            if ckb::cell_lock_hash_type(cell) == kind { return NONEMPTY_ARGS; }
+        }
+    }
+    return 0;
+}
+
+fn check_scripts(identity: Hash) -> u64 {
+    let inputs = ckb::cell_count(source::input(0));
+    for i in 0..inputs {
+        let cell = source::input(i);
+        if ckb::cell_lock_hash(cell) == identity {
+            return empty_args(ckb::cell_lock_size(cell), ckb::cell_lock_code_hash(cell), ckb::cell_lock_hash_type(cell) as u64);
+        }
+        if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity {
+            return empty_args(ckb::cell_type_size(cell), ckb::cell_type_code_hash(cell), ckb::cell_type_hash_type(cell) as u64);
+        }
+    }
+    let outputs = ckb::cell_count(source::output(0));
+    for i in 0..outputs {
+        let cell = source::output(i);
+        if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity {
+            return empty_args(ckb::cell_type_size(cell), ckb::cell_type_code_hash(cell), ckb::cell_type_hash_type(cell) as u64);
+        }
+    }
+    return NONEMPTY_ARGS;
+}
+
+
+fn discounted_ickb_value(unoccupied_capacity: u128, accumulated_rate: u128) -> u128 {
+    let raw = unoccupied_capacity * GENESIS_ACCUMULATED_RATE / accumulated_rate;
+    let oversize = if raw > ICKB_SOFT_CAP_PER_DEPOSIT {
+        raw - ICKB_SOFT_CAP_PER_DEPOSIT
+    } else {
+        ZERO_U128
+    };
+    let oversize_fee = oversize / ICKB_OVERSIZE_FEE_DIVISOR;
+    return raw - oversize_fee;
+}
+
+// Try the receipt stream against the deposits in each direction. Each
+// deposit consumed by the cursor matches one unit of a validated receipt.
+// The caller has already checked the total quantity and all data layouts.
+fn aligned(identity: Hash, outputs: u64, reverse: bool) -> bool {
+    let mut cursor: u64 = 0;
+    for i in 0..outputs {
+        let receipt = source::output(i);
+        if ckb::cell_has_type(receipt) && ckb::cell_type_hash(receipt) == identity {
+            let amount = ckb::cell_data_u64_le(receipt, 4);
+            let mut units = ckb::cell_data_u32_le(receipt, 0) as u64;
+            while units > 0 {
+                if cursor >= outputs { return false; }
+                let index = if reverse { outputs - cursor - 1 } else { cursor };
+                cursor += 1;
+                let item = source::output(index);
+                if ckb::cell_lock_hash(item) == identity {
+                    if ckb::cell_capacity(item) - ckb::cell_occupied_capacity(item) != amount { return false; }
+                    units = units - 1;
+                }
+            }
+        }
+    }
+    return true;
+}
+
+// The first pass validates every receipt and deposit before accounting.
+// Repeated quantities count toward the bucket for one unoccupied amount.
+fn balanced(identity: Hash, amount: u64, outputs: u64) -> bool {
+    let mut deposited: u128 = 0;
+    let mut receipted: u128 = 0;
+    for i in 0..outputs {
+        let cell = source::output(i);
+        if ckb::cell_lock_hash(cell) == identity {
+            if ckb::cell_capacity(cell) - ckb::cell_occupied_capacity(cell) == amount {
+                deposited += 1;
+            }
+        } else {
+            if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity {
+                if ckb::cell_data_u64_le(cell, 4) == amount {
+                    receipted += ckb::cell_data_u32_le(cell, 0) as u128;
+                }
+            }
+        }
+    }
+    return deposited == receipted;
+}
+
+pub action verify() -> u64 {
+    let identity = ckb::current_script_hash();
+    let args = check_scripts(identity);
+    if args != 0 { return args; }
+    let xudt = token_hash(identity);
+    let dao_id = dao_hash();
+    let outputs = ckb::cell_count(source::output(0));
+    let mut deposits: u128 = 0;
+    let mut receipts: u128 = 0;
+    let mut outgoing: u128 = 0;
+    let mut bucket: u64 = 0;
+    let mut multiple = false;
+    // A receipt can represent many deposits. Cache its amount and quantity
+    // once. Extra receipts switch to the complete on-chain scans below.
+    let mut actual: Vec<u64> = Vec::new();
+    let mut requested: Vec<u64> = Vec::new();
+    let mut remaining: Vec<u64> = Vec::new();
+    let mut cached = true;
+    for i in 0..outputs {
+        let cell = source::output(i);
+        let lock = ckb::cell_lock_hash(cell);
+        if lock == xudt { return SCRIPT_MISUSE; }
+        if lock == dao_id && dao::is_deposit_data(cell) { return SCRIPT_MISUSE; }
+        if lock == identity {
+            if !dao::has_dao_type(cell) || !dao::is_deposit_data(cell) { return SCRIPT_MISUSE; }
+            let value = ckb::cell_capacity(cell) - ckb::cell_occupied_capacity(cell);
+            if value < 100000000000 { return TOO_SMALL; }
+            if value > 100000000000000 { return TOO_BIG; }
+            deposits += 1;
+            if deposits <= 32 { actual.push(value); }
+            if bucket != 0 && value != bucket { multiple = true; }
+            bucket = value;
+        } else {
+            if ckb::cell_has_type(cell) {
+                let kind = ckb::cell_type_hash(cell);
+                if kind == identity {
+                    if ckb::cell_data_size(cell) < 12 { return ENCODING; }
+                    let quantity = ckb::cell_data_u32_le(cell, 0);
+                    if quantity == 0 { return EMPTY_RECEIPT; }
+                    let amount = ckb::cell_data_u64_le(cell, 4);
+                    receipts += quantity as u128;
+                    if requested.len() < 32 {
+                        requested.push(amount);
+                        remaining.push(quantity as u64);
+                    } else {
+                        cached = false;
+                    }
+                    if amount == 0 || (bucket != 0 && amount != bucket) { multiple = true; }
+                    bucket = amount;
+                }
+                if kind == xudt {
+                    if ckb::cell_data_size(cell) < 16 { return ENCODING; }
+                    if ckb::cell_data_u64_le(cell, 8) != 0 { return HUGE_UDT; }
+                    outgoing += ckb::cell_data_u64_le(cell, 0) as u128;
+                }
+            }
+        }
+    }
+    if deposits != receipts { return RECEIPT_MISMATCH; }
+    // Equal total quantity and one successful decrement per deposit
+    // imply every receipt is exhausted, including duplicate amounts.
+    if multiple && cached {
+        let size = requested.len();
+        let length = if deposits <= 32 { actual.len() } else { outputs };
+        for i in 0..length {
+            let mut amount: u64 = 0;
+            if deposits <= 32 {
+                amount = actual[i];
+            } else {
+                let item = source::output(i);
+                if ckb::cell_lock_hash(item) == identity {
+                    amount = ckb::cell_capacity(item) - ckb::cell_occupied_capacity(item);
+                }
+            }
+            if amount > 0 {
+                let mut matched = false;
+                for j in 0..size {
+                    if requested[j] == amount && remaining[j] > 0 {
+                        let next = remaining[j] - 1;
+                        remaining.set(j, next);
+                        matched = true;
+                        break;
+                    }
+                }
+                if !matched { return RECEIPT_MISMATCH; }
+            }
+        }
+        multiple = false;
+    }
+    // Checking every deposit amount and the total excludes unmatched receipts.
+    if multiple && !aligned(identity, outputs, false) && !aligned(identity, outputs, true) {
+        for i in 0..outputs {
+            let cell = source::output(i);
+            if ckb::cell_lock_hash(cell) == identity {
+                let amount = ckb::cell_capacity(cell) - ckb::cell_occupied_capacity(cell);
+                if !balanced(identity, amount, outputs) { return RECEIPT_MISMATCH; }
+            }
+        }
+    }
+
+    let inputs = ckb::cell_count(source::input(0));
+    let mut incoming: u128 = 0;
+    let mut converted: u128 = 0;
+    let mut redeemed: u128 = 0;
+    for i in 0..inputs {
+        let cell = source::input(i);
+        let lock = ckb::cell_lock_hash(cell);
+        if lock == xudt { return SCRIPT_MISUSE; }
+        if lock == dao_id && dao::is_deposit_data(cell) { return SCRIPT_MISUSE; }
+        if lock == identity {
+            if !dao::has_dao_type(cell) || !dao::is_deposit_data(cell) { return SCRIPT_MISUSE; }
+            let value = ckb::cell_capacity(cell) - ckb::cell_occupied_capacity(cell);
+            let rate = dao::input_accumulated_rate(cell);
+            if rate == 0 { return 255; }
+            redeemed += discounted_ickb_value(value as u128, rate as u128);
+        } else {
+            if ckb::cell_has_type(cell) {
+                let kind = ckb::cell_type_hash(cell);
+                if kind == identity {
+                    if ckb::cell_data_size(cell) < 12 { return ENCODING; }
+                    let quantity = ckb::cell_data_u32_le(cell, 0) as u128;
+                    let amount = ckb::cell_data_u64_le(cell, 4) as u128;
+                    let rate = dao::input_accumulated_rate(cell);
+                    if rate == 0 { return 255; }
+                    converted += quantity * discounted_ickb_value(amount, rate as u128);
+                }
+                if kind == xudt {
+                    if ckb::cell_data_size(cell) < 16 { return ENCODING; }
+                    let high = ckb::cell_data_u64_le(cell, 8) as u128;
+                    let low = ckb::cell_data_u64_le(cell, 0) as u128;
+                    incoming += high * 18446744073709551616 + low;
+                }
+            }
+        }
+    }
+    if incoming + converted != outgoing + redeemed { return AMOUNT_MISMATCH; }
+    return 0;
+}

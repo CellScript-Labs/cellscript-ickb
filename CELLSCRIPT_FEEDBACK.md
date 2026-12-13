@@ -254,3 +254,7 @@ The [second signed pair](research/logic-admission/dual/#independent-replication)
 Run [the receipt comparison](research/receipt-order/) at 80707f96f and b52e7e278. The 6e4438686 backend run reports 173 exact matrix failures against benchmark 9120a799. Re-exporting before and after the witness-count admission fix preserves all 187 stable execution records. Compared with 0.36, one and two receipts with a wrong xUDT owner each change the first transaction exit. Both Type groups still reject individually with 48 and −52. A changed executable moves the receipt group across the xUDT group in hash order. Four Owned-Owner fixtures also bind new related Type hashes.
 
 Retain the exact transaction comparison, require both group observations and review the new identities and resource measurements before any coordinated re-pin. Separate the measured compiler revision from the historical source field inherited by the candidate exporter. The signed native Logic and explicit dual-role studies use independent artifacts.
+
+## Dual-role admission · 0.40 revalidation at b52e7e278
+
+Rebuilding the [Data2 dual-role study](research/logic-admission/dual/) preserves the original 31,528-byte Logic program and the two admission projections across deposit, mint and withdrawal. External-only transfer remains outside artifact admission. These are the same signed transactions as the 108a90a27 study. The observed first-error changes in the historical mint fixtures have separate coverage.

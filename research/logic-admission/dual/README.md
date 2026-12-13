@@ -1,6 +1,6 @@
 # One Logic program in two script roles
 
-The [named artifact](Cell.toml) binds the same parameterless `verify` Action to both CKB roles under [compiler 108a90a27](https://github.com/CellScript-Labs/CellScript/commit/108a90a279bd722df319b98f60a133286c75fa2d). The [source](../../../src/logic.cell) and the pinned Rust reference are unchanged. The [earlier Data2 control](../withdrawal-data2.json) retains the withdrawal admission failure.
+The [named artifact](Cell.toml) binds the same parameterless `verify` Action to both CKB roles under [compiler b52e7e278](https://github.com/CellScript-Labs/CellScript/commit/b52e7e27804424cbd42f3ed31f51051c5a4ad73a). The [source](../../../src/logic.cell) and the pinned Rust reference are unchanged. The [earlier Data2 control](../withdrawal-data2.json) retains the withdrawal admission failure.
 
 ## Results
 
@@ -12,6 +12,8 @@ Two separate local CKB 0.207.0 chains at [the pinned revision](../../../node/ckb
 | Receipt conversion | Type input 0 | 562 | Exact match |
 | Transfer | None | 493 | Zero native artifacts refused |
 | Withdrawal request | Lock input 0 | 716 | Exact match |
+
+The 0.40 revalidation preserves the 31,528-byte ELF from [the first dual-role build](https://github.com/CellScript-Labs/CellScript/commit/108a90a279bd722df319b98f60a133286c75fa2d). Only the compiler revision changes in the signed admission ledger. The deployment, both assurance projections, group assignments and original receipt bytes remain fixed.
 
 Both generated SDKs expose a single Action with zero entry bytes. The wallet signs separately. On withdrawal the original empty witness at index 0 and the 85-byte wallet WitnessArgs at index 1 remain in place. The runner checks a stale seal commitment, swapped dependencies, missing required headers, wrong Recipe location and mixed assurance. Both compilations report the same 54 covered ProofPlan records with zero strict issues and the same 14 inferred context reads. This result covers the new Logic source only. The earlier model obligations remain open.
 

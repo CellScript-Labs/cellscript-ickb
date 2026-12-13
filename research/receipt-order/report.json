@@ -1,0 +1,179 @@
+{
+  "measured": 187,
+  "accepted": 37,
+  "candidate_stable_sha256": "288acfeabe6f98301efc31920cea649163f90f9b49d613c1d61d3e0974f4a519",
+  "changes": {
+    "cellscript_artifact_sha256": 173,
+    "cellscript_error": 138,
+    "cellscript_cycles": 10,
+    "cellscript_exit_code": 2,
+    "cellscript_auxiliary_type_artifact_sha256": 63,
+    "original_auxiliary_type_artifact_sha256": 63,
+    "shared_funding_lock_artifact_sha256": 24,
+    "original_ickb_patched_binary_sha256": 14,
+    "original_error": 12,
+    "actual_related_type_hash": 2,
+    "expected_related_type_hash": 4,
+    "fixture_sha256": 4,
+    "normalized_fixture": 4,
+    "normalized_fixture_sha256": 4
+  },
+  "previous": [
+    {
+      "mode": "wrong_xudt_binding",
+      "first": 48,
+      "receipt": {
+        "scope": "script_group_scheduler_including_children",
+        "group": {
+          "script_hash": "0x5ef9d2d14bcb61cd8907d739e3e2ad7e81ad2cc52a58155806a3d52421ef7e08",
+          "role": "type",
+          "input_indices": [
+            0
+          ],
+          "output_indices": []
+        },
+        "exit_category": "nonzero_exit",
+        "observation": {
+          "status": "measured",
+          "cycles": 6601,
+          "exit_code": 48
+        }
+      },
+      "token": {
+        "scope": "script_group_scheduler_including_children",
+        "group": {
+          "script_hash": "0xb53b52ebe13dd63dc4ba52df2cdbccaa803563200dbc4dd1d87ce53bbe28d7d5",
+          "role": "type",
+          "input_indices": [],
+          "output_indices": [
+            0
+          ]
+        },
+        "exit_category": "nonzero_exit",
+        "observation": {
+          "status": "measured",
+          "cycles": 16337,
+          "exit_code": -52
+        }
+      }
+    },
+    {
+      "mode": "receipt_group_wrong_xudt_binding",
+      "first": -52,
+      "receipt": {
+        "scope": "script_group_scheduler_including_children",
+        "group": {
+          "script_hash": "0xf133443978bf20fe98ee9be95845cf2c4f4bcf1416078c90069f346fa2f5289f",
+          "role": "type",
+          "input_indices": [
+            0,
+            1
+          ],
+          "output_indices": []
+        },
+        "exit_category": "nonzero_exit",
+        "observation": {
+          "status": "measured",
+          "cycles": 8652,
+          "exit_code": 48
+        }
+      },
+      "token": {
+        "scope": "script_group_scheduler_including_children",
+        "group": {
+          "script_hash": "0xb53b52ebe13dd63dc4ba52df2cdbccaa803563200dbc4dd1d87ce53bbe28d7d5",
+          "role": "type",
+          "input_indices": [],
+          "output_indices": [
+            0
+          ]
+        },
+        "exit_category": "nonzero_exit",
+        "observation": {
+          "status": "measured",
+          "cycles": 18097,
+          "exit_code": -52
+        }
+      }
+    }
+  ],
+  "current": [
+    {
+      "mode": "wrong_xudt_binding",
+      "first": -52,
+      "receipt": {
+        "scope": "script_group_scheduler_including_children",
+        "group": {
+          "script_hash": "0xdd3615909abc59e15a5ccd666c87cdfd49e738785a01ca87c0ed57e3b9e4a7a6",
+          "role": "type",
+          "input_indices": [
+            0
+          ],
+          "output_indices": []
+        },
+        "exit_category": "nonzero_exit",
+        "observation": {
+          "status": "measured",
+          "cycles": 6573,
+          "exit_code": 48
+        }
+      },
+      "token": {
+        "scope": "script_group_scheduler_including_children",
+        "group": {
+          "script_hash": "0xb53b52ebe13dd63dc4ba52df2cdbccaa803563200dbc4dd1d87ce53bbe28d7d5",
+          "role": "type",
+          "input_indices": [],
+          "output_indices": [
+            0
+          ]
+        },
+        "exit_category": "nonzero_exit",
+        "observation": {
+          "status": "measured",
+          "cycles": 16337,
+          "exit_code": -52
+        }
+      }
+    },
+    {
+      "mode": "receipt_group_wrong_xudt_binding",
+      "first": 48,
+      "receipt": {
+        "scope": "script_group_scheduler_including_children",
+        "group": {
+          "script_hash": "0x05d5625edb004b3c2c5217baabfbbc0822b70456e050b83527d11d03e1ca40bd",
+          "role": "type",
+          "input_indices": [
+            0,
+            1
+          ],
+          "output_indices": []
+        },
+        "exit_category": "nonzero_exit",
+        "observation": {
+          "status": "measured",
+          "cycles": 8624,
+          "exit_code": 48
+        }
+      },
+      "token": {
+        "scope": "script_group_scheduler_including_children",
+        "group": {
+          "script_hash": "0xb53b52ebe13dd63dc4ba52df2cdbccaa803563200dbc4dd1d87ce53bbe28d7d5",
+          "role": "type",
+          "input_indices": [],
+          "output_indices": [
+            0
+          ]
+        },
+        "exit_category": "nonzero_exit",
+        "observation": {
+          "status": "measured",
+          "cycles": 18097,
+          "exit_code": -52
+        }
+      }
+    }
+  ]
+}

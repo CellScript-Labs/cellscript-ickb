@@ -1,5 +1,7 @@
 # iCKB in CellScript
 
+**[Receipt failure ordering across compiler versions](research/receipt-order/)** · 187 stable decisions and two changes of first failing Type group. Each individual group retains its numeric exit.
+
 [Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.
 
 **Experimental research.** Three migrated models, 187 historical pairs, 31 native order pairs and 48 native Owned-Owner pairs. Seven Logic and two Limit Order proof obligations remain open on the historical models. Do not use these artifacts to control funds.

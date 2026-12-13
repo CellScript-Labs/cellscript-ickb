@@ -299,3 +299,13 @@ independently signed deployments of the same executable. Both SDK modes
 bind the withdrawal to the Lock role and reproduce the original slots
 and signed bytes. Keep the deployment hash type in the test matrix even
 when the program digest stays the same.
+
+## Authoring v16 differential matrix
+
+**High, remains open for baseline review.** At [e4e1b0984](research/v16-candidate/compiler.rev)
+the two [fresh exports](research/v16-candidate/) agree on all 187 rows
+with the earlier research measurements. The ordinary compiler suite
+still demands the reviewed historical artifacts. The changed identities
+and both first-failure differences remain visible. Keep the original
+claim manifest isolated from this research record. A baseline decision
+requires independent review of the new executable identities.

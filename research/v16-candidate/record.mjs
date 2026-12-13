@@ -6,7 +6,7 @@ import {join} from 'node:path'
 const read = path => JSON.parse(readFileSync(path,'utf8'))
 const pin = name => readFileSync(new URL(name,import.meta.url),"utf8").trim()
 const primary = pin("./compiler.rev")
-const options = new Map([["--fixed-hash","./checker.rev"],["--rehearse","./rehearsal.rev"]])
+const options = new Map([["--fixed-hash","./checker.rev"],["--rehearse","./rehearsal.rev"],["--checkpoint","./checkpoint.rev"]])
 const args = process.argv.slice(4)
 assert.ok(args.length === 0 || (args.length === 1 && options.has(args[0])))
 const revision = args.length ? pin(options.get(args[0])) : primary

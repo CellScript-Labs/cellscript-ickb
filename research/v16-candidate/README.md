@@ -71,3 +71,20 @@ This isolates the outstanding review decision. The two changed first
 failures remain visible. Both candidates retain `NOT_PROVEN` and
 `production_equivalence_claim = false`. A successful diagnostic leaves
 the compiler gate failed and the published benchmark unchanged.
+
+## Signing checkpoint compiler
+
+Run `research/v16-candidate/replay.sh --checkpoint` to select
+[6829f158a](https://github.com/CellScript-Labs/CellScript/commit/6829f158a4045d6fe302a36e22180d280b538465).
+Two clean exports reproduced the 187 stable rows and all four group
+observations above. The serial suite again reported 173 changed
+executables against the historical pin. With a temporary candidate, all
+187 differential tests passed and both production checks rejected the
+candidate. The source pin, claim manifest and reviewed benchmark were
+unchanged after the replay.
+
+This checks the VM observations at the compiler revision that introduced
+session v6. The historical harness exercises no signing checkpoint API.
+The two wrong-owner cases still have the exit ordering documented in
+[the group study](../receipt-order/). Keep the candidates at
+`NOT_PROVEN` with `production_equivalence_claim = false`.

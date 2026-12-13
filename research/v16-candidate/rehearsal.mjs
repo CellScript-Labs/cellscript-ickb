@@ -3,13 +3,13 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {checkFailures} from '../receipt-order/failures.mjs'
 
-const [baseline, candidate, historical, rehearsal] = process.argv.slice(2)
+const [baseline, candidate, historical, rehearsal, revision] = process.argv.slice(2)
 const read = path => readFileSync(path, 'utf8').replaceAll('\r\n', '\n')
 const before = JSON.parse(read(baseline))
 const after = JSON.parse(read(candidate))
 assert.equal(after.equivalence_status, 'NOT_PROVEN')
 assert.equal(after.production_equivalence_claim, false)
-assert.equal(after.equivalence_evidence.cellscript_source_commit, read(new URL('./rehearsal.rev', import.meta.url)).trim())
+assert.equal(after.equivalence_evidence.cellscript_source_commit, read(revision).trim())
 checkFailures(read(historical), before, after, 51)
 
 const log = read(rehearsal)

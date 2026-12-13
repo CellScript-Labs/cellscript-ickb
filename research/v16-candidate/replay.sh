@@ -7,6 +7,7 @@ case "${1:-}" in
   "") [[ $# == 0 ]]; pin=compiler.rev ;;
   --fixed-hash) [[ $# == 1 ]]; pin=checker.rev ;;
   --rehearse) [[ $# == 1 ]]; pin=rehearsal.rev ;;
+  --checkpoint) [[ $# == 1 ]]; pin=checkpoint.rev ;;
   *) exit 2 ;;
 esac
 mkdir -p target
@@ -55,7 +56,7 @@ test "$(find target/ickb-candidates -name provenance.json -type f | wc -l)" -eq 
 test -z "$(git status --porcelain=v1 --untracked-files=all --ignore-submodules=none)"
 node "$lab/record.mjs" target/ickb-candidates/measured-* "$@"
 
-if [[ $pin == rehearsal.rev ]]; then
+if [[ $pin == rehearsal.rev || $pin == checkpoint.rev ]]; then
   # Both suites must fail. Compare the failing assertions in a disposable
   # checkout and leave the benchmark submodule at its original contents.
   diagnose() {
@@ -74,5 +75,5 @@ if [[ $pin == rehearsal.rev ]]; then
   )
   cmp "$matrix" "$work/untouched.json"
   test -z "$(git status --porcelain=v1 --untracked-files=all --ignore-submodules=none)"
-  node "$lab/rehearsal.mjs" "$matrix" "$candidate" "$work/historical.log" "$work/rehearsal.log"
+  node "$lab/rehearsal.mjs" "$matrix" "$candidate" "$work/historical.log" "$work/rehearsal.log" "$lab/$pin"
 fi

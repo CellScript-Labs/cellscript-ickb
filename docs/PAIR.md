@@ -1,5 +1,7 @@
 # Native Owned-Owner replay
 
+> This report describes the [earlier study](https://github.com/CellScript-Labs/cellscript-ickb/blob/002ac737fd2a6e98e5d38fb70c6b59ac122a12a5/docs/PAIR.md). Use the [current measurements and test boundaries](DEFAULT_040.md) with the JSON files and programs in this checkout.
+
 The [new entry](../src/pair.cell) uses one executable for the Owner Type and Owned Lock. It removes the witness-supplied model fields from this path. Both groups inspect the actual input and output Scripts. The [historical model](../src/owned_owner.cell), archived scenarios and all stored claims remain unchanged. The [original entry](https://github.com/ickb/contracts/blob/567e95c96883b3daa69ba6ad41f89b4df4f1cd46/scripts/contracts/owned_owner/src/entry.rs) and release bytes are identical at [f7bbf7fe](https://github.com/ickb/contracts/tree/f7bbf7fe691d449a68a4b973d3102b7af28b2c9b) and [567e95c9](https://github.com/ickb/contracts/tree/567e95c96883b3daa69ba6ad41f89b4df4f1cd46).
 
 ## Matching rules

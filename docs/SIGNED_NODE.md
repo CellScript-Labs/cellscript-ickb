@@ -1,5 +1,7 @@
 # Two signed orders on a local CKB node
 
+> This report describes the [earlier study](https://github.com/CellScript-Labs/cellscript-ickb/blob/002ac737fd2a6e98e5d38fb70c6b59ac122a12a5/docs/SIGNED_NODE.md). Use the [current measurements and test boundaries](DEFAULT_040.md) with the JSON files and programs in this checkout.
+
 A buyer and an issuer each signed a joint posting. Their settlement committed on a fresh local chain. The buyer then signed a transfer of the tokens to a third address. The [recorded run](signed.json) covers both original Locks and both replacements. Each side used fresh test accounts. This tests the [single-match path](MATCH_ORDER.md) of the generic Limit Order Lock with a test asset. It does not issue circulating iCKB.
 
 ## Reproduction

@@ -100,11 +100,11 @@ struct Case {
     name: String,
     inputs: Vec<Cell>,
     outputs: Vec<Cell>,
-    exits: [i8; 2],
+    exit: i8,
 }
 
 fn case(name: &str, inputs: Vec<Cell>, outputs: Vec<Cell>, exit: i8) -> Case {
-    Case { name: name.into(), inputs, outputs, exits: [exit; 2] }
+    Case { name: name.into(), inputs, outputs, exit }
 }
 
 fn cases() -> Vec<Case> {
@@ -135,12 +135,7 @@ fn cases() -> Vec<Case> {
         case("zero-quantity-input", vec![receipt(0, a).at(RATE)], vec![token(0)], 0),
         case("receipt-and-token-tail", vec![receipt(1, a).width(13).at(RATE)], vec![token(a.into()).width(17)], 0),
         case("short-token", vec![receipt(1, a).at(RATE)], vec![token(a.into()).width(15)], 4),
-        case(
-            "foreign-token",
-            vec![receipt(1, a).at(RATE)],
-            vec![Cell { ty: Some(Role::ForeignToken), ..token(a.into()) }],
-            11,
-        ),
+        case("foreign-token", vec![receipt(1, a).at(RATE)], vec![Cell { ty: Some(Role::ForeignToken), ..token(a.into()) }], 11),
         case("over-limit", vec![receipt(1, a).at(RATE)], vec![token(1u128 << 64)], 12),
         case("u64-max", vec![token(u64::MAX.into())], vec![token(u64::MAX.into()), receipt(1, a), deposit(a)], 0),
         case("wide-input", vec![token(1u128 << 64)], vec![token(u64::MAX.into()), token(1), receipt(1, a), deposit(a)], 0),
@@ -149,16 +144,8 @@ fn cases() -> Vec<Case> {
         case("per-deposit-discount", vec![receipt(2, MAX).at(RATE)], vec![token(182_000_000_000_000)], 0),
         case("under-mint", vec![receipt(1, a).at(RATE)], vec![token((a - 1).into())], 11),
         case("zero-rate", vec![receipt(1, a).at(0)], vec![token(a.into())], -1),
-        Case { exits: [2, 46], ..case("missing-header", vec![receipt(1, a).at(RATE).omitted()], vec![token(a.into())], 2) },
-        Case {
-            exits: [2, 46],
-            ..case(
-                "missing-second",
-                vec![receipt(1, a).at(RATE), receipt(1, b).at(2 * RATE).omitted()],
-                vec![token(b.into())],
-                2,
-            )
-        },
+        case("missing-header", vec![receipt(1, a).at(RATE).omitted()], vec![token(a.into())], 2),
+        case("missing-second", vec![receipt(1, a).at(RATE), receipt(1, b).at(2 * RATE).omitted()], vec![token(b.into())], 2),
         case("burn", vec![deposit(a).at(RATE), token(a.into())], vec![request(a), owner()], 0),
         case("under-burn", vec![deposit(a).at(RATE), token((a - 1).into())], vec![request(a), owner()], 11),
         case("priced-burn", vec![deposit(b).at(2 * RATE), token(a.into())], vec![request(b), owner()], 0),
@@ -171,7 +158,7 @@ fn cases() -> Vec<Case> {
         ("overflow-balance", vec![receipt(1, a).at(RATE), token(u128::MAX - u128::from(a) + 2)], 1),
         ("overflow-receipt", vec![receipt(u32::MAX, u64::MAX).at(1)], 1),
     ] {
-        cases.push(Case { exits: [-1, 49], ..case(name, inputs, vec![token(value)], -1) });
+        cases.push(case(name, inputs, vec![token(value)], -1));
     }
     for (name, extra) in [("mixed", 0), ("mixed-over-mint", 1)] {
         cases.push(case(
@@ -291,10 +278,7 @@ fn build(elf: &[u8], case: &Case) -> (Context, TransactionView, packed::Script, 
         .build();
     ctx.create_cell_with_out_point(dao_code.clone(), dao_cell, Bytes::from_static(DAO));
     let dao = ctx.build_script(&dao_code, Bytes::new()).unwrap();
-    assert_eq!(
-        hex::encode(dao.calc_script_hash().as_slice()),
-        "cc77c4deac05d68ab5b26828f0bf4565a8d73113d7bb7e92b8362b8a74e58e58"
-    );
+    assert_eq!(hex::encode(dao.calc_script_hash().as_slice()), "cc77c4deac05d68ab5b26828f0bf4565a8d73113d7bb7e92b8362b8a74e58e58");
     let script = |role| {
         match role {
             Role::User => &user,
@@ -337,8 +321,7 @@ fn build(elf: &[u8], case: &Case) -> (Context, TransactionView, packed::Script, 
                 builder = builder.header_dep(header.hash());
             }
         }
-        builder =
-            builder.input(packed::CellInput::new_builder().previous_output(point).build()).witness(Bytes::new().pack());
+        builder = builder.input(packed::CellInput::new_builder().previous_output(point).build()).witness(Bytes::new().pack());
     }
     for output in &case.outputs {
         let cell = materialize(output);
@@ -349,9 +332,7 @@ fn build(elf: &[u8], case: &Case) -> (Context, TransactionView, packed::Script, 
     }
     let change = remaining.checked_sub(10_000).unwrap();
     assert!(change >= MIN);
-    builder = builder
-        .output(packed::CellOutput::new_builder().lock(user).capacity(change).build())
-        .output_data(Bytes::new().pack());
+    builder = builder.output(packed::CellOutput::new_builder().lock(user).capacity(change).build()).output_data(Bytes::new().pack());
     let tx = ctx.complete_tx(builder.build());
     let witness = hex::encode(Sha256::digest(tx.data().witnesses().as_slice()));
     let deps = tx
@@ -460,17 +441,15 @@ fn replay(scenarios: Vec<Case>, expected_count: usize, snapshot: &str) {
     let mut rows = vec![];
     for c in scenarios {
         eprintln!("{}", c.name);
-        assert_eq!(c.exits[0] == 0, c.exits[1] == 0);
-        let a = execute(LOGIC, &c, c.exits[0]);
-        let b = execute(&compiled, &c, c.exits[1]);
+        let a = execute(LOGIC, &c, c.exit);
+        let b = execute(&compiled, &c, c.exit);
         assert_eq!(a["normalized"], b["normalized"]);
         assert_eq!(a["group"]["tx_bytes"], b["group"]["tx_bytes"]);
         assert_eq!(a["second"].is_null(), b["second"].is_null());
         let hash = hex::encode(Sha256::digest(serde_json::to_vec(&a["normalized"]).unwrap()));
         assert!(fixtures.insert(hash.clone()), "repeated fixture {}", c.name);
         let role = if c.inputs.iter().any(|cell| cell.lock == Role::Logic) { "Lock" } else { "Type" };
-        let secondary =
-            if a["second"].is_null() { Value::Null } else { json!({"upstream": a["second"], "cellscript": b["second"]}) };
+        let secondary = if a["second"].is_null() { Value::Null } else { json!({"upstream": a["second"], "cellscript": b["second"]}) };
         rows.push(json!({
             "case": c.name, "role": role, "fixture_sha256": hash,
             "upstream": a["group"], "cellscript": b["group"],

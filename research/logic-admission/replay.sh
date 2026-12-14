@@ -4,6 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 lab=research/logic-admission
 compiler=$(realpath "${1:?supply the CellScript checkout containing the research revision}")
+source research/baseline/snapshot.sh
+stage_historical_logic
 if [[ ! -f target/artifacts/logic.elf || ! -f target/artifacts/logic.elf.meta.json ||
       ! -f tests/benchmarks/ickb_diff/original_binaries/xudt ]]; then
     ./scripts/prepare.sh

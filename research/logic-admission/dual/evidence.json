@@ -1,6 +1,6 @@
 {
-  "compiler": "b52e7e27804424cbd42f3ed31f51051c5a4ad73a",
-  "deployment": "0x256c2edfd23b3d562b3c9d8f29ab0c4cdee522b26ce67dd31c1946425c066bbd",
+  "compiler": "43aa64eeb9edc2f0a9a4cc054c4c3f683c273934",
+  "deployment": "0xe02261ff748dd989c7c6573c82e833bee8b75be0974c54d54242e717238cc6c4",
   "effects": {
     "context_reads": [
       {
@@ -91,11 +91,11 @@
     "lifecycle_ops": [],
     "process_ops": []
   },
-  "logic_elf_bytes": 31528,
-  "logic_elf_sha256": "0xa3378f25971e0010cdc3e0bd51a203d3461ec9841cf7a80e5bee5e9cbc160cc6",
+  "logic_elf_bytes": 33672,
+  "logic_elf_sha256": "0x85c82c05c5f0f596f2082ed800c8930553bb7e124dfd78da2a2ae4d868d61323",
   "logic_hash_type": "data2",
-  "logic_script_hash": "0x66432f08e7aeaa62ea5c723c3ebdf761e5ecba06fa21d683b9a7eb225c3c6281",
-  "logic_source_sha256": "0x8a1bcb593458a21caf38bc4ed84a946da8c008069100e42692350e6b31eefe1a",
+  "logic_script_hash": "0xc34ca24ae8f8a77877736ace8716308488ecb4a1e60f92e1756b2dee138efbcf",
+  "logic_source_sha256": "0x5eda8ba50cbd8bf09871d79309baa78e3f52ec8dee5484a32053150d04e0314f",
   "network": {
     "chain_id": "ckb_integration_test",
     "genesis_hash": "0xb1308c5915db1ae2ed1511f83daf95224bbdef11e226d7054b5720b9efee90d5"
@@ -126,9 +126,9 @@
     "vm_abi": "ckb-molecule",
     "witness_abi": "ckb-molecule-witness-args-input-type-v2+cellscript-entry-witness-v1"
   },
-  "proof_records": 54,
-  "public_compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
-  "receipt_sha256": "0x285b9e31505602eb911239a1e892d716a821505e8110753f76bfca4d0091df99",
+  "proof_records": 56,
+  "public_compiler": "43aa64eeb9edc2f0a9a4cc054c4c3f683c273934",
+  "receipt_sha256": "0x9c52e3cbf8052be94e98f3da9f1cb7020e03b33957ce4ea184ed7bdd74a68f84",
   "sdk": "1fbf3d4c9b35ef90bdb9e6621a8d26edde6325ce",
   "steps": [
     {
@@ -150,9 +150,9 @@
               "group_index": 0
             }
           ],
-          "script_hash": "0x66432f08e7aeaa62ea5c723c3ebdf761e5ecba06fa21d683b9a7eb225c3c6281",
+          "script_hash": "0xc34ca24ae8f8a77877736ace8716308488ecb4a1e60f92e1756b2dee138efbcf",
           "script_role": "type",
-          "transaction_bytes_hash": "0x6ce0ea0f7eb8f6674df9f15988360a51a0d216c176b5f75e5c2a4225a8c405a7"
+          "transaction_bytes_hash": "0x02fafd234ffc2e19f21acb952731f633bfde195b8249baf6f23db1c9d97278bc"
         }
       },
       "bytes": 640,
@@ -181,9 +181,9 @@
               "group_index": 0
             }
           ],
-          "script_hash": "0x66432f08e7aeaa62ea5c723c3ebdf761e5ecba06fa21d683b9a7eb225c3c6281",
+          "script_hash": "0xc34ca24ae8f8a77877736ace8716308488ecb4a1e60f92e1756b2dee138efbcf",
           "script_role": "type",
-          "transaction_bytes_hash": "0x6ce0ea0f7eb8f6674df9f15988360a51a0d216c176b5f75e5c2a4225a8c405a7"
+          "transaction_bytes_hash": "0x02fafd234ffc2e19f21acb952731f633bfde195b8249baf6f23db1c9d97278bc"
         }
       },
       "logic": {
@@ -206,7 +206,7 @@
               "port": "receipt",
               "script": {
                 "args": "0x",
-                "code_hash": "0x176fccb7d7847d583acb0cac0a83402e65ec2c86c14e7782e02d3a9194b69bf9",
+                "code_hash": "0x4cc0d244c491dc15f8e0c50e7ff124c721fff0b9b81c21daec6b7be4cbb20e35",
                 "hash_type": "data2"
               },
               "script_role": "type"
@@ -224,9 +224,9 @@
           "deposit"
         ]
       },
-      "signed_sha256": "0x0fa82eed1ffc061ff75c56de6171dcee762bb5a9ebb6ec0890d5ab498d4425a2",
+      "signed_sha256": "0x442a252a2e1a8cc9fcc98911558e6cba92e7cfb746d07b253dbebbaa52db1517",
       "step": "deposit",
-      "tx_hash": "0x3a1833fe9d40c0dd3e55194cd79a92f85c5a4c29729b030fe37f76c2d9334487",
+      "tx_hash": "0x95cd35e1e58eafe80026e61472f0ce4d63d1e7677add88a836aeebe729815f22",
       "witness_sizes": [
         85
       ]
@@ -250,9 +250,9 @@
             }
           ],
           "output_indexes": [],
-          "script_hash": "0x66432f08e7aeaa62ea5c723c3ebdf761e5ecba06fa21d683b9a7eb225c3c6281",
+          "script_hash": "0xc34ca24ae8f8a77877736ace8716308488ecb4a1e60f92e1756b2dee138efbcf",
           "script_role": "type",
-          "transaction_bytes_hash": "0x37ead4f47acaf3ccc85de087cae00d0ff5aff5aa4c1a91de4628beffc42396d3"
+          "transaction_bytes_hash": "0x604df1bfe537790b2ceb8742ae3065accd6c9d58349216c33ee3eda374187312"
         }
       },
       "bytes": 562,
@@ -281,9 +281,9 @@
             }
           ],
           "output_indexes": [],
-          "script_hash": "0x66432f08e7aeaa62ea5c723c3ebdf761e5ecba06fa21d683b9a7eb225c3c6281",
+          "script_hash": "0xc34ca24ae8f8a77877736ace8716308488ecb4a1e60f92e1756b2dee138efbcf",
           "script_role": "type",
-          "transaction_bytes_hash": "0x37ead4f47acaf3ccc85de087cae00d0ff5aff5aa4c1a91de4628beffc42396d3"
+          "transaction_bytes_hash": "0x604df1bfe537790b2ceb8742ae3065accd6c9d58349216c33ee3eda374187312"
         }
       },
       "logic": {
@@ -306,7 +306,7 @@
               "port": "receipt",
               "script": {
                 "args": "0x",
-                "code_hash": "0x176fccb7d7847d583acb0cac0a83402e65ec2c86c14e7782e02d3a9194b69bf9",
+                "code_hash": "0x4cc0d244c491dc15f8e0c50e7ff124c721fff0b9b81c21daec6b7be4cbb20e35",
                 "hash_type": "data2"
               },
               "script_role": "type"
@@ -323,9 +323,9 @@
           "mint"
         ]
       },
-      "signed_sha256": "0x69020ab4ce0007e79bca8f050d5bae9ff2c3c2d744357b16cc8fe8bf86fe3576",
+      "signed_sha256": "0xd7e0d61fa6302c5124ed21c8663088d67190182d2d2e33ada0598c55035c4ee5",
       "step": "mint",
-      "tx_hash": "0x3a3627f6107801d1128cd4128161f86e9bf68be456824f530050208c5752cec0",
+      "tx_hash": "0x7d87c9fe971d7f49eb8e970f48110ab9328f7067dea79656ee69af905d2dc8e1",
       "witness_sizes": [
         85
       ]
@@ -361,9 +361,9 @@
           "transfer"
         ]
       },
-      "signed_sha256": "0x42b2ee83d1060e2b6e1f1b79cd86e6a95108c81f056ac34f9ae19f38913ce264",
+      "signed_sha256": "0x0904c6a498ea11912377966c367da87fa4e9c6cdf13b9daca38582133cf6c51c",
       "step": "transfer",
-      "tx_hash": "0x0c30dc136f6f318d465a08f050475097d633e998a4b9bc8af5318be5e195bf2e",
+      "tx_hash": "0x8d2024508733c9cc425e41178bf73efaa66c4fa17b2a50330d69412ee5cc6ca3",
       "witness_sizes": [
         85
       ]
@@ -387,9 +387,9 @@
             }
           ],
           "output_indexes": [],
-          "script_hash": "0x66432f08e7aeaa62ea5c723c3ebdf761e5ecba06fa21d683b9a7eb225c3c6281",
+          "script_hash": "0xc34ca24ae8f8a77877736ace8716308488ecb4a1e60f92e1756b2dee138efbcf",
           "script_role": "lock",
-          "transaction_bytes_hash": "0x247df159161c020acf72845d2f6cc7282beddb0b6d8dae2ee87d01a60f4bddae"
+          "transaction_bytes_hash": "0xcf347cf762454f324f08df741ac21634a64411ec39fd81413b9da9be6e3c26e4"
         }
       },
       "bytes": 716,
@@ -418,9 +418,9 @@
             }
           ],
           "output_indexes": [],
-          "script_hash": "0x66432f08e7aeaa62ea5c723c3ebdf761e5ecba06fa21d683b9a7eb225c3c6281",
+          "script_hash": "0xc34ca24ae8f8a77877736ace8716308488ecb4a1e60f92e1756b2dee138efbcf",
           "script_role": "lock",
-          "transaction_bytes_hash": "0x247df159161c020acf72845d2f6cc7282beddb0b6d8dae2ee87d01a60f4bddae"
+          "transaction_bytes_hash": "0xcf347cf762454f324f08df741ac21634a64411ec39fd81413b9da9be6e3c26e4"
         }
       },
       "logic": {
@@ -443,7 +443,7 @@
               "port": "principal",
               "script": {
                 "args": "0x",
-                "code_hash": "0x176fccb7d7847d583acb0cac0a83402e65ec2c86c14e7782e02d3a9194b69bf9",
+                "code_hash": "0x4cc0d244c491dc15f8e0c50e7ff124c721fff0b9b81c21daec6b7be4cbb20e35",
                 "hash_type": "data2"
               },
               "script_role": "lock"
@@ -462,9 +462,9 @@
           "withdrawal"
         ]
       },
-      "signed_sha256": "0x69d5549ad3ce828f630c4c44a532069911cfc1bcc4d43cd1b4909fa1859d215e",
+      "signed_sha256": "0xc42a76a948f0233986fe4166426879f584539e88708eb4346fdd5dc346adda44",
       "step": "withdrawal",
-      "tx_hash": "0x47d5edeff3ec926adbe13227395eec1688b2020583eb4a45bb69591ed6aee7bc",
+      "tx_hash": "0x79407d294d3865d8c78ef924680818ae922322bfdf42395fe12dc35037a5df15",
       "witness_sizes": [
         0,
         85
@@ -472,5 +472,5 @@
     }
   ],
   "strict_issues": 0,
-  "token_script_hash": "0x5e27399a386a211664f3706e23857ac6c535a81c19016b264e4da52aa4a60758"
+  "token_script_hash": "0xb7d565f82a35aca2dd80ec512497e2396fb08ac0bb462fec8e1d4b972da24f58"
 }

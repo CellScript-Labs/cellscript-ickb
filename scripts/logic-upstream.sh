@@ -64,4 +64,4 @@ jq -S --slurpfile ref "$out/reference/result.json" --slurpfile default "$out/def
   '.variants.reference.suite=$ref[0] | .variants.default.suite=$default[0] | .variants["no-inline"].suite=$no_inline[0]' \
   "$out/build.json" >"$out/report.json"
 diff -u docs/logic-upstream.json "$out/report.json"
-printf 'Reproduced the recorded differences. Both replacement suites still have six failures each.\n'
+printf 'Reproduced the recorded differences. Only the release identity assertion differs for each replacement.\n'

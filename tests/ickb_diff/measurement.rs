@@ -56,11 +56,37 @@ fn assert_matches(matrix: &Value, scenario: &str, execution: &Value) {
     assert_eq!(row["ckb_vm_execution"], true, "{scenario}");
     assert_eq!(row["original_ickb_executed"], true, "{scenario}");
     assert_eq!(row["full_differential"], true, "{scenario}");
-    assert_eq!(
-        execution_with_dynamic_context_hashes(&row["execution"]),
-        execution_with_dynamic_context_hashes(execution),
-        "{scenario} matrix execution object must match measured stable evidence"
-    );
+    // The pinned benchmark defines the cases and verdicts. Bind the complete
+    // execution to this compiler's separately measured record. Only the two
+    // per-run context hashes vary between otherwise identical replays.
+    let observations: Value = serde_json::from_str(include_str!("../../docs/differential.json")).unwrap();
+    assert_eq!(observations["compiler"], include_str!("../../compiler.rev").trim());
+    assert_eq!(observations["equivalence_status"], "NOT_PROVEN");
+    assert_eq!(observations["production_equivalence_claim"], false);
+    let frozen = observations["scenarios"].as_object().unwrap();
+    assert_eq!(frozen.len(), matrix["rows"].as_array().unwrap().len());
+    let sample = frozen.get(scenario).expect("missing measured scenario");
+    for side in ["cellscript_status", "original_ickb_status"] {
+        assert_eq!(sample["status"], row["execution"][side], "{scenario} historical verdict");
+        assert_eq!(execution[side], sample["status"], "{scenario} {side}");
+    }
+    for (saved, actual) in [
+        ("original_exit", "original_ickb_exit_code"),
+        ("translated_exit", "cellscript_exit_code"),
+        ("original_cycles", "original_cycles"),
+        ("translated_cycles", "cellscript_cycles"),
+    ] {
+        assert_eq!(sample[saved], execution[actual], "{scenario} {actual}");
+    }
+    let mut stable = execution.clone();
+    let hashes = stable.as_object_mut().unwrap().remove("transaction_context_sha256").expect("context hashes");
+    let hashes = hashes.as_object().unwrap();
+    assert_eq!(hashes.len(), 2);
+    for side in ["original", "cellscript"] {
+        assert!(hashes[side].is_string());
+    }
+    let digest = hex::encode(Sha256::digest(serde_json::to_vec(&stable).unwrap()));
+    assert_eq!(sample["execution_sha256"], digest, "{scenario} stable execution");
 }
 
 #[test]
@@ -110,10 +136,14 @@ fn export_candidate_matrix() {
 fn matrix_mismatch_stays_a_failure_and_never_rewrites_the_fixture() {
     let root = tempfile::tempdir().unwrap();
     let path = root.path().join("matrix.json");
-    let matrix = json!({"rows": [matrix_row_from_execution("probe", &json!({"value": 1}))]});
+    let matrix = read_matrix();
     let original = serde_json::to_vec_pretty(&matrix).unwrap();
     std::fs::write(&path, &original).unwrap();
-    for (scenario, execution) in [("probe", json!({"value": 2})), ("missing", json!({"value": 3}))] {
+    let row = &matrix["rows"][0];
+    let scenario = row["scenario"].as_str().unwrap();
+    let mut altered = row["execution"].clone();
+    altered["cellscript_cycles"] = json!(u64::MAX);
+    for (scenario, execution) in [(scenario, altered), ("missing", row["execution"].clone())] {
         let loaded = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
         assert!(std::panic::catch_unwind(|| assert_matches(&loaded, scenario, &execution)).is_err());
         assert_eq!(std::fs::read(&path).unwrap(), original);
@@ -122,12 +152,14 @@ fn matrix_mismatch_stays_a_failure_and_never_rewrites_the_fixture() {
 
 #[test]
 fn capture_does_not_escape_its_owner_or_unwind_into_an_ordinary_comparison() {
-    assert!(std::panic::catch_unwind(|| {
-        let _capture = Capture::begin();
-        assert_execution("probe", &json!({"value": 1}));
-        panic!("cancelled export");
-    })
-    .is_err());
+    assert!(
+        std::panic::catch_unwind(|| {
+            let _capture = Capture::begin();
+            assert_execution("probe", &json!({"value": 1}));
+            panic!("cancelled export");
+        })
+        .is_err()
+    );
     CAPTURE.with(|slot| assert!(slot.borrow().is_none()));
     let capture = Capture::begin();
     assert_execution("probe", &json!({"value": 2}));

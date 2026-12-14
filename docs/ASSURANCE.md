@@ -1,5 +1,7 @@
 # Two admission modes on the order settlement
 
+> This report describes the [earlier study](https://github.com/CellScript-Labs/cellscript-ickb/blob/002ac737fd2a6e98e5d38fb70c6b59ac122a12a5/docs/ASSURANCE.md). Use the [current measurements and test boundaries](DEFAULT_040.md) with the JSON files and programs in this checkout.
+
 The [public experiment](SETTLEMENT.md) uses 1f465296. An independent local review on 2026-12-12 used compiler commit `3ebcd53b3ccdc004ea1a9878631c065d0890edfc`. The latter was unavailable from the public compiler repository at review time. Both report 0.33.0-alpha.2. The commit and full host lockfile identify the toolchain. The public CI job cannot attest this additional run.
 
 ## Reproduce the optional review

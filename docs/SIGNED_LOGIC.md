@@ -1,5 +1,7 @@
 # Signed iCKB deposit and conversion
 
+> This report describes the [earlier study](https://github.com/CellScript-Labs/cellscript-ickb/blob/002ac737fd2a6e98e5d38fb70c6b59ac122a12a5/docs/SIGNED_LOGIC.md). Use the [current measurements and test boundaries](DEFAULT_040.md) with the JSON files and programs in this checkout.
+
 See the [dual-role follow-up](../research/logic-admission/dual/) for the new Data2 deployment and signed withdrawal request admitted by both builders. The mature redemptions below use the earlier binaries.
 
 Each of two fresh local chains committed four transactions. Both issued one receipt against a real genesis DAO deposit, converted it into **97,390,488,752 units**, then transferred those units to a second address. The [recorded transactions](signed-logic.json) used the [original Logic](https://github.com/ickb/contracts/tree/567e95c96883b3daa69ba6ad41f89b4df4f1cd46/scripts/build/release) on one chain and the [default CellScript build](../src/logic.cell) on the other. Genesis DAO and xUDT bytes were identical across the chains.

@@ -1,6 +1,6 @@
 module cellscript::benchmarks::ickb_limit_order;
 
-resource LimitOrder has store, create, consume {
+pub resource LimitOrder has store, create, consume {
     ckb_amount: u128,
     udt_amount: u128,
     udt_type_hash: Hash,
@@ -13,12 +13,12 @@ resource LimitOrder has store, create, consume {
     owner: Address,
 }
 
-resource OrderMaster has store, create, consume {
+pub resource OrderMaster has store, create, consume {
     order_index: u64,
     owner: Address,
 }
 
-action mint_order(witness ckb_amount: u128, witness udt_amount: u128, witness udt_type_hash: Hash, witness ckb_to_udt_ckb_mul: u128,
+pub action mint_order(witness ckb_amount: u128, witness udt_amount: u128, witness udt_type_hash: Hash, witness ckb_to_udt_ckb_mul: u128,
 witness ckb_to_udt_udt_mul: u128, witness udt_to_ckb_ckb_mul: u128, witness udt_to_ckb_udt_mul: u128,
 witness ckb_min_match: u128, witness order_index: u64, witness master_index: u64, witness master_relative_distance: i32,
 witness owner: Address, output order: LimitOrder, output master: OrderMaster) {
@@ -54,7 +54,7 @@ witness owner: Address, output order: LimitOrder, output master: OrderMaster) {
     } with_lock(owner)
 }
 
-action fulfill_ckb_to_udt(input order: LimitOrder, witness new_ckb_amount: u128, witness new_udt_amount: u128,
+pub action fulfill_ckb_to_udt(input order: LimitOrder, witness new_ckb_amount: u128, witness new_udt_amount: u128,
 witness owner: Address, output updated_order: LimitOrder) {
     ckb::require_current_script_args_empty();
     let role = ckb::current_role();
@@ -90,7 +90,7 @@ witness owner: Address, output updated_order: LimitOrder) {
     } with_lock(owner)
 }
 
-action fulfill_udt_to_ckb(input order: LimitOrder, witness new_ckb_amount: u128, witness new_udt_amount: u128,
+pub action fulfill_udt_to_ckb(input order: LimitOrder, witness new_ckb_amount: u128, witness new_udt_amount: u128,
 witness owner: Address, output updated_order: LimitOrder) {
     ckb::require_current_script_args_empty();
     let role = ckb::current_role();
@@ -126,7 +126,7 @@ witness owner: Address, output updated_order: LimitOrder) {
     } with_lock(owner)
 }
 
-action cancel_order(input order: LimitOrder, input master: OrderMaster, witness owner: Address) {
+pub action cancel_order(input order: LimitOrder, input master: OrderMaster, witness owner: Address) {
     ckb::require_current_script_args_empty();
     require (order.owner == owner),
     "wrong owner";
@@ -140,7 +140,7 @@ fn valid_ratio(ckb_mul: u128, udt_mul: u128) -> bool {
     ((ckb_mul == 0) && (udt_mul == 0)) || ((ckb_mul > 0) && (udt_mul > 0))
 }
 
-lock order_owner(protected order: LimitOrder, witness claimed_owner: Address) {
+pub lock order_owner(protected order: LimitOrder, witness claimed_owner: Address) {
     ckb::require_current_script_args_empty();
     require (ckb::current_role() == 1);
     require (order.owner == claimed_owner);

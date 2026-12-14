@@ -51,7 +51,7 @@ fn bind_upstream_programs_ordered_inputs_and_exits() {
         for ((h, a), b) in old.iter().zip(before).zip(after) {
             let upstream = code(&h["upstream"]);
             let previous = code(&a["cellscript"]);
-            assert_eq!(previous, code(&h["cellscript"]));
+            assert_eq!(upstream, code(&h["cellscript"]));
             assert_eq!(previous == 0, upstream == 0);
             assert_eq!(code(&b["cellscript"]), upstream, "{name}");
             assert_eq!(identity(&b["cellscript"]), &sample["mapped"]["elf_sha256"]);
@@ -161,7 +161,7 @@ fn check_archived_file_digests_and_selected_sources() {
     let report = load(&format!("{LAB}/report.json"));
     for entry in report["entries"].as_object().unwrap().values() {
         let source = entry["source"].as_str().unwrap();
-        assert_eq!(entry["control_source"]["sha256"], digest(source));
+        assert_eq!(entry["control_source"]["sha256"], digest(&format!("{LAB}/baseline/{source}")));
         assert_eq!(entry["checker_accepted"], true);
         assert_eq!(entry["strict_issues"], 0);
         if !entry["failure_abi"].is_null() {

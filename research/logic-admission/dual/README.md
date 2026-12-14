@@ -1,6 +1,6 @@
 # One Logic program in two script roles
 
-The [named artifact](Cell.toml) binds the same parameterless `verify` Action to both CKB roles under [compiler b52e7e278](https://github.com/CellScript-Labs/CellScript/commit/b52e7e27804424cbd42f3ed31f51051c5a4ad73a). The [source](../../../src/logic.cell) and the pinned Rust reference are unchanged. The [earlier Data2 control](../withdrawal-data2.json) retains the withdrawal admission failure.
+The [named artifact](Cell.toml) binds the same parameterless `verify` Action to both CKB roles under [compiler 43aa64ee](https://github.com/CellScript-Labs/CellScript/commit/43aa64eeb9edc2f0a9a4cc054c4c3f683c273934). The [source](../../../src/logic.cell) now handles missing headers and arithmetic rejection explicitly. The [earlier Type-only control](../withdrawal-data2.json) retains the withdrawal admission failure.
 
 ## Results
 
@@ -13,11 +13,11 @@ Two separate local CKB 0.207.0 chains at [the pinned revision](../../../node/ckb
 | Transfer | None | 493 | Zero native artifacts refused |
 | Withdrawal request | Lock input 0 | 716 | Exact match |
 
-The 0.40 revalidation preserves the 31,528-byte ELF from [the first dual-role build](https://github.com/CellScript-Labs/CellScript/commit/108a90a279bd722df319b98f60a133286c75fa2d). Only the compiler revision changes in the signed admission ledger. The deployment, both assurance projections, group assignments and original receipt bytes remain fixed.
+The two independent builds reproduce the current 33,672-byte Logic ELF. The named artifact and Type-only control have distinct typed contracts. The [plain package lock](plain.lock) records the control built from the same source. The two missing-header checks retain exit 2 in both roles.
 
 Both generated SDKs expose a single Action with zero entry bytes. The wallet signs separately. On withdrawal the original empty witness at index 0 and the 85-byte wallet WitnessArgs at index 1 remain in place. The runner checks a stale seal commitment, swapped dependencies, missing required headers, wrong Recipe location and mixed assurance. Both compilations report the same 54 covered ProofPlan records with zero strict issues and the same 14 inferred context reads. This result covers the new Logic source only. The earlier model obligations remain open.
 
-The measured deployment has a new code hash and xUDT issuer. Existing holders cannot treat these units as the earlier issuance. This trial ends at the request. The [separate maturity evidence](../../../docs/SIGNED_LOGIC.md) uses earlier deployments. These results provide no general equivalence or production assurance.
+The measured deployment has a new code hash and xUDT issuer. Existing holders cannot treat these units as the earlier issuance. This trial ends at the request. The [separate maturity evidence](../../../docs/SIGNED_LOGIC.md) uses separate deployments. These results provide no general equivalence or production assurance.
 
 ## Group costs
 
@@ -26,9 +26,9 @@ The [six observations](groups.jsonl) come from a replay of the signed groups. Th
 | Logic | ELF bytes | Code Cell CKB | Deposit cycles | Conversion cycles | Request cycles | Stack bytes | Touched page bytes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Rust | 54,656 | 54,756 | 85,441 | 75,839 | 87,080 | 2,784 | 602,112 |
-| CellScript | 31,528 | 31,628 | 51,379 | 54,226 | 61,423 | 7,328 | 45,056 |
+| CellScript | 33,672 | 33,772 | 44,170 | 52,033 | 54,361 | 7,600 | 49,152 |
 
-The [earlier Data2 sample](../../../docs/SIGNED_LOGIC.md) used 31,600 ELF bytes and 51,415, 54,262 and 61,459 Logic cycles. Each new Logic measurement is 36 cycles lower. Deployments, outpoints and wallet signatures differ. The controlled comparison compiles the same source as both a Type-only entry and a shared entry under the same compiler. The two ELFs match byte for byte and the typed contracts have distinct hashes. The observed reduction across compiler revisions cannot be attributed to the role declaration.
+The [previous measurements](https://github.com/CellScript-Labs/cellscript-ickb/tree/002ac737fd2a6e98e5d38fb70c6b59ac122a12a5/research/logic-admission/dual) used 31,528 ELF bytes and 51,379, 54,226 and 61,423 group cycles. Source, compiler, deployments, outpoints and wallet signatures changed together. The lower costs cannot be attributed to the role declaration.
 
 ## Independent replication
 
@@ -38,10 +38,10 @@ The complete transaction costs varied across deployments even for the transfer t
 
 | Transaction | Rust first | Rust repeat | CellScript first | CellScript repeat |
 | --- | ---: | ---: | ---: | ---: |
-| Deposit | 1,767,268 | 1,806,257 | 1,783,835 | 1,739,785 |
-| Conversion | 1,781,877 | 1,797,463 | 1,803,225 | 1,746,874 |
-| Transfer | 1,703,728 | 1,711,513 | 1,715,429 | 1,740,808 |
-| Request | 1,816,835 | 1,817,873 | 1,777,131 | 1,774,647 |
+| Deposit | 1,827,784 | 1,818,552 | 1,764,726 | 1,747,004 |
+| Conversion | 1,812,579 | 1,806,133 | 1,801,888 | 1,780,859 |
+| Transfer | 1,711,004 | 1,734,330 | 1,727,706 | 1,715,543 |
+| Request | 1,804,726 | 1,826,694 | 1,763,578 | 1,773,943 |
 
 ## Repeat from the repository root
 

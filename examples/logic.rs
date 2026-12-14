@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: MIT
 //! Build Logic variants and bind their deployed identities to the upstream test inventory.
 use camino::Utf8Path;
-use cellscript::{
-    CompileEntryScope, CompileMetadata, CompileOptions, CompilerDiagnostics, ExecutableSurfacePolicy, OptimizationPass,
-};
+use cellscript::{CompileEntryScope, CompileMetadata, CompileOptions, CompilerDiagnostics, ExecutableSurfacePolicy, OptimizationPass};
 use cellscript_artifact_checker::{CheckerBudgets, check_bundle};
 use ckb_testtool::ckb_types::{bytes::Bytes, core::ScriptHashType, packed, prelude::*};
 use serde_json::{Value, json};
@@ -45,12 +43,7 @@ fn deployment(elf: &[u8], xudt: &[u8]) -> Value {
 fn compile(file: &Utf8Path, diagnostics: CompilerDiagnostics) -> CompileMetadata {
     let program = cellscript::compile_path_with_executable_surface_policy(
         "src/logic.cell",
-        CompileOptions {
-            target: Some("riscv64-elf".into()),
-            target_profile: Some("ckb".into()),
-            diagnostics,
-            ..Default::default()
-        },
+        CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), diagnostics, ..Default::default() },
         Some(CompileEntryScope::Action("verify".into())),
         ExecutableSurfacePolicy::DenyFailClosed,
     )
@@ -82,12 +75,26 @@ fn proof_inventory(meta: &CompileMetadata) -> (Value, BTreeSet<String>) {
     let plan = &meta.runtime.proof_plan;
     let mut locations = BTreeMap::<_, usize>::new();
     let mut capabilities = BTreeSet::new();
+    assert_eq!(plan.iter().filter(|record| record.category == "failure-abi").count(), 2);
     for record in plan {
         assert!(record.on_chain_checked);
-        assert_eq!(record.status, "ckb-runtime");
+        if record.category == "failure-abi" {
+            assert_eq!(record.status, "checked");
+            assert_eq!(record.feature, "ickb::logic::HeaderError::Missing");
+            assert!(record.on_chain_checked_obligations.iter().any(|o| o == "nonzero-terminal-exit:2"));
+        } else {
+            assert_eq!(record.status, "ckb-runtime");
+        }
         assert_eq!(record.codegen_coverage_status, "covered");
         *locations.entry(format!("{}/{}", record.origin, record.scope)).or_default() += 1;
         let mut item = serde_json::to_value(record).unwrap();
+        // Inlining renumbers proof records. Retain the source span, condition, error and exit.
+        if record.category == "failure-abi" {
+            let name = item["name"].as_str().unwrap();
+            let ordinal = name.strip_prefix("verify#failure-").unwrap().strip_suffix("-ickb::logic::HeaderError::Missing=2").unwrap();
+            ordinal.parse::<usize>().unwrap();
+            item.as_object_mut().unwrap().remove("name");
+        }
         for field in ["origin", "scope", "reads", "coverage"] {
             item.as_object_mut().unwrap().remove(field).unwrap();
         }
@@ -127,7 +134,7 @@ fn main() {
             let meta = compile(&file, options);
             let (proof, inventory) = proof_inventory(&meta);
             let effect = serde_json::to_value(&meta.actions[0].effects).unwrap();
-            assert_eq!(inventory.len(), 29);
+            assert_eq!(inventory.len(), 37);
             assert_eq!(effect["context_reads"].as_array().unwrap().len(), 14);
             if let Some(previous) = &capabilities {
                 assert_eq!(previous, &inventory);

@@ -98,6 +98,7 @@ fn main() {
         assert_eq!(contract.exact_entry, "action:verify");
         let control = work.join("plain");
         stage(&control, false);
+        fs::copy("research/logic-admission/dual/plain.lock", control.join("Cell.lock")).unwrap();
         let plain = compile_ordinary_module(camino::Utf8Path::from_path(&control.canonicalize().unwrap()).unwrap(),
             "dev", Default::default(), EntrySelection::Action("verify".into())).unwrap();
         assert_eq!(plain.artifact(), elf, "shared role changed machine bytes");

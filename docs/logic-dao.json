@@ -9,13 +9,13 @@
         "touched_bytes": 24576
       },
       "logic": {
-        "elf_sha256": "9d1ca6a9ff685c68c5be1a45254406d8e59bfba44554273c6219853e3712bf45",
+        "elf_sha256": "85c82c05c5f0f596f2082ed800c8930553bb7e124dfd78da2a2ae4d868d61323",
         "exit": 0,
-        "group_cycles": 581174,
-        "stack_bytes": 9536,
+        "group_cycles": 443802,
+        "stack_bytes": 7600,
         "touched_bytes": 49152
       },
-      "transaction_cycles": 693620,
+      "transaction_cycles": 556248,
       "tx_bytes": 9894
     },
     "fixture_sha256": "1b32d52cf4c4303a014030dfc48aaa7f18fab2ee5f15ba3c4d05078a4ea64419",
@@ -49,10 +49,10 @@
         "touched_bytes": 24576
       },
       "logic": {
-        "elf_sha256": "9d1ca6a9ff685c68c5be1a45254406d8e59bfba44554273c6219853e3712bf45",
+        "elf_sha256": "85c82c05c5f0f596f2082ed800c8930553bb7e124dfd78da2a2ae4d868d61323",
         "exit": 0,
-        "group_cycles": 589352,
-        "stack_bytes": 9536,
+        "group_cycles": 449540,
+        "stack_bytes": 7600,
         "touched_bytes": 49152
       },
       "transaction_cycles": null,

@@ -18,7 +18,7 @@ checkout() {
 mkdir -p .deps
 checkout .deps/cellscript https://github.com/CellScript-Labs/CellScript.git "$(cat compiler.rev)"
 checkout tests/benchmarks https://github.com/CellScript-Labs/cellscript-ickb-equivalence.git 9120a799eec0636f863fc11617a6e5f37bae1505
-checkout .deps/nervina https://github.com/CellScript-Labs/cellscript-nervina-dex.git 749ec034de136d75aa6e2eddb1cca2edf24408ca
+checkout .deps/nervina https://github.com/CellScript-Labs/cellscript-nervina-dex.git "$(cat nervina.rev)"
 checkout .deps/ckb-sdk-rust https://github.com/nervosnetwork/ckb-sdk-rust.git 1fbf3d4c9b35ef90bdb9e6621a8d26edde6325ce
 if [[ ${1:-} == --node ]]; then
   checkout .deps/ckb https://github.com/nervosnetwork/ckb.git "$(cat node/ckb.rev)"

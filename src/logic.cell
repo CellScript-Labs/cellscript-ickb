@@ -1,36 +1,32 @@
 // SPDX-License-Identifier: MIT
 // iCKB Logic. Based on ickb/contracts 567e95c9, MIT, and the historical conversion helper.
 module ickb::logic;
+error HeaderError { Missing = 2, }
 
-const ENCODING: u64 = 4;
-const NONEMPTY_ARGS: u64 = 5;
-const SCRIPT_MISUSE: u64 = 6;
-const TOO_SMALL: u64 = 7;
-const TOO_BIG: u64 = 8;
-const EMPTY_RECEIPT: u64 = 9;
-const RECEIPT_MISMATCH: u64 = 10;
-const AMOUNT_MISMATCH: u64 = 11;
-const HUGE_UDT: u64 = 12;
+pub const ENCODING: u64 = 4;
+pub const NONEMPTY_ARGS: u64 = 5;
+pub const SCRIPT_MISUSE: u64 = 6;
+pub const TOO_SMALL: u64 = 7;
+pub const TOO_BIG: u64 = 8;
+pub const EMPTY_RECEIPT: u64 = 9;
+pub const RECEIPT_MISMATCH: u64 = 10;
+pub const AMOUNT_MISMATCH: u64 = 11;
+pub const HUGE_UDT: u64 = 12;
 
-const GENESIS_ACCUMULATED_RATE: u128 = 10000000000000000;
-const ICKB_SOFT_CAP_PER_DEPOSIT: u128 = 10000000000000;
-const ICKB_OVERSIZE_FEE_DIVISOR: u128 = 10;
-const ZERO_U128: u128 = 0;
+pub const GENESIS_ACCUMULATED_RATE: u128 = 10000000000000000;
+pub const ICKB_SOFT_CAP_PER_DEPOSIT: u128 = 10000000000000;
+pub const ICKB_OVERSIZE_FEE_DIVISOR: u128 = 10;
+pub const ZERO_U128: u128 = 0;
+const MAX_TOTAL: u128 = 340282366920938463463374607431768211455;
 
-private fn dao_hash() -> Hash {
+fn dao_hash() -> Hash {
     return Hash::from_bytes(b"\xcc\x77\xc4\xde\xac\x05\xd6\x8a\xb5\xb2\x68\x28\xf0\xbf\x45\x65\xa8\xd7\x31\x13\xd7\xbb\x7e\x92\xb8\x36\x2b\x8a\x74\xe5\x8e\x58");
 }
 
-private fn token_hash(identity: Hash) -> Hash {
+fn token_hash(identity: Hash) -> Hash {
     let code = Hash::from_bytes(b"\x50\xbd\x8d\x66\x80\xb8\xb9\xcf\x98\xb7\x3f\x3c\x08\xfa\xf8\xb2\xa2\x19\x14\x31\x19\x54\x11\x8a\xd6\x60\x9b\xe6\xe7\x8a\x1b\x95");
     let raw = ckb::script_hash(identity).0;
-    let payload: [u8; 36] = [
-        raw[0], raw[1], raw[2], raw[3], raw[4], raw[5], raw[6], raw[7],
-        raw[8], raw[9], raw[10], raw[11], raw[12], raw[13], raw[14], raw[15],
-        raw[16], raw[17], raw[18], raw[19], raw[20], raw[21], raw[22], raw[23],
-        raw[24], raw[25], raw[26], raw[27], raw[28], raw[29], raw[30], raw[31],
-        0, 0, 0, 128,
-    ];
+    let payload = bytes::concat(raw, b"\x00\x00\x00\x80");
     let token = script::new(code, 2, script::args(payload));
     return Hash::from_bytes(script::hash(token).0);
 }
@@ -38,7 +34,7 @@ private fn token_hash(identity: Hash) -> Hash {
 // Find the executing identity on an input Lock or Type, or an output Type.
 // Equal code hashes identify the same program only with the same hash type.
 // A serialized Script has 53 bytes before the raw arguments.
-private fn empty_args(size: u64, code: Hash, kind: u64) -> u64 {
+fn empty_args(size: u64, code: Hash, kind: u64) -> u64 {
     if size != 53 { return NONEMPTY_ARGS; }
     let count = ckb::cell_count(source::output(0));
     for i in 0..count {
@@ -52,7 +48,7 @@ private fn empty_args(size: u64, code: Hash, kind: u64) -> u64 {
     return 0;
 }
 
-private fn check_scripts(identity: Hash) -> u64 {
+fn check_scripts(identity: Hash) -> u64 {
     let inputs = ckb::cell_count(source::input(0));
     for i in 0..inputs {
         let cell = source::input(i);
@@ -74,7 +70,7 @@ private fn check_scripts(identity: Hash) -> u64 {
 }
 
 
-private fn discounted_ickb_value(unoccupied_capacity: u128, accumulated_rate: u128) -> u128 {
+fn discounted_ickb_value(unoccupied_capacity: u128, accumulated_rate: u128) -> u128 {
     let raw = unoccupied_capacity * GENESIS_ACCUMULATED_RATE / accumulated_rate;
     let oversize = if raw > ICKB_SOFT_CAP_PER_DEPOSIT {
         raw - ICKB_SOFT_CAP_PER_DEPOSIT
@@ -88,7 +84,7 @@ private fn discounted_ickb_value(unoccupied_capacity: u128, accumulated_rate: u1
 // Try the receipt stream against the deposits in each direction. Each
 // deposit consumed by the cursor matches one unit of a validated receipt.
 // The caller has already checked the total quantity and all data layouts.
-private fn aligned(identity: Hash, outputs: u64, reverse: bool) -> bool {
+fn aligned(identity: Hash, outputs: u64, reverse: bool) -> bool {
     let mut cursor: u64 = 0;
     for i in 0..outputs {
         let receipt = source::output(i);
@@ -112,7 +108,7 @@ private fn aligned(identity: Hash, outputs: u64, reverse: bool) -> bool {
 
 // The first pass validates every receipt and deposit before accounting.
 // Repeated quantities count toward the bucket for one unoccupied amount.
-private fn balanced(identity: Hash, amount: u64, outputs: u64) -> bool {
+fn balanced(identity: Hash, amount: u64, outputs: u64) -> bool {
     let mut deposited: u128 = 0;
     let mut receipted: u128 = 0;
     for i in 0..outputs {
@@ -132,7 +128,7 @@ private fn balanced(identity: Hash, amount: u64, outputs: u64) -> bool {
     return deposited == receipted;
 }
 
-public action verify() -> u64 {
+pub action verify() -> u64 {
     let identity = ckb::current_script_hash();
     let args = check_scripts(identity);
     if args != 0 { return args; }
@@ -244,9 +240,11 @@ public action verify() -> u64 {
         if lock == identity {
             if !dao::has_dao_type(cell) || !dao::is_deposit_data(cell) { return SCRIPT_MISUSE; }
             let value = ckb::cell_capacity(cell) - ckb::cell_occupied_capacity(cell);
-            let rate = dao::input_accumulated_rate(cell);
+            require let Option::Some(rate) = dao::try_input_accumulated_rate(cell) else HeaderError::Missing;
             if rate == 0 { return 255; }
-            redeemed += discounted_ickb_value(value as u128, rate as u128);
+            let redemption = discounted_ickb_value(value as u128, rate as u128);
+            if redemption > MAX_TOTAL - redeemed { return 255; }
+            redeemed += redemption;
         } else {
             if ckb::cell_has_type(cell) {
                 let kind = ckb::cell_type_hash(cell);
@@ -254,19 +252,24 @@ public action verify() -> u64 {
                     if ckb::cell_data_size(cell) < 12 { return ENCODING; }
                     let quantity = ckb::cell_data_u32_le(cell, 0) as u128;
                     let amount = ckb::cell_data_u64_le(cell, 4) as u128;
-                    let rate = dao::input_accumulated_rate(cell);
+                    require let Option::Some(rate) = dao::try_input_accumulated_rate(cell) else HeaderError::Missing;
                     if rate == 0 { return 255; }
-                    converted += quantity * discounted_ickb_value(amount, rate as u128);
+                    let credit = discounted_ickb_value(amount, rate as u128);
+                    if quantity != 0 && credit > (MAX_TOTAL - converted) / quantity { return 255; }
+                    converted += quantity * credit;
                 }
                 if kind == xudt {
                     if ckb::cell_data_size(cell) < 16 { return ENCODING; }
                     let high = ckb::cell_data_u64_le(cell, 8) as u128;
                     let low = ckb::cell_data_u64_le(cell, 0) as u128;
-                    incoming += high * 18446744073709551616 + low;
+                    let tokens = high * 18446744073709551616 + low;
+                    if tokens > MAX_TOTAL - incoming { return 255; }
+                    incoming += tokens;
                 }
             }
         }
     }
+    if converted > MAX_TOTAL - incoming || redeemed > MAX_TOTAL - outgoing { return 255; }
     if incoming + converted != outgoing + redeemed { return AMOUNT_MISMATCH; }
     return 0;
 }

@@ -79,10 +79,7 @@ fn execute(elf: &[u8], name: &str, claim: bool, expected: i8) -> Value {
     let pair = ctx.build_script_with_hash_type(&code, ScriptHashType::Data1, args).unwrap();
     let dao_code = ctx.create_cell(cell(&user, Some(&build_genesis_type_id_script(OUTPUT_INDEX_DAO))), Bytes::from_static(DAO));
     let dao = ctx.build_script(&dao_code, Bytes::new()).unwrap();
-    assert_eq!(
-        hex::encode(dao.calc_script_hash().as_slice()),
-        "cc77c4deac05d68ab5b26828f0bf4565a8d73113d7bb7e92b8362b8a74e58e58"
-    );
+    assert_eq!(hex::encode(dao.calc_script_hash().as_slice()), "cc77c4deac05d68ab5b26828f0bf4565a8d73113d7bb7e92b8362b8a74e58e58");
     let deposit = header(DEPOSIT, 35, 554, 1000, BASE_RATE);
     let withdrawn = header(2_000_610, 575, 610, 1100, BASE_RATE + 1_000_000);
     ctx.insert_header(deposit.clone());
@@ -187,7 +184,7 @@ fn paired_withdrawals() {
     let expected: Value = serde_json::from_str(include_str!("../docs/pair-effects.json")).unwrap();
     assert_eq!(action["effects"], expected);
     let plan = action["proof_plan"].as_array().unwrap();
-    assert_eq!(plan.len(), 17);
+    assert_eq!(plan.len(), 19);
     assert!(plan.iter().all(|record| record["status"] == "ckb-runtime"));
     let mut rows = vec![];
     for claim in [false, true] {

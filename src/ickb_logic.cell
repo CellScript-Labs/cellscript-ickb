@@ -20,26 +20,26 @@ const OWNER_MODE_TYPE_ARGS_FLAG: u64 = 2147483648;
 
 const ICKB_OVERSIZE_FEE_DIVISOR: u128 = 10;
 
-resource DaoDeposit has store, create, consume {
+pub resource DaoDeposit has store, create, consume {
     unoccupied_capacity: u128,
     occupied_capacity: u128,
     deposit_accumulated_rate: u128,
     logic_hash: Hash,
 }
 
-receipt IckbReceipt has store, create, consume {
+pub resource IckbReceipt has store, create, consume {
     deposit_quantity: u128,
     deposit_amount: u128,
     deposit_accumulated_rate: u128,
     logic_hash: Hash,
 }
 
-resource IckbToken has store, create, consume {
+pub resource IckbToken has store, create, consume {
     amount: u128,
     xudt_args_hash: Hash,
 }
 
-invariant xudt_group_transfer_conservation {
+pub invariant xudt_group_transfer_conservation {
     trigger: type_group;
     scope: group;
     reads: group_inputs<IckbToken>.amount,
@@ -47,7 +47,7 @@ invariant xudt_group_transfer_conservation {
     assert_sum(group_outputs<IckbToken>.amount) == assert_sum(group_inputs<IckbToken>.amount);
 }
 
-invariant xudt_group_mint_delta {
+pub invariant xudt_group_mint_delta {
     trigger: type_group;
     scope: group;
     reads: group_inputs<IckbToken>.amount,
@@ -55,7 +55,7 @@ invariant xudt_group_mint_delta {
     assert_delta(group_outputs<IckbToken>.amount, minted);
 }
 
-invariant xudt_group_burn_delta {
+pub invariant xudt_group_burn_delta {
     trigger: type_group;
     scope: group;
     reads: group_inputs<IckbToken>.amount,
@@ -63,7 +63,7 @@ invariant xudt_group_burn_delta {
     assert_delta(group_inputs<IckbToken>.amount, burned);
 }
 
-receipt WithdrawalRequest has store, create, consume {
+pub resource WithdrawalRequest has store, create, consume {
     burned_ickb: u128,
     deposit_unoccupied_capacity: u128,
     deposit_accumulated_rate: u128,
@@ -72,7 +72,7 @@ receipt WithdrawalRequest has store, create, consume {
     owner: Address,
 }
 
-action deposit_phase_1(witness deposit_amount: u128, witness deposit_quantity: u128, witness occupied_capacity: u128,
+pub action deposit_phase_1(witness deposit_amount: u128, witness deposit_quantity: u128, witness occupied_capacity: u128,
 witness deposit_accumulated_rate: u128, witness logic_hash: Hash, witness depositor: Address, output deposit: DaoDeposit,
 output receipt: IckbReceipt) {
     ckb::require_current_script_args_empty();
@@ -100,7 +100,7 @@ output receipt: IckbReceipt) {
     } with_lock(depositor)
 }
 
-action mint_from_receipt(input receipt: IckbReceipt, input existing_tokens: IckbToken, witness expected_xudt_args_hash: Hash,
+pub action mint_from_receipt(input receipt: IckbReceipt, input existing_tokens: IckbToken, witness expected_xudt_args_hash: Hash,
 witness expected_xudt_code_hash: Hash, witness expected_xudt_hash_type: u64, witness owner: Address,
 output token: IckbToken) {
     ckb::require_current_script_args_empty();
@@ -150,7 +150,7 @@ output token: IckbToken) {
     } with_lock(owner)
 }
 
-action transfer_ickb(input token: IckbToken, witness to: Address, output next_token: IckbToken) {
+pub action transfer_ickb(input token: IckbToken, witness to: Address, output next_token: IckbToken) {
     ckb::require_current_script_args_empty();
     require token.amount > ZERO_U128,
     "empty transfer";
@@ -161,7 +161,7 @@ action transfer_ickb(input token: IckbToken, witness to: Address, output next_to
     } with_lock(to)
 }
 
-action request_withdrawal(input token: IckbToken, input deposit: DaoDeposit, witness request_epoch: u64,
+pub action request_withdrawal(input token: IckbToken, input deposit: DaoDeposit, witness request_epoch: u64,
 witness maturity_epoch: u64, witness owner: Address, output request: WithdrawalRequest) {
     ckb::require_current_script_args_empty();
     let input = source::group_input(0);
@@ -197,7 +197,7 @@ witness maturity_epoch: u64, witness owner: Address, output request: WithdrawalR
     } with_lock(owner)
 }
 
-action redeem_mature(input request: WithdrawalRequest, witness current_epoch: u64, witness owner: Address) {
+pub action redeem_mature(input request: WithdrawalRequest, witness current_epoch: u64, witness owner: Address) {
     ckb::require_current_script_args_empty();
     let input = source::group_input(0);
     require dao::has_dao_type(input),
@@ -227,7 +227,7 @@ fn discounted_ickb_value(unoccupied_capacity: u128, accumulated_rate: u128) -> u
     return raw - oversize_fee;
 }
 
-lock receipt_owner(protected receipt: IckbReceipt, witness claimed_owner: Address) {
+pub lock receipt_owner(protected receipt: IckbReceipt, witness claimed_owner: Address) {
     ckb::require_current_script_args_empty();
     require ckb::current_role() == CURRENT_ROLE_LOCK;
     require receipt.deposit_quantity > ZERO_U128;
@@ -235,7 +235,7 @@ lock receipt_owner(protected receipt: IckbReceipt, witness claimed_owner: Addres
     true
 }
 
-lock withdrawal_owner(protected request: WithdrawalRequest, witness claimed_owner: Address) {
+pub lock withdrawal_owner(protected request: WithdrawalRequest, witness claimed_owner: Address) {
     ckb::require_current_script_args_empty();
     require ckb::current_role() == CURRENT_ROLE_LOCK;
     require request.owner == claimed_owner;

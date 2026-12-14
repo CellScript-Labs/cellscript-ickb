@@ -1,5 +1,11 @@
 # Project feedback register
 
+## Current default, compiler 43aa64ee
+
+* High impact, resolved on the native Logic paths. Dropping a deposit header in a conversion or withdrawal previously surfaced the raw reader error. The optional DAO rate reader and explicit error now preserve upstream exit 2. Overflow guards preserve −1. Run `./scripts/logic-upstream.sh` to reproduce all 67 Logic tests and the one remaining release hash assertion.
+* Medium impact, still measurable. On the [149 Logic pairs](docs/DEFAULT_040.md) the new program spends fewer group cycles but reaches 7,600 stack bytes against 2,784 in Rust. The diagnostic build with inlining disabled peaks at 6,560. Keep the same group and entry profile when measuring future frame changes.
+* High impact, unresolved in the separate historical matrix. Run `./scripts/check.sh` to compare numeric outcomes in [187 rows](docs/differential.json). The 144 differing rejection codes preclude an exact failure ABI claim. The native programs have a separate numeric exit gate.
+
 ## Authoring v16 · Migration evidence
 
 All 3 selected entries retained their ELF and EffectFacts digests. Rebuild the package interface, typed evidence and scheduling sidecars together. See the [pinned comparison and reproduction](research/authoring-v16/README.md). The scheduler now requires instance binding. Preserve the historical compiler pin when replaying earlier evidence.

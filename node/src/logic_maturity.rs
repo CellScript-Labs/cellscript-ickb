@@ -39,8 +39,7 @@ pub(super) fn build_redemption(
     ensure!(epoch.number() == ready.epoch().number() && ready.epoch() > epoch);
     let target = EpochNumberWithFraction::new(epoch.number() + 180, epoch.index(), epoch.length());
     let request = &withdrawal["tx"]["outputs"][0];
-    let output_cell: packed::CellOutput =
-        serde_json::from_value::<ckb_jsonrpc_types::CellOutput>(request.clone())?.into();
+    let output_cell: packed::CellOutput = serde_json::from_value::<ckb_jsonrpc_types::CellOutput>(request.clone())?.into();
     let occupied = output_cell.occupied_capacity(Capacity::bytes(8)?)?.as_u64();
     let capacity: u64 = output_cell.capacity().unpack();
     ensure!(occupied == 102 * SHANNONS && capacity == DEPOSIT);
@@ -91,13 +90,7 @@ fn mine(net: &CkbDevnet, target: EpochNumberWithFraction) -> Result<(Value, Valu
     Ok((previous, tip, checkpoints))
 }
 
-pub(super) fn redeem(
-    net: &CkbDevnet,
-    contracts: &Contracts,
-    deposit: &Value,
-    withdrawal: &Value,
-    key: &SecretKey,
-) -> Result<Value> {
+pub(super) fn redeem(net: &CkbDevnet, contracts: &Contracts, deposit: &Value, withdrawal: &Value, key: &SecretKey) -> Result<Value> {
     let (mut tx, target) = build_redemption(contracts, deposit, withdrawal)?;
     // The request and deposit have different occupied capacities. Resolve
     // both outpoints so the node accounts for the actual request Lock.
@@ -109,11 +102,7 @@ pub(super) fn redeem(
     let unsigned = net.dry_run_rejects(&tx, "unsigned redemption", Some("Inputs[0].Lock"), Some(SECP), None)?;
     sign_group(&mut tx, 0, key, witness)?;
     let dry = net.dry_run(&tx)?;
-    let reason = net
-        .rpc("test_tx_pool_accept", vec![tx.clone()])
-        .err()
-        .context("premature DAO withdrawal admitted")?
-        .to_string();
+    let reason = net.rpc("test_tx_pool_accept", vec![tx.clone()]).err().context("premature DAO withdrawal admitted")?.to_string();
     ensure!(reason.contains("Immature(Inputs[0])"), "unexpected rejection {reason}");
     let (previous, tip, checkpoints) = mine(net, target)?;
     let accepted = net.rpc("test_tx_pool_accept", vec![tx.clone()])?;

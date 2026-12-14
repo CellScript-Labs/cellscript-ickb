@@ -104,11 +104,7 @@ fn execute(elf: &[u8], t: Trade) -> Value {
 fn matched_order_lock() {
     let build = cellscript::compile_path_with_executable_surface_policy(
         "src/match_order.cell",
-        cellscript::CompileOptions {
-            target: Some("riscv64-elf".into()),
-            target_profile: Some("ckb".into()),
-            ..Default::default()
-        },
+        cellscript::CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() },
         Some(cellscript::CompileEntryScope::Lock("unlock".into())),
         cellscript::ExecutableSurfacePolicy::DenyFailClosed,
     )
@@ -119,8 +115,9 @@ fn matched_order_lock() {
     let effects: Value = serde_json::from_str(include_str!("../docs/match-effects.json")).unwrap();
     assert_eq!(lock["effects"], effects);
     let claims = lock["proof_plan"].as_array().unwrap();
-    assert_eq!(claims.len(), 21);
-    assert!(claims.iter().all(|record| record["status"] == "ckb-runtime"));
+    assert_eq!(claims.len(), 55);
+    assert_eq!(claims.iter().filter(|record| record["status"] == "ckb-runtime").count(), 35);
+    assert_eq!(claims.iter().filter(|record| record["status"] == "checked").count(), 20);
     let strict = cellscript::proof_plan::soundness::check_metadata(&build.metadata, true);
     assert_eq!(strict.issue_count, 0);
     let candidate = cellscript::strip_vm_abi_trailer(&build.artifact_bytes);
@@ -173,6 +170,7 @@ fn matched_order_lock() {
         assert_eq!(a["group"]["exit"], t.exit, "{}", t.name);
         eprintln!("{} translated", t.name);
         let b = execute(candidate, t);
+        assert_eq!(b["group"]["exit"], t.exit, "{}", t.name);
         assert_eq!(a["in"], b["in"]);
         assert_eq!(a["out"], b["out"]);
         assert_eq!(a["group"]["tx_bytes"], b["group"]["tx_bytes"]);

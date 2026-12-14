@@ -1,5 +1,7 @@
 # Original iCKB Logic tests
 
+> This report describes the [earlier study](https://github.com/CellScript-Labs/cellscript-ickb/blob/002ac737fd2a6e98e5d38fb70c6b59ac122a12a5/docs/LOGIC_LEGACY.md). Use the [current measurements and test boundaries](DEFAULT_040.md) with the JSON files and programs in this checkout.
+
 The [original tests](https://github.com/ickb/contracts/blob/f7bbf7fe691d449a68a4b973d3102b7af28b2c9b/scripts/tests/src/tests.rs) run unchanged on all three Logic binaries. This is an additional host test suite at the original pin. The [current test inventory](LOGIC.md) uses a newer test harness against the same reference binary.
 
 Start with the evidence directory printed by `./scripts/logic-upstream.sh`. Replace the example directory name below with that path. The [legacy runner](../scripts/logic-legacy.sh) extracts the old scripts directory using Git and tar into a new location under `target/`. It confirms the reference ELF is byte-identical to the original release, verifies all three Logic digests, builds the two original tests under Rust 1.74.0 with the original lockfile and runs them serially against each previously staged binary. The original dependencies include ckb-testtool 0.11.0 and ckb-vm 0.24.8.

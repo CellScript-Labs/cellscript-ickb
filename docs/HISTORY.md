@@ -1,5 +1,7 @@
 # Public replay of the historical iCKB group costs
 
+> This report describes the [earlier study](https://github.com/CellScript-Labs/cellscript-ickb/blob/002ac737fd2a6e98e5d38fb70c6b59ac122a12a5/docs/HISTORY.md). Use the [current measurements and test boundaries](DEFAULT_040.md) with the JSON files and programs in this checkout.
+
 The historical [study](ICKB_MIGRATION.md) used a local review compiler. The same 37 successful scenarios now run from this repository at the public compiler pin [1f465296](https://github.com/CellScript-Labs/CellScript/commit/1f465296582894c0269e890a6fd05c8f9fc1e1b8). Their 38 selected groups reproduce every recorded review ELF SHA-256, ELF size, cycle total, stack displacement and touched page count. The dual-role Owned-Owner scenario accounts for the extra group.
 
 ## Run from a clean checkout

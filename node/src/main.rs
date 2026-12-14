@@ -95,7 +95,8 @@ fn run(net: &mut CkbDevnet, genesis: &Value, network: &Value, translated: bool, 
     let base = &genesis["transactions"][0];
     let always = always_success_dep(base["hash"].as_str().context("genesis cellbase")?);
     let secp = ckb_hash_hex(&decode_hex(base["outputs_data"][1].as_str().context("secp code")?)?);
-    let secp_dep = json!({"out_point":out_point(genesis["transactions"][1]["hash"].as_str().context("dep groups")?,0),"dep_type":"dep_group"});
+    let secp_dep =
+        json!({"out_point":out_point(genesis["transactions"][1]["hash"].as_str().context("dep groups")?,0),"dep_type":"dep_group"});
     let (issuer_key, issuer) = user(&json!(&secp))?;
     let (bidder_key, bidder) = user(&json!(&secp))?;
     let code = programs(Path::new("."), translated)?;
@@ -120,12 +121,11 @@ fn run(net: &mut CkbDevnet, genesis: &Value, network: &Value, translated: bool, 
     let missing_issuer = net.dry_run_rejects(&unsigned, "unsigned issuer", Some("Inputs[0].Lock"), Some(&secp), Some(-2))?;
     let posted = commit(net, &post, "two parties post signed orders")?;
     let fill = trade.settlement(&posted, FILL, FILL, FILL)?;
-    let admission =
-        if translated { admit(Path::new("target/settlement"), network, &posted, &fill, Some(dir))? } else { Value::Null };
+    let admission = if translated { admit(Path::new("target/settlement"), network, &posted, &fill, Some(dir))? } else { Value::Null };
     let mut rejected = vec![missing_issuer, missing_bidder];
     for (name, price, remaining, paid, source, program, exit) in [
-        ("one shannon short", FILL - 1, FILL, FILL, "Inputs[0].Lock", 0, if translated { 49 } else { 18 }),
-        ("one token unit short", FILL, FILL + 1, FILL - 1, "Inputs[1].Lock", 1, if translated { 5 } else { 12 }),
+        ("one shannon short", FILL - 1, FILL, FILL, "Inputs[0].Lock", 0, 18),
+        ("one token unit short", FILL, FILL + 1, FILL - 1, "Inputs[1].Lock", 1, 12),
         ("extra token unit", FILL, FILL, FILL + 1, "Inputs[0].Type", 2, -52),
     ] {
         let invalid = trade.settlement(&posted, price, remaining, paid)?;

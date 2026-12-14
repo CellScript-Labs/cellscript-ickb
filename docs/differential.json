@@ -1,0 +1,1503 @@
+{
+  "compiler": "43aa64eeb9edc2f0a9a4cc054c4c3f683c273934",
+  "equivalence_status": "NOT_PROVEN",
+  "production_equivalence_claim": false,
+  "scenarios": {
+    "differential: non-empty script args original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 5,
+      "translated_exit": 38,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "aa4a0bb05c86c43d94302d35eef21b987a6c55ec1ffd26ca3130ae797be109e5"
+    },
+    "differential: deposit phase 1 original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 95931,
+      "translated_cycles": 18765,
+      "execution_sha256": "9afdf681ed7b47db61ea34b7bb44e777624d29e77c2cbd4c4562498860d9aae1"
+    },
+    "differential: deposit too small original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 7,
+      "translated_exit": 6,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "22955c706e53ff45f2a33a763a39530d5c65766a3d3ec3efa8389cb3d92887ba"
+    },
+    "differential: deposit too big original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 8,
+      "translated_exit": 7,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "5541be05bbe364164782710f9937af6969f165dd81e23c0b66a34aee4985af95"
+    },
+    "differential: receipt without deposit original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 10,
+      "translated_exit": 10,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "1b4f7c11d1c2c20ed00ec65ba2ccb41928d57e10d10e698e8fe4d46d71149477"
+    },
+    "differential: duplicate receipt output original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 10,
+      "translated_exit": 10,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "f75ddd542646c1a26474bf20096eeecf467e5d3f5fb91beb13a674a803e62cb4"
+    },
+    "differential: receipt group exact mint original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 95706,
+      "translated_cycles": 24818,
+      "execution_sha256": "7071209d4b06330eb2984df9bb6d48167641bdee16cb6c9199c2407da48d6e4d"
+    },
+    "differential: receipt group over-mint original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 11,
+      "translated_exit": 36,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "45eb786a8d5465a75a1a4425d9b141f5dbd86853e3b5675d6dc7a28947dd6b62"
+    },
+    "differential: receipt group missing header original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 2,
+      "translated_exit": 46,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "bb5fa5b31e81dee0300b395ad81854847a41d3faf16927872a7529ba6a6ee807"
+    },
+    "differential: receipt group wrong accumulated rate original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 11,
+      "translated_exit": 31,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "aea6eb80ef2f3c81008a220258975ebffaf11b8810dab84b331b57d81eb928b8"
+    },
+    "differential: receipt group wrong xUDT args original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 11,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "382909bc276c90a993aa76758eb7c028f74445a9dc8f26ee574d7121478eddf3"
+    },
+    "differential: receipt group malformed receipt data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 4,
+      "translated_exit": 37,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "14958342fe302af7158a45bd33ed7be953d046d4fed07df86e65e0650ae6d0fb"
+    },
+    "differential: receipt group second malformed receipt data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 4,
+      "translated_exit": 38,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "37ab64e4483f999ee0680a0aebf0b9e4ab7db93c971c9fc2f5c0da626079aecb"
+    },
+    "differential: receipt group missing second input original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 11,
+      "translated_exit": 46,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "7f5f549f3ad9e70fe0f8fa63f80120dfbc86a5c04ac502dccd71cf629e07d3a6"
+    },
+    "differential: receipt group under-mint original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 11,
+      "translated_exit": 36,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "289cbb0b4ddfd04c4ac39c156111bdfc06959a3c0127d54ba82a8cae742a29e3"
+    },
+    "differential: mint from receipt original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 89854,
+      "translated_cycles": 22188,
+      "execution_sha256": "beab8cfb9df3623bd538c6d0473081f3c69d312a4869fab212f6c2c237d53c61"
+    },
+    "differential: mint from malformed receipt data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 4,
+      "translated_exit": 37,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "122dfcffa999088ebf902fe40b148b226d9567ecb73e8378f88a9c95e078ee5d"
+    },
+    "differential: amount inflation original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 11,
+      "translated_exit": 32,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "292f92ed4cd3730f62784cce9cc0631ffb5dba8bdab4c5c387056ac02a3340c6"
+    },
+    "differential: amount deflation original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 11,
+      "translated_exit": 32,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "1f212d9cfb0646677446b0268c8c7337e2efa51364b4e3705c511aba9b90dfa8"
+    },
+    "differential: wrong xUDT args original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 11,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "3c6e82a99d7848709fd4aa2ba58c602535c533bbaa320b2c645ea31676444ca6"
+    },
+    "differential: wrong accumulated rate original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 11,
+      "translated_exit": 31,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "725f0972b7fd11916548edd6817df5a8a9d31d547d05a811366be1d7baead1ac"
+    },
+    "differential: missing header dep original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 2,
+      "translated_exit": 46,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "bbff9e50c3f4f0d1e738a396eff0b56c14ff5adf7332428ed526ed62e7d2008d"
+    },
+    "differential: DAO mature withdrawal original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 13175,
+      "translated_cycles": 5130,
+      "execution_sha256": "5bd79e59c8f9f3dbb5d2f3884e83c8f801a6301ec061288ea9f712d3e8c67eaa"
+    },
+    "differential: DAO max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 13175,
+      "translated_cycles": 10159,
+      "execution_sha256": "b724ac6fbab69008d5afb9316a02d5f9e4b259690a58cb0cae62b10a67f0f731"
+    },
+    "differential: DAO deposit-rate adjusted max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 13175,
+      "translated_cycles": 10159,
+      "execution_sha256": "49f59d75dc22a130b8d36ff990308e1aa6860ad7413b489eb27cc34d9c3b35c6"
+    },
+    "differential: DAO withdraw-rate adjusted max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 13175,
+      "translated_cycles": 10159,
+      "execution_sha256": "b82222ccebbc87358404a1b7cc666d31d9ad0c12b2e05a7b9fe6df3a8792c2df"
+    },
+    "differential: DAO deposit-rate adjusted over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "8f9c8bbb2757349bf2af9ab432cc9fbc38c3d4420b0230e538f23231bf7b2eea"
+    },
+    "differential: DAO withdraw-rate adjusted over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "7dfb0ef39e81f23dfd83cb5fabde802228db0b6423f23987560a77f57fb05911"
+    },
+    "differential: DAO immature withdrawal original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -17,
+      "translated_exit": 36,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "a1001e6141c09562d352584e6eec61fdc339e22163f6b438701a12ce362f7bbc"
+    },
+    "differential: DAO wrong deposit accumulated rate original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "fd1caa9c8a571d5d2eceabaeccfc7840983d5d3596fa84105b2c2919f5a312f1"
+    },
+    "differential: DAO wrong withdraw accumulated rate original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "68fd7c8077340952f222ac3e953fccdeb509b3f0cce924201c153ecf5bbce288"
+    },
+    "differential: DAO over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "545addaffc5ee51c4a1189677c1f5b33a57ba56ebb0f9508313faca142280ca3"
+    },
+    "differential: DAO missing withdraw header original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 2,
+      "translated_exit": 46,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "cb1acb6b84e7c1d7c26ae0c71f5baf1faba5850a9bfbdae9a9fefe3a43ce3682"
+    },
+    "differential: DAO missing deposit header original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 1,
+      "translated_exit": 46,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "db76e2ddf9688433b181df46acaf0985f37816e1e0c8475a46d585e6299f870d"
+    },
+    "differential: DAO deposit header index out of bounds original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 1,
+      "translated_exit": 46,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "1360c1bf3d052fb9ae17e74d3c66796b6ee253707658ac6a61ae041fd91aa9bd"
+    },
+    "differential: DAO withdrawal deposit-data input original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 2,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "a33c126d30c0b9c14c43fad00a30007a01cc384ebbeff534e753f45dda8c6af2"
+    },
+    "differential: DAO withdrawal malformed input data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -4,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "89e9d4919fbe9b8ca3e11c9ecf43f5e83ef9cbfe290e692b44d6cf32b204b933"
+    },
+    "differential: DAO missing witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 67,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "3619817ff77f5320fd4d27f4090554ad5b95a81b44099680104f50f02496c1e4"
+    },
+    "differential: DAO empty witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 2,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "9e4aef696d4c676f09bb1b1da9a973b8e08789c93a12d350a9a5d497c18c9c93"
+    },
+    "differential: DAO short witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 43,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "d74ec26c322f10d60968ed81ca112031a7c2ce180d834e60d192bc3cb8354ad8"
+    },
+    "differential: DAO long witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 43,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "5c5298d0edfd1769baea0e246bb90be0132d6a6aa72ffb3442766fe62a8707a8"
+    },
+    "differential: DAO wrong deposit header index original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -14,
+      "translated_exit": 41,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "76fd636d54a8c7d08fd6e767a033b44c6a99d5270bdd04634bd3b65274eb2b60"
+    },
+    "differential: DAO wrong withdraw committed header original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -14,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "b513e41800a6c9cbdaf5ba911bd1c85c5012e93f2fc95b56f51d432ff0a769d8"
+    },
+    "differential: valid limit order original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 59117,
+      "translated_cycles": 29201,
+      "execution_sha256": "48a3f6d7081947c00f4af74b584dddfad8222ca22847250fa6b37ef69ef17e65"
+    },
+    "differential: limit order min-match boundary original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 59121,
+      "translated_cycles": 29201,
+      "execution_sha256": "83fb67f0c337db6d9b80e4e20a08638071796bd23704e79dbe827b56b5ff27c0"
+    },
+    "differential: limit order underpayment original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 18,
+      "translated_exit": 41,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "83745b31503a5bb87e86ae383e45cd6814b6817f6f95f575a74877ee7b19cd05"
+    },
+    "differential: limit order wrong asset original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 16,
+      "translated_exit": 38,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "2446e3402778a4d3b5763108c3de9b2cf26d5d2596cf69444539e8d533c49dfd"
+    },
+    "differential: limit order insufficient match original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 20,
+      "translated_exit": 43,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "32c7937376e8d20596612a44cdbecf23d7483b9c8474da436ec55ec9393f355b"
+    },
+    "differential: limit order no CKB paid original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 17,
+      "translated_exit": 44,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "5e014fc3045b8a6098169797ef4c21ee61fbfe480a6a1722b192feb76f0731ca"
+    },
+    "differential: limit order UDT decreased original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 17,
+      "translated_exit": 45,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "57ffd9b3b6d5bb0f62a30dbe20eb8e5cb255d26f87ad454371e4dab7e77af58d"
+    },
+    "differential: valid limit order UDT-to-CKB original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 62234,
+      "translated_cycles": 30396,
+      "execution_sha256": "82b037887cd2b56b8dd8b2653df5d5ceb02eb91aefdb1e5984de571ea0f16661"
+    },
+    "differential: limit order UDT-to-CKB min-match boundary original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 63143,
+      "translated_cycles": 30405,
+      "execution_sha256": "97e629a6df014793672e32ef757bea6c6eb925c4e7c62ee36d9455cd4ff086c9"
+    },
+    "differential: limit order UDT-to-CKB no UDT paid original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 17,
+      "translated_exit": 54,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "fd15c4b26f9f921cae62e80a099239a8f018d0f41390f240b321c14d868cee2c"
+    },
+    "differential: limit order UDT-to-CKB wrong asset original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 16,
+      "translated_exit": 38,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "942e9516c9b5c9ff7de3ae8a954e520abfb22ae6804f455b3eda34cbab745b4a"
+    },
+    "differential: limit order UDT-to-CKB insufficient match original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 20,
+      "translated_exit": 53,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "cd37ed5dd1ef095d9c627ba06bf413d97c4d170ec0cc8ce3ec3529fa469da3f9"
+    },
+    "differential: limit order UDT-to-CKB underpayment original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 18,
+      "translated_exit": 51,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "6d64287c9fe374174575bd3ed812160cc814afefceff9b10283d39d46b38639d"
+    },
+    "differential: valid owned-owner original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 81206,
+      "translated_cycles": 30216,
+      "execution_sha256": "a5d577244c007a17a76cc183fa0ba9a69c36a88967154f3e41c8d677ebd14c29"
+    },
+    "differential: valid owned-owner output pairing original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 45107,
+      "translated_cycles": 15922,
+      "execution_sha256": "cd8c4bf0a38139762e35d42d617ab76ecbc118c9ed8b99be13fbb82e718c2437"
+    },
+    "differential: owned-owner output relative mismatch original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 8,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "6d7201a978c8a5b24fdd4219d16db5d3aded75936de705f4e29eaa6e15c35b84"
+    },
+    "differential: owned-owner output duplicate owner original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 8,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "4005eb493f6bb56238647809656e2f15ce640f1c4e6273c1cb195e69a11fd215"
+    },
+    "differential: owned-owner output missing owner original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 8,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "f045306b188dad60245c77eafa120476f51f335f8762548342ac974b660a1fa3"
+    },
+    "differential: owned-owner output missing owned original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 8,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "c01ce9219e724ffb1719fa70e7ae32765f7eafc2bd4933d7592f1da3e0c0e9e6"
+    },
+    "differential: owned-owner output script misuse original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 7,
+      "translated_exit": 7,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "37e0e97ff3ca2d0ddcc8aae615aad06cae525f38a78b032886b59e8e9e2dc31d"
+    },
+    "differential: owned-owner output non-withdrawal request original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 6,
+      "translated_exit": 6,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "20a1d114ba9fd6375c2d5e815f873a056e05f50ed2b1bcbc18fcc9a263a640db"
+    },
+    "differential: owned-owner output owner data length mismatch original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 4,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "f898b4dd6d3907aa0ab51453c37327779725c602f5cd3e6ab3a1bcc6149d720c"
+    },
+    "differential: owned-owner output related type hash mismatch original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 6,
+      "translated_exit": 38,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "299b7f9f8c02e2ac31e62da19888b0566d8db4212d2f8e1fa25c42625aca2761"
+    },
+    "differential: owned-owner output related data rule mismatch original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 6,
+      "translated_exit": 47,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "5420441e2fed3da08c3cfa05820d77571bca215ce4521092af08a006fa5b713f"
+    },
+    "differential: owned-owner related type hash mismatch original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 6,
+      "translated_exit": 38,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "33747680b6d9049edb22a6c10a9673afafba99f4056540a18f5554b6e438a835"
+    },
+    "differential: owned-owner related data rule mismatch original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 6,
+      "translated_exit": 47,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "3a88cb2769a99727fdc195f07b0f95a3855405873a5affc860784167d3afddeb"
+    },
+    "differential: owned-owner owner data length mismatch original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 4,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "126698c83b337bde76f9df858931d8cd3d5b5c786e99c1cb590c05852214a227"
+    },
+    "differential: owned-owner relative mismatch original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 8,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "0ba0e3bf492bedc43f6dfb73affcb5450054807db0b77bd465733786f0dc06f7"
+    },
+    "differential: owned-owner script misuse original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 7,
+      "translated_exit": 7,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "43fff5b10953495bb479ac40f27f01d04e7f89f1c144610ce07541fdc9664eb5"
+    },
+    "differential: owned-owner non-withdrawal request original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 6,
+      "translated_exit": 6,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "3ebe98f7acb41c40ba75beb935bfe4b07cdb1b77fb8d3aca72fad4166f07e448"
+    },
+    "differential: owned-owner missing owner original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 8,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "2538ec9667deffbba6f70e4041c04c1470edac7fc4f6eda995f14d52896d4272"
+    },
+    "differential: owned-owner missing owned original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 8,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "8ba2ea9f339099f6c2a4d040437102778fed540e1f9b044e3f5a0d7af3b07768"
+    },
+    "differential: owned-owner duplicate owner original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 8,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "822472cb1b33102a238f7437caf594b3346261bfe40ae07d846e2db7e8096096"
+    },
+    "differential: mint from quantity-two receipt original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 89854,
+      "translated_cycles": 22188,
+      "execution_sha256": "43c6007390a3d242b15cf479933feda1c74abb79a1c7111f7b014120e241bfdc"
+    },
+    "differential: receipt group mixed quantities original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 95706,
+      "translated_cycles": 24818,
+      "execution_sha256": "9bd38d66cd987cb0a3ab02ba4a413a8a7c114b1b06c10606b17d8e752665dbe9"
+    },
+    "differential: DAO two-input max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 18398,
+      "translated_cycles": 14926,
+      "execution_sha256": "5ddd8c525ad08f6aa969d6d420147f01aacb68b281331923a999fc3549479993"
+    },
+    "differential: DAO two-input over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "92b3b6475f33777e6320f1bfc96174ef09ac910dc99a91f29955212602ec12c0"
+    },
+    "differential: DAO two-input mixed deposit-rate max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 18398,
+      "translated_cycles": 15547,
+      "execution_sha256": "903c7d7c2aa0c1755d399f085c9a13cd714c6c9e30909233ac68543c47f8d4e8"
+    },
+    "differential: DAO two-input mixed deposit-rate over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "61c45756917df155f472bc89ea693bad7af8b4488788809d7730d5f5b35a4540"
+    },
+    "differential: DAO two-input mixed withdraw-rate max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 18398,
+      "translated_cycles": 14926,
+      "execution_sha256": "35c9bf7655c93d50db9c9b7fab364a6b44a14b5f5c6a9d1bbabdac66de606202"
+    },
+    "differential: DAO two-input mixed withdraw-rate over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "7a8752d2fbaf36985a85a55b559a83857caa7c023a64d4cee6dd6f7b3427430f"
+    },
+    "differential: DAO two-input second empty witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 44,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "9597faa845465eb04d386187cf611e6a6111d73b6b695155a2ca0fc44213ffd9"
+    },
+    "differential: DAO two-input second long witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 44,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "82803404215000cb6dbede85173688a15a88dc27603d7c72848779da1a6276d1"
+    },
+    "differential: DAO two-input second missing witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 44,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "68154fe45a0195036eacaba410a4c15cdf2b55f9dad6790eed2c2d762f9c4911"
+    },
+    "differential: DAO two-input second short witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 44,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "6c33f0b28a9651ca167c589d249beb502307b49adc474c632d6b2b59a8d656a5"
+    },
+    "differential: DAO two-input second out-of-bounds witness index original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 1,
+      "translated_exit": 46,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "e65825050a946341f8b36b9a274380c2b69077f2f518fdfa3b2e99491428cfef"
+    },
+    "differential: DAO two-input second withdraw-header witness index original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -14,
+      "translated_exit": 46,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "89ddad35c2965895e896af3bd712a94f17bcf8517129115c8aefffce6b4dcf4c"
+    },
+    "differential: DAO three-input max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 23621,
+      "translated_cycles": 19689,
+      "execution_sha256": "1331dc7002e318ca5a92a73422420e2347dede3eacc15480abcf1a359af4e455"
+    },
+    "differential: DAO three-input over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "a02d2a4c5a1ca991eaec8f2a72fe03819a62aee3fb7c1a41a9ef69cca5edba11"
+    },
+    "differential: DAO three-input mixed deposit-rate max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 23621,
+      "translated_cycles": 20308,
+      "execution_sha256": "bc734f13aa8b94588ffad18246772f6ca73a2e23ef61528aa86207c4444db8e2"
+    },
+    "differential: DAO three-input mixed deposit-rate over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "07b8244a3a1ca6f4a41659e5bd132baa2a2135eb77bfe13b9c3ba6aff163adc2"
+    },
+    "differential: DAO three-input mixed withdraw-rate max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 23621,
+      "translated_cycles": 19689,
+      "execution_sha256": "52bf7eb1b2dae9d57a066248fbd21954132494fa65ef89f1afe42489c0d56e21"
+    },
+    "differential: DAO three-input mixed withdraw-rate over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "6c6873ed1124edcecef80389c7aed495c2412e34fa6b2e8abbfae85cef6cce50"
+    },
+    "differential: DAO three-input mixed deposit+withdraw-rate max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 23621,
+      "translated_cycles": 20308,
+      "execution_sha256": "f8ac73ec67f8646c04ea789bfbd0881b909cf5538a82e73e11c24700ef05ee3c"
+    },
+    "differential: DAO three-input mixed deposit+withdraw-rate over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "b48cb05304ff89d93c4c0a5819e7558e0c10e4acd3e716fbf8890b713c89c8ed"
+    },
+    "differential: DAO three-input third empty witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 45,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "c5b7a7392768d42beb99e6d4c58191bfdc2de2a4f09809382fe0920f87b15258"
+    },
+    "differential: DAO three-input third long witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 45,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "f59dd46ef0672d4a81c69b84dd5279d0140404287de44623cdbc1702d22ca0db"
+    },
+    "differential: DAO three-input third missing witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 45,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "e0a4a0d0e15e2c5c2635a2ecb598f306e82a1d6a3b5dfe7a57e48728c6d9ee34"
+    },
+    "differential: DAO three-input third out-of-bounds witness index original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 1,
+      "translated_exit": 46,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "787b5072d401b6acf3506f6013655ed0bedf6de07c0d66cfa9d3ef3345224c6f"
+    },
+    "differential: DAO three-input third short witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 45,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "34dbd6d32979101a243790f53cdd55e85905cd9154a075641252d03ff0a34e84"
+    },
+    "differential: DAO three-input third withdraw-header witness index original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -14,
+      "translated_exit": 46,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "bc9d593568b2ae225d869e4c82bb3c5941e2bf0e1f734b66e1b11f2e13e73575"
+    },
+    "differential: DAO three-input third deposit-data input original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 1,
+      "translated_exit": 36,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "2648cdd769f622dd228b8af9e67f29110bea4c13dc104fb690de488479fff065"
+    },
+    "differential: DAO two-input second deposit-data input original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 1,
+      "translated_exit": 35,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "2cfe4b9cd2997ca984a4161d511d3858ee48d92b7bb5c1545c0d6a7d76d747a9"
+    },
+    "differential: DAO three-input third malformed input data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -4,
+      "translated_exit": 36,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "fd71c060c0f6f91cb464b8f542a55e1429f6859112bb2606aca850b129122c39"
+    },
+    "differential: DAO two-input second malformed input data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -4,
+      "translated_exit": 35,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "990c69a65294281929eb9923102ced9419d26f4f03a55fdd32ebe42d9061d69f"
+    },
+    "differential: limit order UDT-to-CKB wrong master index original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 21,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "695b725cfab52f9e5fa151954888bfd79549d85b747e2660abe39e5e19a53bf9"
+    },
+    "differential: limit order UDT-to-CKB wrong master tx hash original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 21,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "75e0df417e3a7fa599e34f2d1aa8c701993d9843b8e93a502230434e2b581614"
+    },
+    "differential: limit order wrong master index original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 21,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "af1618b7f8e55c0c124d601b12a636ab98fc997ea6fd71670e7741b854346e8a"
+    },
+    "differential: limit order wrong master tx hash original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 21,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "cde98a7021896b9c686dcd8c07a37afd4be32f38afa20bdb941a537cfb8c2cc1"
+    },
+    "differential: limit order output mint action original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 21,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "b2227e1415188f0e3b44c40e7da3650b5d0347fa267894fb5f9b4834266856a9"
+    },
+    "differential: limit order output short master OutPoint original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 4,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "0918b614f46bb8b0ae1666e9cda99ebde7fa522d5916cea02c16b9b556b00226"
+    },
+    "differential: limit order UDT-to-CKB output mint action original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 21,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "035abd5cf6288784e1be577b6c2616deab9c7806728aa6440e39528df8cff486"
+    },
+    "differential: limit order UDT-to-CKB output short master OutPoint original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 4,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "c91d934ebc06d4d1d9216294081b13f908a8f0597d70a3d74152fd22dfba3756"
+    },
+    "differential: limit order input invalid action original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 7,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "76c13b5f606e57afc42b38274865c88bb2992b36b97c67a4dee6aac8ca74fb3e"
+    },
+    "differential: limit order input short action original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 4,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "b668ce18e5b794755b4c9cab560fffefaebb4c89f582812ca6a5a1d9ac36c0e2"
+    },
+    "differential: limit order UDT-to-CKB input invalid action original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 7,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "7376c43da9b93a74de6fac7e6347bab756468256ceea102575e5600be7d526f0"
+    },
+    "differential: limit order UDT-to-CKB input short action original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 4,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "c439e74bef86cbede7ba785c015467143e01d1dae4df73296161aa3f57f0f573"
+    },
+    "differential: limit order input absolute match original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 57553,
+      "translated_cycles": 28616,
+      "execution_sha256": "3aa170185b9cf5d405ca323455acc19e7be9097494ab9be67f1b0b597eeb775d"
+    },
+    "differential: limit order UDT-to-CKB input absolute match original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 60670,
+      "translated_cycles": 29811,
+      "execution_sha256": "e1a4a302e5147692c3062548da2636723cfb5f05b8778148061a7fb798355d39"
+    },
+    "differential: limit order input wrong master index original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 21,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "54a0c8d683f92ef68c91c6380d1b3ddd24e850847146ab933495cc4416b2624e"
+    },
+    "differential: limit order input wrong master tx hash original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 21,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "e916bafcdf99b7afdf178cb55c0d15f1c8228c3c4204198fa6cff98a9f1345ee"
+    },
+    "differential: limit order UDT-to-CKB input wrong master index original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 21,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "60f2c487c1880e329dd478683acb83a92f3cb98184eb11c8151c80d392b9b0a6"
+    },
+    "differential: limit order UDT-to-CKB input wrong master tx hash original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 21,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "a8eb0299cd058e362d2ff280d75c2936435c49707b5c10efefb85d3e5a10fa13"
+    },
+    "differential: limit order duplicate matching output original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 14,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "6575c45f6cdc1689b61690dbb6f11a553e2d7e16aadc5557e96cb115bafa901b"
+    },
+    "differential: limit order missing matching output original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 21,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "8b35ae2c04abbaad291f7cfda3966b56749ecc891eb376a766a6dc3c68ce0779"
+    },
+    "differential: limit order UDT-to-CKB missing matching output original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 21,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "3e6959647f1da810e25a88d1f3ebbb589cc539ad32c35d138bc725167462bfcd"
+    },
+    "differential: limit order UDT-to-CKB duplicate matching output original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 14,
+      "translated_exit": 40,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "60727e3aaecee777390c149d2f30752d4341cc776f2d0ce5a5f09f7fd7f1f8c4"
+    },
+    "differential: DAO three-input second empty witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 44,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "f29c0eca26ec2c7d7f3ed9f9eb64973f38f081b7b1ba1b34770ef22529e085e8"
+    },
+    "differential: DAO three-input second long witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 44,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "666f644a38baa0f4e61b89dcdd1839ef74b69317dd0ee6aa936afb55a074fd3c"
+    },
+    "differential: DAO three-input second missing witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 44,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "3f82282bb65c88cacf644ec30fbbce56fdadc926c1c5abf4f873e9b5961381c8"
+    },
+    "differential: DAO three-input second out-of-bounds witness index original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 1,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "ec5ff75b072fc0b6f7feef01582c57c321e1afb38f893aa4fd3b237ed84b3601"
+    },
+    "differential: DAO three-input second short witness input_type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -11,
+      "translated_exit": 44,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "351d5a86e1d424f9e6f51e2528306be58ba30bf3dbc6f0b3088e8240431fa9d0"
+    },
+    "differential: DAO three-input second withdraw-header witness index original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -14,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "b2926e89bf1402b24b8dd05b08712d377af33828258e7b6fe60b8fe3e581a2a8"
+    },
+    "differential: limit order missing input type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 13,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "be7083b59fd5e18fed32cef2a315da167582bd8da84b5e544fb398d17051508d"
+    },
+    "differential: limit order missing output type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 13,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "140bc63c05f4c27b8a17ff1e4349d243fc40d42642aebbbb818dd60d8d40c7eb"
+    },
+    "differential: limit order UDT-to-CKB missing input type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 13,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "c5205a639b58e4404bb47b3b72db1bb08a6133c56ce368772a53e0750d9bf524"
+    },
+    "differential: limit order UDT-to-CKB missing output type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 13,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "7d4def9d99130495d52c8681c25b77cd1556798723efaf5c9cbc020091d1f3b9"
+    },
+    "differential: deposit receipt amount mismatch original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 10,
+      "translated_exit": 13,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "528b22b51dcb43f60a02a4d2e4e93decfa2adeb444246ed07c858361210659f6"
+    },
+    "differential: deposit receipt quantity mismatch original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 10,
+      "translated_exit": 12,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "b577062427046adf8e2701ec725240e71a0cb6bb18e70238386144bad10a32ac"
+    },
+    "differential: deposit missing DAO type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 6,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "43546afd20c935e6f67b45f86af2b9d0c7bb50bc19503bfbe03a24900471eeb8"
+    },
+    "differential: deposit wrong DAO type original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 6,
+      "translated_exit": 41,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "1ac610d02fcaa5fbc2b643609c9fb71f5253b6cd58dc5662bb51dc2871bbcd0e"
+    },
+    "differential: deposit wrong iCKB lock original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 10,
+      "translated_exit": 47,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "2a496a55fe68adfffa50f94eea68a9596ea4ebd5dafddc9e6b51a59d240594e6"
+    },
+    "differential: deposit nonzero DAO data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 6,
+      "translated_exit": 11,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "7b905593e335272eaa0f88c7723853f6444a0fac629b9b25e4b70bcb9b772404"
+    },
+    "differential: deposit short DAO data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 6,
+      "translated_exit": 11,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "47dd55e24b815bc96371e4dadf1d5ada9f4c2bef6ba5d221ead386bd07b7cff9"
+    },
+    "differential: deposit receipt short data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 4,
+      "translated_exit": 9,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "5a7c1208cc875f745a060991a9566382448498ef117d0934ade2d03762f61c2a"
+    },
+    "differential: deposit receipt long data original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 95926,
+      "translated_cycles": 18766,
+      "execution_sha256": "312cb152782f3edf373a89911ca04d2f6e77664cdcfacf2bdaf1a64658ffde99"
+    },
+    "differential: mint from long receipt data original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 89849,
+      "translated_cycles": 22189,
+      "execution_sha256": "da3bc871f32ac788a0d6315a8590a57f2f557b61ab2a1f9594f75525393187eb"
+    },
+    "differential: receipt group long receipt data original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 95696,
+      "translated_cycles": 24820,
+      "execution_sha256": "67d2416b7da232bfa695c6e5d6f87b35ad237d1a56cd5d7932f3d321c34de1ed"
+    },
+    "differential: deposit long DAO data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 6,
+      "translated_exit": 11,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "581038455ebce23879ed38ae3a72446f9a181450fa1290952d0606f874fd9735"
+    },
+    "differential: DAO withdrawal long input data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -4,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "ff71a7ca943e3a107c582181dceb5c4b1e6da00483f738edc68a3a314172afe5"
+    },
+    "differential: DAO three-input third long input data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -4,
+      "translated_exit": 36,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "fd8975652ba47d1e3535d4530f036ab572e551a6d726420bfca204ea728e4d86"
+    },
+    "differential: DAO two-input second long input data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -4,
+      "translated_exit": 35,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "88cb944ad6b1bb136a96fcd07d2cbd169cfc5d50aa603d22b1e4638c52cf9927"
+    },
+    "differential: DAO three-input second deposit-data input original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 1,
+      "translated_exit": 35,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "4873fba86d1381acdd51c64d8687ba2df24a573d2c2389533192a75cd30d577d"
+    },
+    "differential: DAO three-input second long input data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -4,
+      "translated_exit": 35,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "3d79df85ace1975db01bce5e60807005b7ed32740474e91fdae4a25dadef38e0"
+    },
+    "differential: DAO three-input second malformed input data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -4,
+      "translated_exit": 35,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "eebe0d0f5fb0e4b057c215a84f14286e6fee9a25b9eb964867480be7bc3483d0"
+    },
+    "differential: limit order output invalid action original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 7,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "e7be38fe8ce863f16d526b947dbb7a420830bf43c59c6dd9c33f9ca8bff7dbd5"
+    },
+    "differential: limit order output short action original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 4,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "9b355a90e808560f450b46aae5a300170325b21aacc78ff505f039c272f639bb"
+    },
+    "differential: limit order UDT-to-CKB output invalid action original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 7,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "9f54d2f51b3943998ad7628283be13baca7fa1035669ad42139ee25825ba4ab3"
+    },
+    "differential: limit order UDT-to-CKB output short action original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 4,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "c82fe3a7575769050e966d1daa1488e15fad97a5a352eef211375238f4ac4e0b"
+    },
+    "differential: DAO three-input second mixed deposit+withdraw-rate max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 23621,
+      "translated_cycles": 20308,
+      "execution_sha256": "5abd43c06fb4147d8a02cc34aabd91898e230122cc6ca2ba068b3c8ed8a20ce8"
+    },
+    "differential: DAO three-input second mixed deposit+withdraw-rate over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "27c14ba87307c3b379e7751a9bbcf6d2fe7b5774b12eaef37dd5b7c2ca77ce37"
+    },
+    "differential: DAO three-input second mixed deposit-rate max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 23621,
+      "translated_cycles": 20308,
+      "execution_sha256": "baf52c582e01037f0b131dc54cdb083571c4cb41df056ae425876a205d911e2a"
+    },
+    "differential: DAO three-input second mixed deposit-rate over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "e69b243ca7586cb316d64da795bf7cf9fd876a7a214e69f54190c6e076a14b0a"
+    },
+    "differential: DAO three-input second mixed withdraw-rate max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 23621,
+      "translated_cycles": 19689,
+      "execution_sha256": "400eec040b84222614ed0351ecfd5b6705a22c7f86cc21dd388490c4d82f32cd"
+    },
+    "differential: DAO three-input second mixed withdraw-rate over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "8686d9c700903b9a9ae8dc3451d723ed8f295ed8c143f9189bafc435ff9f2f0d"
+    },
+    "differential: DAO two-input mixed deposit+withdraw-rate max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 18398,
+      "translated_cycles": 15547,
+      "execution_sha256": "340e7173d1ba1c7d128161ade369c9e55a527ca59403dbe4455e0d3e1964f984"
+    },
+    "differential: DAO two-input mixed deposit+withdraw-rate over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "d7a228e508560afc6481428ca0c5314f8f83984695684bde46826bb9f952b7b7"
+    },
+    "differential: DAO three-input second mixed deposit-rate plus third mixed withdraw-rate max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 23621,
+      "translated_cycles": 20308,
+      "execution_sha256": "f0fe95418256db0c4ea005b9c5b16aa33318e9caf0829729a1472ac1a8e3fae0"
+    },
+    "differential: DAO three-input second mixed deposit-rate plus third mixed withdraw-rate over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "a451348cc45d30585436f13db04eb1fde34f5417bba25c55b3db6233b4b30103"
+    },
+    "differential: DAO three-input second mixed withdraw-rate plus third mixed deposit-rate max withdrawal capacity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 23621,
+      "translated_cycles": 20308,
+      "execution_sha256": "2d0ac492b37461b69c4ee63e4a90cacadf6bd4906d4c1273f4762285590a6f7c"
+    },
+    "differential: DAO three-input second mixed withdraw-rate plus third mixed deposit-rate over-withdraw capacity original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": -15,
+      "translated_exit": 48,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "c2bf17cdba62e14beb18a8143745122c91d49e4d7100ff0d7945351350b71b40"
+    },
+    "differential: limit order input short master OutPoint original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 4,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "f681da967360c0cf2a62230d504a1078616638e3c6cf635418a7ed46ee2ee0e5"
+    },
+    "differential: limit order UDT-to-CKB input short master OutPoint original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 4,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "b41b311927383736d8a564875054fbc524b2fc2a2ea1151f1fc03cb8555d94b8"
+    },
+    "differential: limit order input long trailing data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 3,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "28f94181ebfad2d5e64880781ef3c4a058bfa628d343f17003eaed2d17c263d1"
+    },
+    "differential: limit order output long trailing data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 3,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "37ef5f56bc00cb263cd960da70364245b2612d204cedbd39dbc21500b35c1bd8"
+    },
+    "differential: limit order UDT-to-CKB input long trailing data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 3,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "509d531f3c7e16f27935c1a70f027b043f6dfc3f087dce6f1c2a107a611e92e3"
+    },
+    "differential: limit order UDT-to-CKB output long trailing data original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 3,
+      "translated_exit": 34,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "e9097e80cefe7032ade4d85700b86e085b6c5a4789f3b0b5f4b6d4c06f14cf57"
+    },
+    "differential: mint from zero-quantity receipt original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 89854,
+      "translated_cycles": 22188,
+      "execution_sha256": "b0df1e1510deca68b20429bf6b9176fef5e10ba1e7e170a5ad33f77d6bfa5900"
+    },
+    "differential: receipt group zero first quantity original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 95706,
+      "translated_cycles": 24818,
+      "execution_sha256": "f9b9e110d2e6233650664768426b3fa0ea8815704aa0367b24404f85eb151a90"
+    },
+    "differential: xUDT high amount word nonzero original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 12,
+      "translated_exit": 33,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "ab48b44ad2c07c75f488fefdf5ccf587d463baab8c759012dd99441baee79509"
+    },
+    "differential: receipt group xUDT high amount word nonzero original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 12,
+      "translated_exit": 33,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "b69c72f07ab7c5819ec41bf117ea34a67db576413ab3968be3f7eaafd1271650"
+    },
+    "differential: deposit receipt quantity zero original vs CellScript agree": {
+      "status": "fail",
+      "original_exit": 9,
+      "translated_exit": 12,
+      "original_cycles": 0,
+      "translated_cycles": 0,
+      "execution_sha256": "89f78500d14352d9a58ce1d63d9d0b321d53d4d87d10dadc1810f865f0f85fa6"
+    },
+    "differential: receipt group quantity-two receipts original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 95706,
+      "translated_cycles": 24818,
+      "execution_sha256": "61a1e33897f2cf394785b1952c845ce02c02b0407f1bf3a146330123d8f5aab6"
+    },
+    "differential: receipt group zero-quantity receipts original vs CellScript agree": {
+      "status": "pass",
+      "original_exit": 0,
+      "translated_exit": 0,
+      "original_cycles": 95706,
+      "translated_cycles": 24818,
+      "execution_sha256": "3d42cbde05ca781551e01c01ad0db37e25dda2e10d3363c267a03cf3beccc942"
+    }
+  }
+}

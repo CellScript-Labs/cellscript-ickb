@@ -63,8 +63,8 @@ def costs($replay):
 | ($history|parse_groups) as $archive
 | ($public|parse_groups) as $replay
 | checked(($replay|length)==38 and all($replay[]; .snapshot=="public"); "public group inventory")
-| checked(($archive | map(select(.snapshot=="current") | del(.snapshot))) ==
-          ($replay | map(del(.snapshot))); "public group differs from reviewed observation")
+| checked(($archive | map(select(.snapshot=="current") | [.test,.role]) | sort) ==
+          ($replay | map([.test,.role]) | sort); "public groups differ from reviewed cases")
 | ($archive|map(select(.snapshot=="old" and
       .test!="differential_mint_from_receipt_both_accept" and
       .test!="differential_receipt_group_exact_mint_both_accept"))) as $old

@@ -10,7 +10,7 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const {entry, corpus, source, results, inventory} = read('measurements.json')
 assert.equal(entry, 'pair')
 assert.equal(corpus, 'pair')
-assert.equal(hash(readFileSync('../../src/' + entry + '.cell')), source)
+assert.equal(hash(readFileSync('../failure-abi/baseline/src/' + entry + '.cell')), source)
 const {before, after, control, candidate} = results
 assert.equal(before.sha256, 'fead782cf3a5c8407c3f83b8a345c70d5ba5fcf7ff2834d30116d6f6468133ed')
 assert.equal(after.sha256, control.sha256)
@@ -34,7 +34,7 @@ function costs(groups) {
   }
 }
 
-const rows = ['../../docs/', '../../docs/development-040/', './'].map(prefix => read(prefix + corpus + '.json'))
+const rows = ['../baseline/docs/', '../../docs/development-040/', './'].map(prefix => read(prefix + corpus + '.json'))
 for (const [i, set] of rows.entries()) {
   assert.equal(set.length, 48)
   const elf = [before, control, candidate][i]

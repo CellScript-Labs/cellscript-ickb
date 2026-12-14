@@ -2,7 +2,7 @@ module cellscript::benchmarks::ickb_owned_owner;
 
 const RELATED_DATA_RULE_EXACT_U64_NONZERO: u64 = 2;
 
-resource OwnedWithdrawal has store, create, consume {
+pub resource OwnedWithdrawal has store, create, consume {
     request_epoch: u64,
     maturity_epoch: u64,
     owner: Address,
@@ -10,14 +10,14 @@ resource OwnedWithdrawal has store, create, consume {
     owner_relative_distance: i32,
 }
 
-resource OwnerCell has store, create, consume {
+pub resource OwnerCell has store, create, consume {
     owner: Address,
     owned_index: u64,
     owner_index: u64,
     owner_relative_distance: i32,
 }
 
-action mint_owned_owner(witness request_epoch: u64, witness maturity_epoch: u64, witness owner: Address,
+pub action mint_owned_owner(witness request_epoch: u64, witness maturity_epoch: u64, witness owner: Address,
 witness owned_index: u64, witness owner_index: u64, witness expected_owned_type_hash: Hash, witness owner_relative_distance: i32,
 output owned: OwnedWithdrawal, output owner_cell: OwnerCell) {
     ckb::require_current_script_args_empty();
@@ -53,7 +53,7 @@ output owned: OwnedWithdrawal, output owner_cell: OwnerCell) {
     } with_lock(owner)
 }
 
-action melt_owned_owner(input owned: OwnedWithdrawal, input owner_cell: OwnerCell, witness claimed_owner: Address) {
+pub action melt_owned_owner(input owned: OwnedWithdrawal, input owner_cell: OwnerCell, witness claimed_owner: Address) {
     ckb::require_current_script_args_empty();
     require owner_cell.owner == claimed_owner,
     "wrong owner";
@@ -67,7 +67,7 @@ action melt_owned_owner(input owned: OwnedWithdrawal, input owner_cell: OwnerCel
     consume owner_cell;
 }
 
-lock owned_unlock(protected owned: OwnedWithdrawal, protected owner_cell: OwnerCell, lock_args expected_owner_args_hash: Hash,
+pub lock owned_unlock(protected owned: OwnedWithdrawal, protected owner_cell: OwnerCell, lock_args expected_owner_args_hash: Hash,
 witness expected_owned_type_hash: Hash, witness expected_owner_tx_hash: Hash) {
     ckb::require_current_script_args_empty();
     let input = source::group_input(0);

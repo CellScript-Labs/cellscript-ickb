@@ -1,0 +1,82 @@
+[
+  {
+    "cellscript": {
+      "dao": {
+        "elf_sha256": "704d2289f6b994ba30e36d3d25d4f882a78b7ab46e6e4934d911bf50abebe4ea",
+        "exit": 0,
+        "group_cycles": 110339,
+        "stack_bytes": 65984,
+        "touched_bytes": 24576
+      },
+      "logic": {
+        "elf_sha256": "9d1ca6a9ff685c68c5be1a45254406d8e59bfba44554273c6219853e3712bf45",
+        "exit": 0,
+        "group_cycles": 581174,
+        "stack_bytes": 9536,
+        "touched_bytes": 49152
+      },
+      "transaction_cycles": 693620,
+      "tx_bytes": 9894
+    },
+    "fixture_sha256": "1b32d52cf4c4303a014030dfc48aaa7f18fab2ee5f15ba3c4d05078a4ea64419",
+    "outputs": 64,
+    "upstream": {
+      "dao": {
+        "elf_sha256": "704d2289f6b994ba30e36d3d25d4f882a78b7ab46e6e4934d911bf50abebe4ea",
+        "exit": 0,
+        "group_cycles": 110339,
+        "stack_bytes": 65984,
+        "touched_bytes": 24576
+      },
+      "logic": {
+        "elf_sha256": "895fb68f8e549c45dbed5555d602396419428d67b394bd45b677c7b4d92cd9b7",
+        "exit": 0,
+        "group_cycles": 653517,
+        "stack_bytes": 2784,
+        "touched_bytes": 602112
+      },
+      "transaction_cycles": 765963,
+      "tx_bytes": 9894
+    }
+  },
+  {
+    "cellscript": {
+      "dao": {
+        "elf_sha256": "704d2289f6b994ba30e36d3d25d4f882a78b7ab46e6e4934d911bf50abebe4ea",
+        "exit": -18,
+        "group_cycles": 110415,
+        "stack_bytes": 65984,
+        "touched_bytes": 24576
+      },
+      "logic": {
+        "elf_sha256": "9d1ca6a9ff685c68c5be1a45254406d8e59bfba44554273c6219853e3712bf45",
+        "exit": 0,
+        "group_cycles": 589352,
+        "stack_bytes": 9536,
+        "touched_bytes": 49152
+      },
+      "transaction_cycles": null,
+      "tx_bytes": 10048
+    },
+    "fixture_sha256": "e47eb33c3a7a46e9b2c352ff9b08d5b67231b3d4e3ebe89e90a1e02339c6034a",
+    "outputs": 65,
+    "upstream": {
+      "dao": {
+        "elf_sha256": "704d2289f6b994ba30e36d3d25d4f882a78b7ab46e6e4934d911bf50abebe4ea",
+        "exit": -18,
+        "group_cycles": 110415,
+        "stack_bytes": 65984,
+        "touched_bytes": 24576
+      },
+      "logic": {
+        "elf_sha256": "895fb68f8e549c45dbed5555d602396419428d67b394bd45b677c7b4d92cd9b7",
+        "exit": 0,
+        "group_cycles": 660946,
+        "stack_bytes": 2784,
+        "touched_bytes": 602112
+      },
+      "transaction_cycles": null,
+      "tx_bytes": 10048
+    }
+  }
+]

@@ -32,9 +32,17 @@ assert.equal(entry.exact_entry, 'action:verify')
 assert.deepEqual(entry, ordinary.typed_semantics.foundation.entry_contract)
 assert.deepEqual(meta.runtime.proof_plan, ordinary.runtime.proof_plan)
 assert.equal(meta.runtime.proof_plan.length, ledger.proof_records)
-assert.equal(ledger.proof_records, 54)
+assert.equal(ledger.proof_records, 56)
+assert.equal(meta.runtime.proof_plan.filter(item => item.category === 'failure-abi').length, 2)
 for (const item of meta.runtime.proof_plan) {
-  assert.ok(item.on_chain_checked && item.status === 'ckb-runtime' && item.codegen_coverage_status === 'covered')
+  assert.ok(item.on_chain_checked && item.codegen_coverage_status === 'covered')
+  if (item.category === 'failure-abi') {
+    assert.equal(item.status, 'checked')
+    assert.equal(item.feature, 'ickb::logic::HeaderError::Missing')
+    assert.ok(item.on_chain_checked_obligations.includes('nonzero-terminal-exit:2'))
+  } else {
+    assert.equal(item.status, 'ckb-runtime')
+  }
 }
 
 const roles = { deposit: 'type', mint: 'type', transfer: null, withdrawal: 'lock' }

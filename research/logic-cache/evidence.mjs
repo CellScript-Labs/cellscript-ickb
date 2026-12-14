@@ -34,7 +34,7 @@ function expand(rows, arm, deltas) {
 
 export function snapshots(name) {
   const arm = arms[name];
-  const docs = name === 'claims-no-inline' ? 'docs/logic-no-inline' : 'docs';
+  const docs = name === 'claims-no-inline' ? 'research/baseline/docs/logic-no-inline' : 'research/baseline/docs';
   const result = {};
   const fixtures = new Set();
   for (const [key, count] of Object.entries(suites)) {

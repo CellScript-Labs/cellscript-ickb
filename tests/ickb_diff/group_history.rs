@@ -90,10 +90,5 @@ fn public_groups_match_the_frozen_case_inventory() {
     let tsv = format!("{header}\n{}\n", rows.join("\n"));
     std::fs::create_dir_all("target").unwrap();
     std::fs::write("target/public-groups.tsv", &tsv).unwrap();
-    let reference = include_str!("../../docs/ickb-groups.tsv")
-        .lines()
-        .filter_map(|line| line.strip_prefix("current\t"))
-        .map(|row| format!("public\t{row}"))
-        .collect::<Vec<_>>();
-    assert_eq!(rows, reference, "public group measurements drifted from the review snapshot");
+    assert_eq!(tsv, include_str!("../../docs/public-groups.tsv"), "public group measurements drifted from the current compiler snapshot");
 }

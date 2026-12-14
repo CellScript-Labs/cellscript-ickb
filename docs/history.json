@@ -149,11 +149,11 @@
       },
       "public": {
         "cases": 37,
-        "cycles": 576674,
+        "cycles": 564278,
         "groups": 38,
-        "peak_stack": 2944,
+        "peak_stack": 2848,
         "peak_touched": 16384,
-        "unique_elf_bytes": 94912
+        "unique_elf_bytes": 94048
       }
     },
     "release_017_comparable_guards": {
@@ -169,7 +169,7 @@
         "cases": 6,
         "cycles": 72105,
         "groups": 7,
-        "peak_stack": 1632,
+        "peak_stack": 464,
         "peak_touched": 12288,
         "unique_elf_bytes": 12416
       }
@@ -185,11 +185,11 @@
       },
       "public": {
         "cases": 11,
-        "cycles": 192332,
+        "cycles": 191643,
         "groups": 12,
         "peak_stack": 2848,
         "peak_touched": 16384,
-        "unique_elf_bytes": 32584
+        "unique_elf_bytes": 32344
       }
     }
   },

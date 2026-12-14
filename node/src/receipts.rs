@@ -5,13 +5,7 @@ pub(super) fn verify_signature(receipt: &Value, index: usize, source: &Value, ou
     verify_group(receipt, index, source, output, witness)
 }
 
-pub(super) fn verify_group(
-    receipt: &Value,
-    index: usize,
-    source: &Value,
-    output: usize,
-    encode: fn(&[u8]) -> Vec<u8>,
-) -> Result<()> {
+pub(super) fn verify_group(receipt: &Value, index: usize, source: &Value, output: usize, encode: fn(&[u8]) -> Vec<u8>) -> Result<()> {
     let tx = &receipt["tx"];
     let rpc: ckb_jsonrpc_types::Transaction = serde_json::from_value(tx.clone())?;
     let packed: packed::Transaction = rpc.into();
@@ -64,7 +58,8 @@ fn verify(run: &Value, network: &Value, translated: bool) -> Result<[u64; 3]> {
         ensure!(run[step]["status"]["status"] == "committed");
         ensure!(run[step]["status"]["block_hash"].is_string());
     }
-    let secp_dep = json!({"dep_type":"dep_group","out_point":out_point("0x9343826020c05fa36ed85c9d1c7d160f961f72368476ae040772bf8a4cb9d3ac",0)});
+    let secp_dep =
+        json!({"dep_type":"dep_group","out_point":out_point("0x9343826020c05fa36ed85c9d1c7d160f961f72368476ae040772bf8a4cb9d3ac",0)});
     let trade = Trade::new(deploy, &code)?;
     let mut post = trade.post(deploy, &secp_dep)?;
     post["witnesses"] = posted["tx"]["witnesses"].clone();
@@ -92,8 +87,8 @@ fn verify(run: &Value, network: &Value, translated: bool) -> Result<[u64; 3]> {
     let checks = [
         ("Inputs[0].Lock", SECP.to_owned(), -2),
         ("Inputs[1].Lock", SECP.to_owned(), -2),
-        ("Inputs[0].Lock", ckb_hash_hex(&code[0]), if translated { 49 } else { 18 }),
-        ("Inputs[1].Lock", ckb_hash_hex(&code[1]), if translated { 5 } else { 12 }),
+        ("Inputs[0].Lock", ckb_hash_hex(&code[0]), 18),
+        ("Inputs[1].Lock", ckb_hash_hex(&code[1]), 12),
         ("Inputs[0].Type", ckb_hash_hex(&code[2]), -52),
         ("Inputs[0].Lock", SECP.to_owned(), -2),
     ];
@@ -129,13 +124,8 @@ fn verify_posting_settlement_and_token_spend() -> Result<()> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
     let replay = root.join("target/receipt-replay");
     fs::create_dir_all(&replay)?;
-    let result = admit(
-        &root.join("target/settlement"),
-        &saved["network"],
-        &translated["posted"],
-        &translated["filled"]["tx"],
-        Some(&replay),
-    )?;
+    let result =
+        admit(&root.join("target/settlement"), &saved["network"], &translated["posted"], &translated["filled"]["tx"], Some(&replay))?;
     ensure!(result == translated["admission"]);
     Ok(())
 }
@@ -180,8 +170,8 @@ fn archived_group_costs() -> Result<()> {
         ensure!(variant[key] == baseline[key]);
     }
     for (arm, translated, first, second) in [
-        ("original", false, [65843, 44039, 18699], [65843, 44039, 18714]),
-        ("cellscript", true, [39044, 44035, 18699], [39044, 44035, 18699]),
+        ("original", false, [65843, 44039, 18699], [65843, 44039, 18699]),
+        ("cellscript", true, [27897, 40101, 18699], [27897, 40101, 18699]),
     ] {
         let a = &baseline[arm];
         let b = &variant[arm];
@@ -193,7 +183,7 @@ fn archived_group_costs() -> Result<()> {
     }
     // A cost copied from another committed transaction is still the wrong cost.
     let mut changed = variant["original"].clone();
-    changed["filled"]["cycles"] = baseline["original"]["filled"]["cycles"].clone();
+    changed["filled"]["cycles"] = baseline["cellscript"]["filled"]["cycles"].clone();
     ensure!(verify(&changed, &variant["network"], false).is_err());
     Ok(())
 }

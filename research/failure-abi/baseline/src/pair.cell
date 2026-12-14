@@ -1,0 +1,181 @@
+module ickb::pair;
+
+// Business exits from the upstream Owned-Owner entry.
+const ENCODING: u64 = 4;
+const NONEMPTY_ARGS: u64 = 5;
+const NOT_WITHDRAWAL: u64 = 6;
+const SCRIPT_MISUSE: u64 = 7;
+const MISMATCH: u64 = 8;
+
+// Compare owner + signed i32 distance to owned without narrowing the sum.
+// The indices and the encoded distance each occupy at most 32 bits.
+private fn points_to(owner: u64, raw: u64, owned: u64) -> bool {
+    if raw < 2147483648 { return owner + raw == owned; }
+    return owner + raw == owned + 4294967296;
+}
+
+// Input positions can change when spending a pair. Match the producing
+// transaction hash and the original output indices of the consumed Cells.
+private fn input_claims(identity: Hash, owned: u64, count: u64) -> u64 {
+    let request = source::input(owned);
+    let transaction = ckb::input_out_point_tx_hash(request);
+    let index = ckb::input_out_point_index(request) as u64;
+    let mut matches: u64 = 0;
+    for i in 0..count {
+        let cell = source::input(i);
+        if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity {
+            if ckb::cell_data_size(cell) >= 4 && transaction == ckb::input_out_point_tx_hash(cell) {
+                let owner = ckb::input_out_point_index(cell) as u64;
+                if points_to(owner, ckb::cell_data_u32_le(cell, 0), index) { matches += 1; }
+            }
+        }
+    }
+    return matches;
+}
+
+// Outputs all belong to this transaction and use absolute output positions.
+private fn output_claims(identity: Hash, owned: u64, count: u64) -> u64 {
+    let mut matches: u64 = 0;
+    for i in 0..count {
+        let cell = source::output(i);
+        if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity {
+            if ckb::cell_data_size(cell) >= 4 {
+                if points_to(i, ckb::cell_data_u32_le(cell, 0), owned) { matches += 1; }
+            }
+        }
+    }
+    return matches;
+}
+
+// Find the executing identity on an input Lock or Type, or an output Type.
+// Equal code hashes identify the same program only with the same hash type.
+// A serialized Script has 53 bytes before the raw arguments.
+private fn empty_args(size: u64, code: Hash, kind: u64) -> u64 {
+    if size != 53 { return NONEMPTY_ARGS; }
+    let count = ckb::cell_count(source::output(0));
+    for i in 0..count {
+        let cell = source::output(i);
+        // The pinned release rejects serialized output Locks above 256 KiB.
+        if ckb::cell_lock_size(cell) > 262144 { return 255; }
+        if ckb::cell_lock_size(cell) != 53 && ckb::cell_lock_code_hash(cell) == code {
+            if ckb::cell_lock_hash_type(cell) == kind { return NONEMPTY_ARGS; }
+        }
+    }
+    return 0;
+}
+
+private fn check_scripts(identity: Hash) -> u64 {
+    let inputs = ckb::cell_count(source::input(0));
+    for i in 0..inputs {
+        let cell = source::input(i);
+        if ckb::cell_lock_hash(cell) == identity {
+            return empty_args(ckb::cell_lock_size(cell), ckb::cell_lock_code_hash(cell), ckb::cell_lock_hash_type(cell) as u64);
+        }
+        if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity {
+            return empty_args(ckb::cell_type_size(cell), ckb::cell_type_code_hash(cell), ckb::cell_type_hash_type(cell) as u64);
+        }
+    }
+    let outputs = ckb::cell_count(source::output(0));
+    for i in 0..outputs {
+        let cell = source::output(i);
+        if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity {
+            return empty_args(ckb::cell_type_size(cell), ckb::cell_type_code_hash(cell), ckb::cell_type_hash_type(cell) as u64);
+        }
+    }
+    return NONEMPTY_ARGS;
+}
+
+// Match each request to the next owner on this side. This takes linear
+// work for two equally ordered sequences, including separated batches.
+// If the sequences differ in order, count claims by the original key.
+private fn in_order(identity: Hash, spending: bool, count: u64) -> bool {
+    let mut cursor: u64 = 0;
+    for i in 0..count {
+        if spending {
+            let request = source::input(i);
+            if ckb::cell_lock_hash(request) == identity {
+                while cursor < count {
+                    let item = source::input(cursor);
+                    if ckb::cell_has_type(item) && ckb::cell_type_hash(item) == identity { break; }
+                    cursor += 1;
+                }
+                if cursor == count { return false; }
+                let owner = source::input(cursor);
+                if ckb::input_out_point_tx_hash(owner) != ckb::input_out_point_tx_hash(request) { return false; }
+                let base = ckb::input_out_point_index(owner) as u64;
+                let index = ckb::input_out_point_index(request) as u64;
+                if !points_to(base, ckb::cell_data_u32_le(owner, 0), index) { return false; }
+                cursor += 1;
+            }
+        } else {
+            if ckb::cell_lock_hash(source::output(i)) == identity {
+                while cursor < count {
+                    let item = source::output(cursor);
+                    if ckb::cell_has_type(item) && ckb::cell_type_hash(item) == identity { break; }
+                    cursor += 1;
+                }
+                if cursor == count { return false; }
+                if !points_to(cursor, ckb::cell_data_u32_le(source::output(cursor), 0), i) { return false; }
+                cursor += 1;
+            }
+        }
+    }
+    return true;
+}
+
+// The same Script runs as an Owner Type and an Owned Lock. Inspect both
+// whole sides independently. Every request needs one owner, with none left over.
+private fn side(identity: Hash, spending: bool) -> u64 {
+    let mut count = ckb::cell_count(source::output(0));
+    if spending { count = ckb::cell_count(source::input(0)); }
+    let mut owners: u64 = 0;
+    let mut requests: u64 = 0;
+    for i in 0..count {
+        let mut owner = false;
+        let mut owned = false;
+        if spending {
+            let cell = source::input(i);
+            owner = ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity;
+            owned = ckb::cell_lock_hash(cell) == identity;
+            if owner && owned { return SCRIPT_MISUSE; }
+            if owner && ckb::cell_data_size(cell) < 4 { return ENCODING; }
+            if owned {
+                if !dao::has_dao_type(cell) || !dao::is_withdrawal_request_data(cell) { return NOT_WITHDRAWAL; }
+            }
+        } else {
+            let cell = source::output(i);
+            owner = ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity;
+            owned = ckb::cell_lock_hash(cell) == identity;
+            if owner && owned { return SCRIPT_MISUSE; }
+            if owner && ckb::cell_data_size(cell) < 4 { return ENCODING; }
+            if owned {
+                if !dao::has_dao_type(cell) || !dao::is_withdrawal_request_data(cell) { return NOT_WITHDRAWAL; }
+            }
+        }
+        if owner { owners += 1; }
+        if owned { requests += 1; }
+    }
+    if owners != requests { return MISMATCH; }
+    if requests == 0 || in_order(identity, spending, count) { return 0; }
+    for i in 0..count {
+        if spending {
+            if ckb::cell_lock_hash(source::input(i)) == identity {
+                if input_claims(identity, i, count) != 1 { return MISMATCH; }
+            }
+        } else {
+            if ckb::cell_lock_hash(source::output(i)) == identity {
+                if output_claims(identity, i, count) != 1 { return MISMATCH; }
+            }
+        }
+    }
+    return 0;
+}
+
+public action verify() -> u64 {
+    let identity = ckb::current_script_hash();
+    let args = check_scripts(identity);
+    if args != 0 { return args; }
+    let result = side(identity, true);
+    if result != 0 { return result; }
+    return side(identity, false);
+}

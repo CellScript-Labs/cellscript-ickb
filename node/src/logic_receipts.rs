@@ -16,9 +16,7 @@ const LIMIT: u64 = 100_000_000;
 fn genesis(root: &Path, network: &Value, run: &Value) -> Result<Vm> {
     let path = root.join(".deps/ckb/test/template/specs/integration.toml");
     let resource = serde_json::from_value(json!({"file":path}))?;
-    let genesis = ChainSpec::load_from(&resource)
-        .and_then(|spec| spec.build_genesis())
-        .map_err(|e| anyhow::anyhow!(e.to_string()))?;
+    let genesis = ChainSpec::load_from(&resource).and_then(|spec| spec.build_genesis()).map_err(|e| anyhow::anyhow!(e.to_string()))?;
     ensure!(network == &json!({"chain_id":"ckb_integration_test","genesis_hash":hex0x(genesis.hash().as_slice())}));
     let mut vm = Vm::new_with_deterministic_rng();
     let transactions = genesis.transactions();
@@ -75,8 +73,7 @@ fn replay_groups(vm: &Vm, name: &str, receipt: &Value, tx: &TransactionView) -> 
             types.push(script);
         }
     }
-    let groups =
-        locks.iter().map(|s| (s, ScriptGroupType::Lock)).chain(types.iter().map(|s| (s, ScriptGroupType::Type)));
+    let groups = locks.iter().map(|s| (s, ScriptGroupType::Lock)).chain(types.iter().map(|s| (s, ScriptGroupType::Type)));
     for (script, role) in groups {
         let measured = measure_group(vm, tx, script, role, LIMIT);
         let CycleObservation::Measured { cycles, exit_code: 0 } = measured.observation else {
@@ -169,7 +166,7 @@ fn verify(report: &Value, translated: bool, trial: Trial) -> Result<()> {
         (contracts.deposit(deploy, 1)?, deploy, 2, "Inputs[0].Lock", SECP, -2),
         (contracts.deposit(deploy, 2)?, deploy, 2, "Outputs[1].Type", &logic, 10),
         (contracts.mint(deposit, amount)?, deposit, 1, "Inputs[0].Lock", SECP, -2),
-        (missing, deposit, 1, "Inputs[0].Type", &logic, if translated { 46 } else { 2 }),
+        (missing, deposit, 1, "Inputs[0].Type", &logic, 2),
         (contracts.mint(deposit, amount + 1)?, deposit, 1, "Inputs[0].Type", &logic, 11),
         if script_hash(&contracts.logic)? < script_hash(&cross["outputs"][0]["type"])? {
             (cross, deposit, 1, "Inputs[0].Type", &logic, 11)
@@ -207,7 +204,7 @@ fn verify(report: &Value, translated: bool, trial: Trial) -> Result<()> {
         controls.extend([
             (unsigned, transfer, 0, "Inputs[1].Lock", SECP, -2),
             (short, transfer, 0, "Inputs[0].Lock", &logic, 11),
-            (missing, transfer, 0, "Inputs[0].Lock", &logic, if translated { 46 } else { 2 }),
+            (missing, transfer, 0, "Inputs[0].Lock", &logic, 2),
             (wrong_lock, transfer, 0, "Inputs[0].Lock", &logic, 6),
         ]);
     }
@@ -224,10 +221,7 @@ fn verify(report: &Value, translated: bool, trial: Trial) -> Result<()> {
         ensure!(control["expected"] == json!({"data_hash":hash,"source":group,"error_code":exit}));
         let error = vm.verify_tx(&unpack(&expected)?.into_view(), LIMIT).expect_err("control was accepted").to_string();
         for text in [&error, control["reason"].as_str().context("reason")?] {
-            ensure!(
-                text.contains(group) && text.contains(&hash[2..]) && text.contains(&format!("error code {exit} ")),
-                "{text}"
-            );
+            ensure!(text.contains(group) && text.contains(&hash[2..]) && text.contains(&format!("error code {exit} ")), "{text}");
         }
     }
     Ok(())
@@ -245,10 +239,7 @@ fn check(report: &Value, trial: Trial) -> Result<()> {
     }
     ensure!(report["original"]["accumulated_rate"] == report["cellscript"]["accumulated_rate"]);
     ensure!(report["original"]["deposit"]["header"]["number"] == report["cellscript"]["deposit"]["header"]["number"]);
-    ensure!(
-        report["original"]["mint"]["tx"]["outputs"][0]["type"]
-            != report["cellscript"]["mint"]["tx"]["outputs"][0]["type"]
-    );
+    ensure!(report["original"]["mint"]["tx"]["outputs"][0]["type"] != report["cellscript"]["mint"]["tx"]["outputs"][0]["type"]);
     verify(report, false, trial)?;
     verify(report, true, trial)
 }
@@ -290,8 +281,7 @@ fn altered_evidence() -> Result<()> {
     for trial in Trial::ALL.into_iter().filter(|t| t.redeems()) {
         let report: Value = serde_json::from_slice(&fs::read(docs.join(trial.filename()))?)?;
         let mut changed = report.clone();
-        changed["cellscript"]["redemption"]["first_mature_tip"] =
-            report["cellscript"]["redemption"]["previous_tip"].clone();
+        changed["cellscript"]["redemption"]["first_mature_tip"] = report["cellscript"]["redemption"]["previous_tip"].clone();
         ensure!(verify(&changed, true, trial).is_err());
         let mut changed = report.clone();
         changed["cellscript"]["redemption"]["maximum"] = json!("0x1");
@@ -313,13 +303,7 @@ fn fresh() -> Result<()> {
     check(&report, trial)
 }
 
-fn verify_redemption(
-    vm: &mut Vm,
-    contracts: &Contracts,
-    deposit: &Value,
-    withdrawal: &Value,
-    paid: &Value,
-) -> Result<()> {
+fn verify_redemption(vm: &mut Vm, contracts: &Contracts, deposit: &Value, withdrawal: &Value, paid: &Value) -> Result<()> {
     let (mut expected, target) = maturity::build_redemption(contracts, deposit, withdrawal)?;
     let previous = maturity::header(&paid["previous_tip"])?;
     let first = maturity::header(&paid["first_mature_tip"])?;
@@ -338,8 +322,7 @@ fn verify_redemption(
     ensure!(paid["before_maturity_dry_run"]["cycles"] == paid["cycles"]);
     ensure!(paid["mature_acceptance"] == json!({"fee":"0x0","cycles":paid["cycles"]}));
     ensure!(paid["immature_rejection"].as_str().context("early pool result")?.contains("Immature(Inputs[0])"));
-    let error =
-        vm.verify_tx(&unpack(&expected)?.into_view(), LIMIT).err().context("unsigned redemption accepted")?.to_string();
+    let error = vm.verify_tx(&unpack(&expected)?.into_view(), LIMIT).err().context("unsigned redemption accepted")?.to_string();
     let control = &paid["unsigned_control"];
     ensure!(control["matched_expected"] == true && control["status"] == "rejected");
     for text in [&error, control["reason"].as_str().context("unsigned rejection")?] {

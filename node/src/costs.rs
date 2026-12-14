@@ -45,9 +45,7 @@ pub fn settlement(run: &Value, programs: &[Vec<u8>; 3]) -> Result<[u64; 3]> {
     let token = sell.type_().to_opt().context("token")?;
     let mut costs = [0; 3];
     for (i, (script, role)) in
-        [(sell.lock(), ScriptGroupType::Lock), (buy.lock(), ScriptGroupType::Lock), (token, ScriptGroupType::Type)]
-            .iter()
-            .enumerate()
+        [(sell.lock(), ScriptGroupType::Lock), (buy.lock(), ScriptGroupType::Lock), (token, ScriptGroupType::Type)].iter().enumerate()
     {
         let result = measure_group(&vm, &tx, script, *role, limit);
         let CycleObservation::Measured { cycles, exit_code: 0 } = result.observation else {

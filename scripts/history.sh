@@ -33,7 +33,7 @@ END
 git -C "$archive" show "$main:ickb_diff/matrix.json" >"$out/default.json"
 test "$(git -C tests/benchmarks rev-parse HEAD)" = "$review"
 for model in ickb_logic limit_order owned_owner; do
-  cmp "tests/benchmarks/ickb_specs/$model.cell" "src/$model.cell"
+  git -C "$archive" show "$review:ickb_specs/$model.cell" | cmp "tests/benchmarks/ickb_specs/$model.cell" -
 done
 sha256sum -c - <<END
 66518cad2bd6c57005e44bf21282ae09d4a9739d3c7b64615598eac11191c8f8  $out/release.json
@@ -53,6 +53,7 @@ for trial in first second; do
   cp target/public-groups.tsv "$out/$trial.tsv"
 done
 cmp "$out/first.tsv" "$out/second.tsv"
+cmp docs/public-groups.tsv "$out/second.tsv"
 jq -enS --slurpfile release "$out/release.json" --slurpfile closure "$out/closure.json" \
   --slurpfile default "$out/default.json" --slurpfile latest tests/benchmarks/ickb_diff/matrix.json \
   --rawfile history docs/ickb-groups.tsv --rawfile public "$out/second.tsv" \

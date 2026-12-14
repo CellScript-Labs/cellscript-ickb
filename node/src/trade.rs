@@ -48,8 +48,7 @@ impl Trade {
         let issuer = &output[3]["lock"];
         let recipient = output[4]["lock"].clone();
         ensure!(*issuer != recipient);
-        let script =
-            |i: usize, args: &[u8]| json!({"code_hash":ckb_hash_hex(&programs[i]),"hash_type":"data2","args":hex0x(args)});
+        let script = |i: usize, args: &[u8]| json!({"code_hash":ckb_hash_hex(&programs[i]),"hash_type":"data2","args":hex0x(args)});
         let token = script(2, packed_script(issuer)?.calc_script_hash().as_slice());
         let mut args = packed_script(&recipient)?.as_slice().to_vec();
         args.push(2);

@@ -49,9 +49,9 @@ impl Trial {
 fn binaries(root: &Path, translated: bool, trial: Trial) -> Result<[Vec<u8>; 2]> {
     let originals = root.join(ORIGINALS);
     let (path, digest) = if translated && trial == Trial::DualData2 {
-        (root.join("target/dual-package/build/main.elf"), "0xa3378f25971e0010cdc3e0bd51a203d3461ec9841cf7a80e5bee5e9cbc160cc6")
+        (root.join("target/dual-package/build/main.elf"), "0x85c82c05c5f0f596f2082ed800c8930553bb7e124dfd78da2a2ae4d868d61323")
     } else if translated {
-        (root.join("target/artifacts/logic.elf"), "0x9d1ca6a9ff685c68c5be1a45254406d8e59bfba44554273c6219853e3712bf45")
+        (root.join("target/artifacts/logic.elf"), "0x85c82c05c5f0f596f2082ed800c8930553bb7e124dfd78da2a2ae4d868d61323")
     } else {
         (originals.join("ickb_logic"), "0x895fb68f8e549c45dbed5555d602396419428d67b394bd45b677c7b4d92cd9b7")
     };
@@ -68,8 +68,7 @@ fn script_hash(script: &Value) -> Result<String> {
 
 fn conversion(deposit: &Value) -> Result<(u64, u128)> {
     let header = &deposit["header"];
-    let view: ckb_types::core::HeaderView =
-        serde_json::from_value::<ckb_jsonrpc_types::HeaderView>(header.clone())?.into();
+    let view: ckb_types::core::HeaderView = serde_json::from_value::<ckb_jsonrpc_types::HeaderView>(header.clone())?.into();
     ensure!(header["hash"] == hex0x(view.hash().as_slice()) && header["hash"] == deposit["status"]["block_hash"]);
     let rate = u64::from_le_bytes(view.dao().as_slice()[8..16].try_into()?);
     // This single minimum-size deposit falls below the oversize fee threshold.
@@ -192,7 +191,7 @@ fn run(net: &mut CkbDevnet, genesis: &Value, translated: bool, trial: Trial) -> 
     let mut missing = mint.clone();
     missing["header_deps"] = json!([]);
     sign(&mut missing, 0, &key)?;
-    reject(&missing, "missing deposit header", "Inputs[0].Type", &logic_hash, if translated { 46 } else { 2 })?;
+    reject(&missing, "missing deposit header", "Inputs[0].Type", &logic_hash, 2)?;
     let mut extra = contracts.mint(&deposit, amount + 1)?;
     sign(&mut extra, 0, &key)?;
     reject(&extra, "overmint one unit", "Inputs[0].Type", &logic_hash, 11)?;
@@ -228,13 +227,7 @@ fn run(net: &mut CkbDevnet, genesis: &Value, translated: bool, trial: Trial) -> 
         let mut missing = request.clone();
         missing["header_deps"] = json!([]);
         sign(&mut missing, 1, &holder)?;
-        reject(
-            &missing,
-            "withdraw without the deposit header",
-            "Inputs[0].Lock",
-            &logic_hash,
-            if translated { 46 } else { 2 },
-        )?;
+        reject(&missing, "withdraw without the deposit header", "Inputs[0].Lock", &logic_hash, 2)?;
         let mut wrong_lock = request.clone();
         wrong_lock["outputs"][0]["lock"] = contracts.logic.clone();
         sign(&mut wrong_lock, 1, &holder)?;
@@ -259,7 +252,8 @@ fn run(net: &mut CkbDevnet, genesis: &Value, translated: bool, trial: Trial) -> 
 }
 
 pub(super) fn replay(repo: &Path, binary: &Path, dir: &Path, version: &str, trial: Trial) -> Result<()> {
-    let mut report = json!({"ckb":version,"revision":include_str!("../ckb.rev").trim(),"binary_sha256":sha256_hex(&fs::read(binary)?)});
+    let mut report =
+        json!({"ckb":version,"revision":include_str!("../ckb.rev").trim(),"binary_sha256":sha256_hex(&fs::read(binary)?)});
     let run_chain = |name: &str, translated: bool| -> Result<(Value, Value)> {
         let mut net = CkbDevnet::new(repo.to_path_buf(), binary.to_path_buf(), dir.join(name))?;
         net.start()?;
@@ -282,10 +276,7 @@ pub(super) fn replay(repo: &Path, binary: &Path, dir: &Path, version: &str, tria
     report["network"] = network;
     report["original"] = original;
     report["cellscript"] = cellscript;
-    ensure!(
-        report["original"]["accumulated_rate"] == report["cellscript"]["accumulated_rate"],
-        "deposit rates differed"
-    );
+    ensure!(report["original"]["accumulated_rate"] == report["cellscript"]["accumulated_rate"], "deposit rates differed");
     ensure!(report["original"]["deposit"]["header"]["number"] == report["cellscript"]["deposit"]["header"]["number"]);
     fs::write(dir.join(trial.filename()), serde_json::to_string_pretty(&report)?)?;
     Ok(())
@@ -313,8 +304,7 @@ impl Contracts {
         let mut request = deposit["tx"]["outputs"][0].clone();
         request["lock"] = holder.clone();
         let header = &deposit["header"];
-        let number =
-            u64::from_str_radix(header["number"].as_str().context("deposit height")?.trim_start_matches("0x"), 16)?;
+        let number = u64::from_str_radix(header["number"].as_str().context("deposit height")?.trim_start_matches("0x"), 16)?;
         transaction(
             &[input(deposit, 0), input(transfer, 0)],
             vec![request, output(RECEIPT, holder)],

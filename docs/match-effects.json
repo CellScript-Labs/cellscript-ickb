@@ -28,6 +28,12 @@
       "source": {
         "kind": "group-input"
       },
+      "access": "lock-script"
+    },
+    {
+      "source": {
+        "kind": "group-input"
+      },
       "access": "occupied-capacity"
     },
     {

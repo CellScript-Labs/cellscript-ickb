@@ -1,6 +1,6 @@
 {
   "upstream": "567e95c96883b3daa69ba6ad41f89b4df4f1cd46",
-  "compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "compiler": "43aa64eeb9edc2f0a9a4cc054c4c3f683c273934",
   "files": {
     "signed.json": {
       "/cellscript/deployment": {
@@ -64,7 +64,7 @@
             "output_type": null
           }
         ],
-        "sha256": "56144ba09587b7b68b415e24489cc381f5a30195f26d255ed4ff4ba09834a1fd"
+        "sha256": "cccefdc0c6473e5805ab6b30df985f9dcf9e0644944d27155319da0f4034d432"
       },
       "/cellscript/posted": {
         "input_count": 2,
@@ -94,7 +94,7 @@
             "output_type": null
           }
         ],
-        "sha256": "1b23d370a93810d7bfa779f77e8ced5d586bad287fd255dcd6e9707af983671e"
+        "sha256": "9892e5585bab443be494aaad6bb516a215b20399d4e9866f5be51fe7260815e6"
       },
       "/original/deployment": {
         "input_count": 34,
@@ -157,7 +157,7 @@
             "output_type": null
           }
         ],
-        "sha256": "e6aa1c713c14fa8e0400e396d366872f79d35d313c65fbec7606af0b87b8bba6"
+        "sha256": "afa6650f4bced8d3ba91e8d4a8878d8b0932ce3f3f4e2612bdcd8b20b84ddb12"
       },
       "/original/posted": {
         "input_count": 2,
@@ -187,7 +187,7 @@
             "output_type": null
           }
         ],
-        "sha256": "4360b406b46053327177ce54ffd9bc1ba114a188f9f4152ccce532953deb9487"
+        "sha256": "529b4936ed2592d5176e7f712dbb2a508497bc193e89acdb5c874a05e56206ea"
       }
     }
   }

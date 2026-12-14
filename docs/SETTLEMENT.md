@@ -1,5 +1,7 @@
 # Settling two orders with a ProtocolBundle
 
+> This report describes the [earlier study](https://github.com/CellScript-Labs/cellscript-ickb/blob/002ac737fd2a6e98e5d38fb70c6b59ac122a12a5/docs/SETTLEMENT.md). Use the [current measurements and test boundaries](DEFAULT_040.md) with the JSON files and programs in this checkout.
+
 This experiment matches the [iCKB Limit Order Lock](MATCH_ORDER.md) against the independent [Nervina DEX order Lock](https://github.com/CellScript-Labs/cellscript-nervina-dex/tree/749ec034de136d75aa6e2eddb1cca2edf24408ca). An actual xUDT Type from the pinned iCKB distribution checks token conservation. The asset identity is synthetic. This exercises the generic Limit Order protocol and makes no assertion about circulating iCKB.
 
 ## The trade

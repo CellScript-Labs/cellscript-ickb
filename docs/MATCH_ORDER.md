@@ -1,5 +1,7 @@
 # Limit Order migration to a native Lock
 
+> This report describes the [earlier study](https://github.com/CellScript-Labs/cellscript-ickb/blob/002ac737fd2a6e98e5d38fb70c6b59ac122a12a5/docs/MATCH_ORDER.md). Use the [current measurements and test boundaries](DEFAULT_040.md) with the JSON files and programs in this checkout.
+
 ## What changed
 
 The [historical model](../src/limit_order.cell) uses two Type actions with witness-supplied amounts. The [historical probes](../tests/ickb_diff/order_and_owner_programs.rs) use low limbs, fixed prices and a fixed match threshold. We keep both for regression checks. The new [Lock](../src/match_order.cell) implements one path of the [original entry](https://github.com/ickb/contracts/blob/567e95c96883b3daa69ba6ad41f89b4df4f1cd46/scripts/contracts/limit_order/src/entry.rs) in 74 nonblank lines excluding full-line comments.

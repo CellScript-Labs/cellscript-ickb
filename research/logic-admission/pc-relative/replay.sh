@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: MIT
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
+source research/baseline/snapshot.sh
+stage_historical_logic
 root=$PWD
 lab=research/logic-admission
 trial=$lab/pc-relative

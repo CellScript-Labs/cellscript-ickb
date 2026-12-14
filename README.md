@@ -1,5 +1,7 @@
 # iCKB in CellScript
 
+**[Current 0.40 build and evidence](docs/DEFAULT_040.md)** · All 228 native pairs match the reference numeric exit. The [dual-role SDK replay](research/logic-admission/dual/) binds the signed deposit, conversion and withdrawal request in both modes. [Historical experiments](research/baseline/) use their original inputs.
+
 **[One creation header read](research/optional-rate/)** · The signed trial retains exit 2 for missing headers and saves 468 cycles on conversion and 472 on withdrawal over the two-read guard. The ELF grows by 80 bytes and observed stack use by 64 bytes.
 
 **[Missing deposit headers in both Logic roles](research/input-headers/)** · The revised translation returns the original exit 2 for both receipt conversion and withdrawal. The measured cost is 629 additional cycles on each successful path.
@@ -16,7 +18,7 @@
 
 **Experimental research.** Three migrated models, 187 historical pairs, 31 native order pairs and 48 native Owned-Owner pairs. Seven Logic and two Limit Order proof obligations remain open on the historical models. Do not use these artifacts to control funds.
 
-**[Native iCKB Logic](docs/LOGIC.md)** · The new implementation covers actual DAO deposits, receipts and xUDT accounting. It matches all 136 primary verdicts, 11 boundary verdicts and two combined DAO outcomes. The [current upstream suite](docs/logic-upstream.json) retains six assertion differences. The [original two tests](docs/LOGIC_LEGACY.md) fail on the reference and both replacements.
+**[Native iCKB Logic](docs/LOGIC.md)** · The new implementation covers actual DAO deposits, receipts and xUDT accounting. It matches all 136 primary verdicts, 11 boundary verdicts and two combined DAO outcomes. The [current upstream suite](docs/logic-upstream.json) retains only the release data hash difference for each Logic replacement. The [original two tests](docs/LOGIC_LEGACY.md) fail on the reference and both replacements.
 
 [Signed Logic on a pinned local CKB node](docs/SIGNED_LOGIC.md) covers deposits, header-backed receipt conversion, xUDT transfers, withdrawal requests and [redemption after 180 epochs](docs/SIGNED_LOGIC.md#full-dao-maturity-on-the-original-integration-spec). Full maturity runs cover [Data2 Logic](docs/SIGNED_LOGIC.md#full-maturity-with-data2-logic) and a separate Data1 control outside the native VM 2 profile. The [original admission trial](research/logic-admission/) reproduced deposit and conversion under Data2 and rejected the Logic Lock. The [explicit dual-role trial](research/logic-admission/dual/) reproduces all three signed Logic transactions including the withdrawal request in both assurance modes. Its new issuer has a different identity. [Seven implementation variants](research/logic-cache/) quantify the cost of matching deposits and receipts.
 
@@ -54,7 +56,7 @@ Until such an arrangement is established, this repository remains an independent
 
 [Signed orders on CKB 0.207.0](docs/SIGNED_NODE.md) cover joint posting, atomic settlement and a signed transfer of the received test tokens. The two replacement Locks settle through a ProtocolBundle bound to the local deployment. Run `./scripts/node.sh` with the linked prerequisites.
 
-[Developer and Architect review](docs/ASSURANCE.md) reconstructs the 788-byte settlement on both a fixture and a separately signed local deployment. This optional Recipe replay needs compiler 3ebcd53b. Public CI uses 1f465296.
+[Developer and Architect review](docs/ASSURANCE.md) reconstructs the 788-byte settlement on both a fixture and a separately signed local deployment. That historical Recipe replay needs compiler 3ebcd53b. The default build uses [compiler.rev](compiler.rev).
 
 [Atomic settlement with Nervina DEX](docs/SETTLEMENT.md) binds two independently checked Locks in a ProtocolBundle and runs them with the pinned xUDT Type. The comparison includes both original programs and both single replacements.
 

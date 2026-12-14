@@ -1,5 +1,7 @@
 # iCKB in CellScript
 
+[Signed replay on 0.40](research/checked-v17/) covers 3 entries and 182 proof records in each admission mode. Both modes passed 23 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
+
 **[Current 0.40 build and evidence](docs/DEFAULT_040.md)** · All 228 native pairs match the reference numeric exit. The [dual-role SDK replay](research/logic-admission/dual/) binds the signed deposit, conversion and withdrawal request in both modes. [Historical experiments](research/baseline/) use their original inputs.
 
 **[One creation header read](research/optional-rate/)** · The signed trial retains exit 2 for missing headers and saves 468 cycles on conversion and 472 on withdrawal over the two-read guard. The ELF grows by 80 bytes and observed stack use by 64 bytes.

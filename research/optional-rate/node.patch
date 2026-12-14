@@ -1,0 +1,74 @@
+--- a/node/src/logic.rs
++++ b/node/src/logic.rs
+@@ -49,7 +49,7 @@
+ fn binaries(root: &Path, translated: bool, trial: Trial) -> Result<[Vec<u8>; 2]> {
+     let originals = root.join(ORIGINALS);
+     let (path, digest) = if translated && trial == Trial::DualData2 {
+-        (root.join("target/dual-package/build/main.elf"), "0xa3378f25971e0010cdc3e0bd51a203d3461ec9841cf7a80e5bee5e9cbc160cc6")
++        (root.join("target/dual-package/build/main.elf"), "0xbb6509b760a55c69df0d2864951abc65f9d0088e1e4677fbcaef93096c077ba7")
+     } else if translated {
+         (root.join("target/artifacts/logic.elf"), "0x9d1ca6a9ff685c68c5be1a45254406d8e59bfba44554273c6219853e3712bf45")
+     } else {
+@@ -192,7 +192,7 @@
+     let mut missing = mint.clone();
+     missing["header_deps"] = json!([]);
+     sign(&mut missing, 0, &key)?;
+-    reject(&missing, "missing deposit header", "Inputs[0].Type", &logic_hash, if translated { 46 } else { 2 })?;
++    reject(&missing, "missing deposit header", "Inputs[0].Type", &logic_hash, 2)?;
+     let mut extra = contracts.mint(&deposit, amount + 1)?;
+     sign(&mut extra, 0, &key)?;
+     reject(&extra, "overmint one unit", "Inputs[0].Type", &logic_hash, 11)?;
+@@ -233,7 +233,7 @@
+             "withdraw without the deposit header",
+             "Inputs[0].Lock",
+             &logic_hash,
+-            if translated { 46 } else { 2 },
++            2,
+         )?;
+         let mut wrong_lock = request.clone();
+         wrong_lock["outputs"][0]["lock"] = contracts.logic.clone();
+--- a/node/src/logic_receipts.rs
++++ b/node/src/logic_receipts.rs
+@@ -101,12 +101,16 @@
+         "tx_hash":hex0x(tx.hash().as_slice()),"script_hash":hex0x(script.calc_script_hash().as_slice()),
+         "elf_sha256":sha256_hex(elf),"elf_bytes":elf.len(),"deployment_ckb":elf.len()+100,
+         "cycles":trace.authoritative_cycles.context("missing Logic group cycles")?,
++        "instructions":machine.instructions.values().sum::<u64>(),
++        "load_header":machine.syscalls.get(&2072).copied().unwrap_or(0),
+         "stack_bytes":machine.observed_stack_bytes,"touched_guest_page_bytes":machine.touched_guest_page_bytes
+     });
+     eprintln!("LOGIC_GROUP {observation}");
+     Ok(())
+ }
+
++include!("header_groups.rs");
++
+ fn verify(report: &Value, translated: bool, trial: Trial) -> Result<()> {
+     let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().context("root")?;
+     let run = &report[if translated { "cellscript" } else { "original" }];
+@@ -169,7 +173,7 @@
+         (contracts.deposit(deploy, 1)?, deploy, 2, "Inputs[0].Lock", SECP, -2),
+         (contracts.deposit(deploy, 2)?, deploy, 2, "Outputs[1].Type", &logic, 10),
+         (contracts.mint(deposit, amount)?, deposit, 1, "Inputs[0].Lock", SECP, -2),
+-        (missing, deposit, 1, "Inputs[0].Type", &logic, if translated { 46 } else { 2 }),
++        (missing, deposit, 1, "Inputs[0].Type", &logic, 2),
+         (contracts.mint(deposit, amount + 1)?, deposit, 1, "Inputs[0].Type", &logic, 11),
+         if script_hash(&contracts.logic)? < script_hash(&cross["outputs"][0]["type"])? {
+             (cross, deposit, 1, "Inputs[0].Type", &logic, 11)
+@@ -207,7 +211,7 @@
+         controls.extend([
+             (unsigned, transfer, 0, "Inputs[1].Lock", SECP, -2),
+             (short, transfer, 0, "Inputs[0].Lock", &logic, 11),
+-            (missing, transfer, 0, "Inputs[0].Lock", &logic, if translated { 46 } else { 2 }),
++            (missing, transfer, 0, "Inputs[0].Lock", &logic, 2),
+             (wrong_lock, transfer, 0, "Inputs[0].Lock", &logic, 6),
+         ]);
+     }
+@@ -223,6 +227,7 @@
+         ensure!(control["status"] == "rejected" && control["matched_expected"] == true);
+         ensure!(control["expected"] == json!({"data_hash":hash,"source":group,"error_code":exit}));
+         let error = vm.verify_tx(&unpack(&expected)?.into_view(), LIMIT).expect_err("control was accepted").to_string();
++        observe_refusal(&vm, &expected, &contracts, &code, i, exit)?;
+         for text in [&error, control["reason"].as_str().context("reason")?] {
+             ensure!(
+                 text.contains(group) && text.contains(&hash[2..]) && text.contains(&format!("error code {exit} ")),

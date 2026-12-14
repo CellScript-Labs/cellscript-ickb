@@ -1,0 +1,15 @@
+[
+  {
+    "path": "src/logic.cell",
+    "kind": "action",
+    "name": "verify",
+    "entry": "src_logic.cell-verify",
+    "after": {
+      "sha": "bb6509b760a55c69df0d2864951abc65f9d0088e1e4677fbcaef93096c077ba7",
+      "bytes": 31880,
+      "facts": "bb437840e9fa7aa8af10b0f0139e97897a7451376a965216a39c5622a816b757",
+      "plan": "d2661011a15045a76950ae1222fe9355dc37d14e53c6276443aac3ba47977569",
+      "plans": 56
+    }
+  }
+]

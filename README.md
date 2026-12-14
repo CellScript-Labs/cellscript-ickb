@@ -1,5 +1,7 @@
 # iCKB in CellScript
 
+**[One creation header read](research/optional-rate/)** · The signed trial retains exit 2 for missing headers and saves 468 cycles on conversion and 472 on withdrawal over the two-read guard. The ELF grows by 80 bytes and observed stack use by 64 bytes.
+
 **[Missing deposit headers in both Logic roles](research/input-headers/)** · The revised translation returns the original exit 2 for both receipt conversion and withdrawal. The measured cost is 629 additional cycles on each successful path.
 
 **[Dual-role Logic on four fresh chains](research/logic-admission/pc-relative/)** · The corrected independent checker admits the rebuilt Logic artifact. Two Rust and CellScript pairs reproduce the signed lifecycle through withdrawal request.

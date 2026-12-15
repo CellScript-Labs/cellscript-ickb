@@ -3,6 +3,22 @@
 module ickb::logic;
 error HeaderError { Missing = 2, }
 
+struct ScriptHeader has fixed, serializable {
+    total: u32, code: u32, tag: u32, args: u32, code_hash: Hash, hash_type: u8, length: u32,
+}
+
+const SCRIPT: u64 = encoded_size::<ScriptHeader>();
+struct ReceiptWire has fixed, serializable {
+    quantity: u32,
+    amount: u64,
+}
+
+const RECEIPT_BYTES: u64 = encoded_size::<ReceiptWire>();
+const AMOUNT_OFFSET: u64 = encoded_size::<u32>();
+const TOKEN_BYTES: u64 = encoded_size::<u128>();
+const HIGH_OFFSET: u64 = encoded_size::<u64>();
+
+
 pub const ENCODING: u64 = 4;
 pub const NONEMPTY_ARGS: u64 = 5;
 pub const SCRIPT_MISUSE: u64 = 6;
@@ -33,15 +49,14 @@ fn token_hash(identity: Hash) -> Hash {
 
 // Find the executing identity on an input Lock or Type, or an output Type.
 // Equal code hashes identify the same program only with the same hash type.
-// A serialized Script has 53 bytes before the raw arguments.
 fn empty_args(size: u64, code: Hash, kind: u64) -> u64 {
-    if size != 53 { return NONEMPTY_ARGS; }
+    if size != SCRIPT { return NONEMPTY_ARGS; }
     let count = ckb::cell_count(source::output(0));
     for i in 0..count {
         let cell = source::output(i);
         // The pinned release rejects serialized output Locks above 256 KiB.
         if ckb::cell_lock_size(cell) > 262144 { return 255; }
-        if ckb::cell_lock_size(cell) != 53 && ckb::cell_lock_code_hash(cell) == code {
+        if ckb::cell_lock_size(cell) != SCRIPT && ckb::cell_lock_code_hash(cell) == code {
             if ckb::cell_lock_hash_type(cell) == kind { return NONEMPTY_ARGS; }
         }
     }
@@ -69,7 +84,6 @@ fn check_scripts(identity: Hash) -> u64 {
     return NONEMPTY_ARGS;
 }
 
-
 fn discounted_ickb_value(unoccupied_capacity: u128, accumulated_rate: u128) -> u128 {
     let raw = unoccupied_capacity * GENESIS_ACCUMULATED_RATE / accumulated_rate;
     let oversize = if raw > ICKB_SOFT_CAP_PER_DEPOSIT {
@@ -89,7 +103,7 @@ fn aligned(identity: Hash, outputs: u64, reverse: bool) -> bool {
     for i in 0..outputs {
         let receipt = source::output(i);
         if ckb::cell_has_type(receipt) && ckb::cell_type_hash(receipt) == identity {
-            let amount = ckb::cell_data_u64_le(receipt, 4);
+            let amount = ckb::cell_data_u64_le(receipt, AMOUNT_OFFSET);
             let mut units = ckb::cell_data_u32_le(receipt, 0) as u64;
             while units > 0 {
                 if cursor >= outputs { return false; }
@@ -119,7 +133,7 @@ fn balanced(identity: Hash, amount: u64, outputs: u64) -> bool {
             }
         } else {
             if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity {
-                if ckb::cell_data_u64_le(cell, 4) == amount {
+                if ckb::cell_data_u64_le(cell, AMOUNT_OFFSET) == amount {
                     receipted += ckb::cell_data_u32_le(cell, 0) as u128;
                 }
             }
@@ -164,10 +178,10 @@ pub action verify() -> u64 {
             if ckb::cell_has_type(cell) {
                 let kind = ckb::cell_type_hash(cell);
                 if kind == identity {
-                    if ckb::cell_data_size(cell) < 12 { return ENCODING; }
+                    if ckb::cell_data_size(cell) < RECEIPT_BYTES { return ENCODING; }
                     let quantity = ckb::cell_data_u32_le(cell, 0);
                     if quantity == 0 { return EMPTY_RECEIPT; }
-                    let amount = ckb::cell_data_u64_le(cell, 4);
+                    let amount = ckb::cell_data_u64_le(cell, AMOUNT_OFFSET);
                     receipts += quantity as u128;
                     if requested.len() < 32 {
                         requested.push(amount);
@@ -179,8 +193,8 @@ pub action verify() -> u64 {
                     bucket = amount;
                 }
                 if kind == xudt {
-                    if ckb::cell_data_size(cell) < 16 { return ENCODING; }
-                    if ckb::cell_data_u64_le(cell, 8) != 0 { return HUGE_UDT; }
+                    if ckb::cell_data_size(cell) < TOKEN_BYTES { return ENCODING; }
+                    if ckb::cell_data_u64_le(cell, HIGH_OFFSET) != 0 { return HUGE_UDT; }
                     outgoing += ckb::cell_data_u64_le(cell, 0) as u128;
                 }
             }
@@ -249,9 +263,9 @@ pub action verify() -> u64 {
             if ckb::cell_has_type(cell) {
                 let kind = ckb::cell_type_hash(cell);
                 if kind == identity {
-                    if ckb::cell_data_size(cell) < 12 { return ENCODING; }
+                    if ckb::cell_data_size(cell) < RECEIPT_BYTES { return ENCODING; }
                     let quantity = ckb::cell_data_u32_le(cell, 0) as u128;
-                    let amount = ckb::cell_data_u64_le(cell, 4) as u128;
+                    let amount = ckb::cell_data_u64_le(cell, AMOUNT_OFFSET) as u128;
                     require let Option::Some(rate) = dao::try_input_accumulated_rate(cell) else HeaderError::Missing;
                     if rate == 0 { return 255; }
                     let credit = discounted_ickb_value(amount, rate as u128);
@@ -259,8 +273,8 @@ pub action verify() -> u64 {
                     converted += quantity * credit;
                 }
                 if kind == xudt {
-                    if ckb::cell_data_size(cell) < 16 { return ENCODING; }
-                    let high = ckb::cell_data_u64_le(cell, 8) as u128;
+                    if ckb::cell_data_size(cell) < TOKEN_BYTES { return ENCODING; }
+                    let high = ckb::cell_data_u64_le(cell, HIGH_OFFSET) as u128;
                     let low = ckb::cell_data_u64_le(cell, 0) as u128;
                     let tokens = high * 18446744073709551616 + low;
                     if tokens > MAX_TOTAL - incoming { return 255; }

@@ -48,7 +48,7 @@ fn main() {
             program.metadata.runtime.proof_plan.len(),
             strict.issue_count
         );
-        if matches!(name, "pair" | "logic") {
+        if matches!(name, "pair" | "logic" | "match_order") {
             program.validate().unwrap();
             assert_eq!(strict.issue_count, 0, "{:?}", strict.issues);
         }

@@ -1,14 +1,20 @@
 module ickb::match_order;
 
 error OrderError {
+    Arithmetic = -1,
+    LengthNotEnough = 3,
     Encoding = 4,
     NotEmptyArgs = 5,
+    DuplicatedMaster = 6,
     InvalidAction = 7,
+    NonZeroPadding = 8,
     InvalidRatio = 9,
     InvalidCkbMinMatchLog = 10,
     ConcaveRatio = 11,
     BothRatioNull = 12,
     MissingUdtType = 13,
+    SameMaster = 14,
+    ScriptMisuse = 15,
     DifferentInfo = 16,
     InvalidMatch = 17,
     DecreasingValue = 18,
@@ -33,58 +39,182 @@ fn covers(amount: u128, ratio: u128, bound: u128) -> bool {
     return amount > (bound - 1) / ratio;
 }
 
-// A single matched order references an existing master by absolute OutPoint.
-// A Type group for this Script would require the full mint or melt rules.
-pub lock unlock() {
-    require ckb::cell_lock_args_empty(source::group_input(0)) else OrderError::NotEmptyArgs;
-    let identity = ckb::current_script_hash();
-    let before = source::group_input(0);
-    require ckb::cell_count(before) == 1;
-    let inputs = ckb::cell_count(source::input(0));
-    for i in 0..inputs {
-        if ckb::cell_has_type(source::input(i)) {
-            require !(ckb::cell_type_hash(source::input(i)) == identity);
-        }
-    }
+struct ScriptHeader has fixed, serializable {
+    total: u32, code: u32, tag: u32, args: u32, code_hash: Hash, hash_type: u8, length: u32,
+}
+
+struct OrderWire has fixed, serializable {
+    amount: u128,
+    operation: u32,
+    transaction: Hash,
+    position: u32,
+    ckb_buy: u64, udt_sell: u64, ckb_sell: u64, udt_buy: u64,
+    minimum_log: u8,
+}
+
+const SCRIPT: u64 = encoded_size::<ScriptHeader>();
+const ORDER: u64 = encoded_size::<OrderWire>();
+const ACTION: u64 = encoded_size::<u128>();
+const TRANSACTION: u64 = ACTION + 4;
+const POSITION: u64 = TRANSACTION + encoded_size::<Hash>();
+const RATES: u64 = POSITION + 4;
+const BIAS: u64 = 2147483648;
+const LOCAL: u64 = 0;
+const ABSOLUTE: u64 = 1;
+
+fn empty_args(size: u64, code: Hash, kind: u64) -> bool {
+    require size == SCRIPT else OrderError::NotEmptyArgs;
     let outputs = ckb::cell_count(source::output(0));
-    let mut index = outputs;
-    for i in 0..outputs {
-        let output = source::output(i);
-        if ckb::cell_has_type(output) {
-            require !(ckb::cell_type_hash(output) == identity);
-        }
-        if ckb::cell_lock_hash(output) == identity {
-            require index == outputs;
-            index = i;
+    for j in 0..outputs {
+        let out = source::output(j);
+        let width = ckb::cell_lock_size(out);
+        require width <= 262144 else OrderError::Arithmetic;
+        if width != SCRIPT && ckb::cell_lock_code_hash(out) == code {
+            require ckb::cell_lock_hash_type(out) != kind else OrderError::NotEmptyArgs;
         }
     }
-    require index < outputs else OrderError::InvalidConfiguration;
-    let after = source::output(index);
-    require ckb::cell_data_size(before) == 89 else OrderError::Encoding;
-    require ckb::cell_data_u32_le(before, 16) == 1 else OrderError::InvalidAction;
-    let a = ckb::cell_data_u64_le(before, 56) as u128;
-    let b = ckb::cell_data_u64_le(before, 64) as u128;
-    let c = ckb::cell_data_u64_le(before, 72) as u128;
-    let d = ckb::cell_data_u64_le(before, 80) as u128;
-    let exponent = ckb::cell_data_u8(before, 88);
-    require check_ratios(a, b, c, d, exponent);
-    require ckb::cell_has_type(before) else OrderError::MissingUdtType;
+    return true;
+}
 
-    require ckb::cell_data_size(after) == 89 else OrderError::Encoding;
-    require ckb::cell_data_u32_le(after, 16) == 1 else OrderError::InvalidAction;
-    let out_a = ckb::cell_data_u64_le(after, 56) as u128;
-    let out_b = ckb::cell_data_u64_le(after, 64) as u128;
-    let out_c = ckb::cell_data_u64_le(after, 72) as u128;
-    let out_d = ckb::cell_data_u64_le(after, 80) as u128;
-    let out_log = ckb::cell_data_u8(after, 88);
-    require check_ratios(out_a, out_b, out_c, out_d, out_log);
-    require ckb::cell_has_type(after) else OrderError::MissingUdtType;
+fn check_args(identity: Hash, inputs: u64, outputs: u64) -> bool {
+    for i in 0..inputs {
+        let cell = source::input(i);
+        if ckb::cell_lock_hash(cell) == identity {
+            return empty_args(ckb::cell_lock_size(cell), ckb::cell_lock_code_hash(cell), ckb::cell_lock_hash_type(cell) as u64);
+        }
+        if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity {
+            return empty_args(ckb::cell_type_size(cell), ckb::cell_type_code_hash(cell), ckb::cell_type_hash_type(cell) as u64);
+        }
+    }
+    for j in 0..outputs {
+        let cell = source::output(j);
+        if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity {
+            return empty_args(ckb::cell_type_size(cell), ckb::cell_type_code_hash(cell), ckb::cell_type_hash_type(cell) as u64);
+        }
+    }
+    return false;
+}
 
-    require ckb::cell_data_bytes32(before, 20) == ckb::cell_data_bytes32(after, 20) else OrderError::InvalidConfiguration;
-    require ckb::cell_data_u32_le(before, 52) == ckb::cell_data_u32_le(after, 52) else OrderError::InvalidConfiguration;
+// An order points to an input OutPoint or to a local master output. Adding
+// 2^31 represents the full range of a u32 index plus a signed i32 distance.
+struct Point has copy, drop, fixed, serializable, non_linear {
+    domain: u64,
+    transaction: Hash,
+    position: u64,
+}
+
+enum Role { Other, Master, Order, }
+
+fn role(cell: SourceView, identity: Hash) -> Role {
+    let master = ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity;
+    if ckb::cell_lock_hash(cell) == identity {
+        require !master else OrderError::ScriptMisuse;
+        return Role::Order;
+    }
+    if master { return Role::Master; }
+    return Role::Other;
+}
+
+fn role_at(slot: u64, inputs: u64, identity: Hash) -> Role {
+    if slot < inputs { return role(source::input_view(slot), identity); }
+    return role(source::output_view(slot - inputs), identity);
+}
+
+fn decode_order(cell: SourceView) -> bool {
+    let size = ckb::cell_data_size(cell);
+    require size <= ORDER else OrderError::LengthNotEnough;
+    require size == ORDER else OrderError::Encoding;
+    let operation = ckb::cell_data_u32_le(cell, ACTION);
+    require operation <= 1 else OrderError::InvalidAction;
+    if operation == 0 {
+        let padding = ckb::cell_data_bytes32(cell, TRANSACTION);
+        for i in 0..32 { require padding[i] == 0 else OrderError::NonZeroPadding; }
+    }
+    let a = ckb::cell_data_u64_le(cell, RATES) as u128;
+    let b = ckb::cell_data_u64_le(cell, RATES + 8) as u128;
+    let c = ckb::cell_data_u64_le(cell, RATES + 16) as u128;
+    let d = ckb::cell_data_u64_le(cell, RATES + 24) as u128;
+    require check_ratios(a, b, c, d, ckb::cell_data_u8(cell, ORDER - 1)) else OrderError::InvalidRatio;
+    require ckb::cell_capacity(cell) >= ckb::cell_occupied_capacity(cell) else OrderError::Arithmetic;
+    require ckb::cell_has_type(cell) else OrderError::MissingUdtType;
+    return true;
+}
+
+fn point(cell: SourceView, kind: Role, slot: u64, inputs: u64) -> Point {
+    if kind == Role::Order && ckb::cell_data_u32_le(cell, ACTION) == 1 {
+        return new Point {
+            domain: ABSOLUTE,
+            transaction: Hash::from_bytes(ckb::cell_data_bytes32(cell, TRANSACTION)),
+            position: BIAS + ckb::cell_data_u32_le(cell, POSITION),
+        };
+    }
+    let mut distance = BIAS;
+    if kind == Role::Order {
+        let raw = ckb::cell_data_u32_le(cell, POSITION);
+        if raw >= BIAS { distance = raw - BIAS; }
+        else { distance = raw + BIAS; }
+    }
+    if slot < inputs {
+        let prev = source::input(slot);
+        return new Point {
+            domain: ABSOLUTE, transaction: ckb::input_out_point_tx_hash(prev),
+            position: distance + ckb::input_out_point_index(prev) as u64,
+        };
+    }
+    // Local keys are scoped to this execution. The hash is ignored for them.
+    return new Point { domain: LOCAL, transaction: ckb::current_script_hash(), position: distance + (slot - inputs), };
+}
+
+fn key(slot: u64, inputs: u64, kind: Role) -> Point {
+    if slot < inputs { return point(source::input_view(slot), kind, slot, inputs); }
+    return point(source::output_view(slot - inputs), kind, slot, inputs);
+}
+
+fn equal(a: Point, b: Point) -> bool {
+    return a.domain == b.domain && a.position == b.position && a.transaction == b.transaction;
+}
+
+// Match the upstream BTreeMap order even when multiple unrelated orders fail.
+fn earlier(a: Point, b: Point) -> bool {
+    if a.domain != b.domain { return a.domain < b.domain; }
+    if a.transaction != b.transaction {
+        let left = a.transaction.0;
+        let right = b.transaction.0;
+        for k in 0..32 {
+            if left[k] != right[k] { return left[k] < right[k]; }
+        }
+    }
+    return a.position < b.position;
+}
+
+fn extract(slot: u64, inputs: u64, identity: Hash, prior_on_side: bool) -> Role {
+    let kind = role_at(slot, inputs, identity);
+    if kind == Role::Other { return kind; }
+    if kind == Role::Order {
+        if slot < inputs { require decode_order(source::input_view(slot)) else OrderError::Encoding; }
+        else { require decode_order(source::output_view(slot - inputs)) else OrderError::Encoding; }
+    }
+    if !prior_on_side { return kind; }
+    let start = if slot < inputs { 0 } else { inputs };
+    let target = key(slot, inputs, kind);
+    for prior in start..slot {
+        if role_at(prior, inputs, identity) == kind && equal(key(prior, inputs, kind), target) {
+            require kind != Role::Master else OrderError::DuplicatedMaster;
+            require false else OrderError::SameMaster;
+        }
+    }
+    return kind;
+}
+
+fn validate(before: SourceView, after: SourceView) -> bool {
+    let a = ckb::cell_data_u64_le(before, RATES) as u128;
+    let b = ckb::cell_data_u64_le(before, RATES + 8) as u128;
+    let c = ckb::cell_data_u64_le(before, RATES + 16) as u128;
+    let d = ckb::cell_data_u64_le(before, RATES + 24) as u128;
+    let exponent = ckb::cell_data_u8(before, ORDER - 1);
     require ckb::cell_type_hash(before) == ckb::cell_type_hash(after) else OrderError::DifferentInfo;
-    require a == out_a && b == out_b && c == out_c && d == out_d && exponent == out_log else OrderError::DifferentInfo;
-
+    require ckb::cell_data_bytes32(before, RATES) == ckb::cell_data_bytes32(after, RATES)
+        && exponent == ckb::cell_data_u8(after, ORDER - 1) else OrderError::DifferentInfo;
     let mut minimum: u128 = 1;
     for i in 0..exponent {
         minimum = minimum * 2;
@@ -116,6 +246,92 @@ pub lock unlock() {
         if last > 0 {
             require covers(quantity, d, minimum * c) else OrderError::InsufficientMatch;
         }
+    }
+    return true;
+}
+
+fn apply(target: Point, identity: Hash, inputs: u64, count: u64) -> bool {
+    let mut old = count;
+    let mut next = count;
+    let mut consumed = false;
+    let mut created = false;
+    for k in 0..count {
+        let kind = role_at(k, inputs, identity);
+        if kind != Role::Other && equal(target, key(k, inputs, kind)) {
+            if k < inputs {
+                if kind == Role::Master { consumed = true; } else { old = k; }
+            } else {
+                if kind == Role::Master { created = true; } else { next = k; }
+            }
+        }
+    }
+    if !consumed && old == count && created && next < count { return true; }
+    if consumed && old < count && !created && next == count { return true; }
+    require !consumed && !created && old < count && next < count else OrderError::InvalidConfiguration;
+    return validate(source::input_view(old), source::output_view(next - inputs));
+}
+
+pub lock unlock() {
+    let identity = ckb::current_script_hash();
+    let inputs = ckb::cell_count(source::input(0));
+    let outputs = ckb::cell_count(source::output(0));
+    let count = inputs + outputs;
+    require check_args(identity, inputs, outputs) else OrderError::NotEmptyArgs;
+
+    // Extraction and duplicates are checked in transaction order. Business
+    // failures are reported only after all cells have been decoded.
+    let mut first = count;
+    let mut second = count;
+    let mut first_kind = Role::Other;
+    let mut second_kind = Role::Other;
+    let mut related: u64 = 0;
+    let mut seen = false;
+    for slot in 0..count {
+        if slot == inputs { seen = false; }
+        let kind = extract(slot, inputs, identity, seen);
+        if kind != Role::Other {
+            if related == 0 {
+                first = slot;
+                first_kind = kind;
+            } else if related == 1 {
+                second = slot;
+                second_kind = kind;
+            }
+            related += 1;
+            seen = true;
+        }
+    }
+
+    // One complete pair has no other keys to order. Both cells were decoded
+    // above, including any competing errors on the second record.
+    if related == 2 {
+        require equal(key(first, inputs, first_kind), key(second, inputs, second_kind))
+            else OrderError::InvalidConfiguration;
+        if (first < inputs) == (second < inputs) {
+            require first_kind != second_kind else OrderError::InvalidConfiguration;
+            return true;
+        }
+        require first_kind == Role::Order && second_kind == Role::Order else OrderError::InvalidConfiguration;
+        return validate(source::input_view(first), source::output_view(second - inputs));
+    }
+    require related > 2 else OrderError::InvalidConfiguration;
+    let mut prior = count;
+    for step in 0..count {
+        let mut best = count;
+        for j in 0..count {
+            let kind = role_at(j, inputs, identity);
+            if kind != Role::Other {
+                let candidate = key(j, inputs, kind);
+                if prior == count || earlier(key(prior, inputs, role_at(prior, inputs, identity)), candidate) {
+                    if best == count || earlier(candidate, key(best, inputs, role_at(best, inputs, identity))) {
+                        best = j;
+                    }
+                }
+            }
+        }
+        if best == count { break; }
+        require apply(key(best, inputs, role_at(best, inputs, identity)), identity, inputs, count);
+        prior = best;
     }
     true
 }

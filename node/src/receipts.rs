@@ -171,7 +171,7 @@ fn archived_group_costs() -> Result<()> {
     }
     for (arm, translated, first, second) in [
         ("original", false, [65843, 44039, 18699], [65843, 44039, 18699]),
-        ("cellscript", true, [27897, 40101, 18699], [27897, 40101, 18699]),
+        ("cellscript", true, [49329, 40101, 18699], [49329, 40101, 18699]),
     ] {
         let a = &baseline[arm];
         let b = &variant[arm];

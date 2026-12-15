@@ -114,10 +114,10 @@ fn matched_order_lock() {
     let lock = &metadata["locks"][0];
     let effects: Value = serde_json::from_str(include_str!("../docs/match-effects.json")).unwrap();
     assert_eq!(lock["effects"], effects);
-    let claims = lock["proof_plan"].as_array().unwrap();
-    assert_eq!(claims.len(), 55);
-    assert_eq!(claims.iter().filter(|record| record["status"] == "ckb-runtime").count(), 35);
-    assert_eq!(claims.iter().filter(|record| record["status"] == "checked").count(), 20);
+    let claims = metadata["runtime"]["proof_plan"].as_array().unwrap();
+    assert_eq!(claims.len(), 113);
+    assert_eq!(claims.iter().filter(|record| record["status"] == "ckb-runtime").count(), 77);
+    assert_eq!(claims.iter().filter(|record| record["status"] == "checked").count(), 36);
     let strict = cellscript::proof_plan::soundness::check_metadata(&build.metadata, true);
     assert_eq!(strict.issue_count, 0);
     let candidate = cellscript::strip_vm_abi_trailer(&build.artifact_bytes);

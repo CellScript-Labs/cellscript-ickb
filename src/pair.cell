@@ -1,5 +1,12 @@
 module ickb::pair;
 
+struct ScriptHeader has fixed, serializable {
+    total: u32, code: u32, tag: u32, args: u32, code_hash: Hash, hash_type: u8, length: u32,
+}
+
+const SCRIPT: u64 = encoded_size::<ScriptHeader>();
+const DISTANCE_BYTES: u64 = encoded_size::<u32>();
+
 // Business exits from the upstream Owned-Owner entry.
 pub const ENCODING: u64 = 4;
 pub const NONEMPTY_ARGS: u64 = 5;
@@ -24,7 +31,7 @@ fn input_claims(identity: Hash, owned: u64, count: u64) -> u64 {
     for i in 0..count {
         let cell = source::input(i);
         if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity {
-            if ckb::cell_data_size(cell) >= 4 && transaction == ckb::input_out_point_tx_hash(cell) {
+            if ckb::cell_data_size(cell) >= DISTANCE_BYTES && transaction == ckb::input_out_point_tx_hash(cell) {
                 let owner = ckb::input_out_point_index(cell) as u64;
                 if points_to(owner, ckb::cell_data_u32_le(cell, 0), index) { matches += 1; }
             }
@@ -39,7 +46,7 @@ fn output_claims(identity: Hash, owned: u64, count: u64) -> u64 {
     for i in 0..count {
         let cell = source::output(i);
         if ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity {
-            if ckb::cell_data_size(cell) >= 4 {
+            if ckb::cell_data_size(cell) >= DISTANCE_BYTES {
                 if points_to(i, ckb::cell_data_u32_le(cell, 0), owned) { matches += 1; }
             }
         }
@@ -49,15 +56,14 @@ fn output_claims(identity: Hash, owned: u64, count: u64) -> u64 {
 
 // Find the executing identity on an input Lock or Type, or an output Type.
 // Equal code hashes identify the same program only with the same hash type.
-// A serialized Script has 53 bytes before the raw arguments.
 fn empty_args(size: u64, code: Hash, kind: u64) -> u64 {
-    if size != 53 { return NONEMPTY_ARGS; }
+    if size != SCRIPT { return NONEMPTY_ARGS; }
     let count = ckb::cell_count(source::output(0));
     for i in 0..count {
         let cell = source::output(i);
         // The pinned release rejects serialized output Locks above 256 KiB.
         if ckb::cell_lock_size(cell) > 262144 { return 255; }
-        if ckb::cell_lock_size(cell) != 53 && ckb::cell_lock_code_hash(cell) == code {
+        if ckb::cell_lock_size(cell) != SCRIPT && ckb::cell_lock_code_hash(cell) == code {
             if ckb::cell_lock_hash_type(cell) == kind { return NONEMPTY_ARGS; }
         }
     }
@@ -138,7 +144,7 @@ fn side(identity: Hash, spending: bool) -> u64 {
             owner = ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity;
             owned = ckb::cell_lock_hash(cell) == identity;
             if owner && owned { return SCRIPT_MISUSE; }
-            if owner && ckb::cell_data_size(cell) < 4 { return ENCODING; }
+            if owner && ckb::cell_data_size(cell) < DISTANCE_BYTES { return ENCODING; }
             if owned {
                 if !dao::has_dao_type(cell) || !dao::is_withdrawal_request_data(cell) { return NOT_WITHDRAWAL; }
             }
@@ -147,7 +153,7 @@ fn side(identity: Hash, spending: bool) -> u64 {
             owner = ckb::cell_has_type(cell) && ckb::cell_type_hash(cell) == identity;
             owned = ckb::cell_lock_hash(cell) == identity;
             if owner && owned { return SCRIPT_MISUSE; }
-            if owner && ckb::cell_data_size(cell) < 4 { return ENCODING; }
+            if owner && ckb::cell_data_size(cell) < DISTANCE_BYTES { return ENCODING; }
             if owned {
                 if !dao::has_dao_type(cell) || !dao::is_withdrawal_request_data(cell) { return NOT_WITHDRAWAL; }
             }

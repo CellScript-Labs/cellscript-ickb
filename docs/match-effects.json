@@ -8,45 +8,39 @@
     },
     {
       "source": {
-        "kind": "group-input"
+        "kind": "input"
       },
       "access": "capacity"
-    },
-    {
-      "source": {
-        "kind": "group-input"
-      },
-      "access": "cardinality"
-    },
-    {
-      "source": {
-        "kind": "group-input"
-      },
-      "access": "cell-data"
-    },
-    {
-      "source": {
-        "kind": "group-input"
-      },
-      "access": "lock-script"
-    },
-    {
-      "source": {
-        "kind": "group-input"
-      },
-      "access": "occupied-capacity"
-    },
-    {
-      "source": {
-        "kind": "group-input"
-      },
-      "access": "type-script"
     },
     {
       "source": {
         "kind": "input"
       },
       "access": "cardinality"
+    },
+    {
+      "source": {
+        "kind": "input"
+      },
+      "access": "cell-data"
+    },
+    {
+      "source": {
+        "kind": "input"
+      },
+      "access": "lock-script"
+    },
+    {
+      "source": {
+        "kind": "input"
+      },
+      "access": "occupied-capacity"
+    },
+    {
+      "source": {
+        "kind": "input"
+      },
+      "access": "out-point"
     },
     {
       "source": {

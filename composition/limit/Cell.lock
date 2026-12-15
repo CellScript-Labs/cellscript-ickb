@@ -6,7 +6,7 @@ resolver_model = "single-package-coordinate-v1"
 edition = "2027"
 name = "settlement-limit"
 version = "0.1.0"
-source_hash = "e7d56adbc32737e93a843708c27126fb363cee8ce91df4e1aa120397df0deec7"
+source_hash = "a963d2fa175c9ea99cde56e7556d52935ade9365b5c2bc07a727348876c60dee"
 compiler_requirement = "=0.33.0-alpha.2"
 resolver_compiler_version = "0.33.0-alpha.2"
 

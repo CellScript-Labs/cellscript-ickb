@@ -1,6 +1,6 @@
 # iCKB in CellScript
 
-[Signed replay on 0.40](research/checked-v17/) covers 3 entries and 182 proof records in each admission mode. Both modes passed 23 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
+[Earlier signed replay on 0.40](research/checked-v17/) covers 3 entries and 182 proof records in each admission mode. Both modes passed 23 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
 
 **[Current 0.40 build and evidence](docs/DEFAULT_040.md)** · All 228 native pairs match the reference numeric exit. The [dual-role SDK replay](research/logic-admission/dual/) binds the signed deposit, conversion and withdrawal request in both modes. [Historical experiments](research/baseline/) use their original inputs.
 
@@ -62,13 +62,13 @@ Until such an arrangement is established, this repository remains an independent
 
 [Atomic settlement with Nervina DEX](docs/SETTLEMENT.md) binds two independently checked Locks in a ProtocolBundle and runs them with the pinned xUDT Type. The comparison includes both original programs and both single replacements.
 
-[Native match Lock](src/match_order.cell) · [31 paired results](docs/MATCH_ORDER.md) · [0.17 migration study](docs/ICKB_MIGRATION.md)
+[Limit Order Lock and Type](src/match_order.cell) · [58 upstream tests in both configurations](docs/limit-upstream.tsv) · [31 paired matches](docs/match.json) · [0.17 migration study](docs/ICKB_MIGRATION.md)
 
 The migration retains the Logic, Limit Order and Owned-Owner models and the existing double-sided transaction experiments. Receipt conversion and the order value predicate also run against the latest upstream vectors.
 
 [CellScript source](src) · [Original entry](https://github.com/ickb/contracts/blob/567e95c96883b3daa69ba6ad41f89b4df4f1cd46/scripts/contracts/ickb_logic/src/entry.rs) · [Evidence and limits](docs/EQUIVALENCE.md) · [CellScript feedback](CELLSCRIPT_FEEDBACK.md)
 
-Complete production entry coverage, owner authorization, the token layout, two order transitions and the deployment-bound package remain open. The matrix executes scenario programs separately from the three model ELFs.
+The three historical model ELFs and the 187-case scenario matrix are separate from the native programs. The original xUDT, DAO and wallet authorization scripts remain independent dependencies. The two deployments use distinct identities. Production equivalence remains unproven.
 
 ## Reproduce
 
